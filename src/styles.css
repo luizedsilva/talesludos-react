@@ -525,6 +525,69 @@ code {
   font-size: 1.15rem;
 }
 
+/* Personagem (Lia) */
+.landing-section-lia {
+  background: var(--tl-roxo-claro);
+}
+
+.landing-lia-retrato {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.landing-lia-texto {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--tl-texto);
+  margin-bottom: 1.75rem;
+}
+
+.landing-lia-poses {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.landing-lia-poses li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: #fff;
+  border-radius: var(--tl-raio);
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tl-roxo-profundo);
+}
+
+/* Cada sprite é uma tira de quadros de 180 × 184 px; a animação percorre a tira com steps(). */
+.landing-lia-sprite {
+  display: block;
+  width: 90px;
+  aspect-ratio: 180 / 184;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation: landing-lia var(--dur) steps(var(--quadros)) infinite;
+}
+
+@keyframes landing-lia {
+  to { background-position: calc(100% * var(--quadros) / (var(--quadros) - 1)) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-lia-sprite { animation: none; }
+}
+
+@media (max-width: 575.98px) {
+  .landing-lia-poses { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* Recursos */
 .landing-feature {
   display: flex;

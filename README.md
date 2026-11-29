@@ -64,6 +64,8 @@ A página traz:
 - **Não é preciso criar conta**: explica que os jogos são salvos localmente, no navegador, sem envio a servidor, e
   recomenda salvar o `.tlud` como cópia de segurança;
 - **Como funciona** (cenário → locais → cenas e desafios → exportação), com os ícones da marca;
+- **Conheça a Lia**: a personagem guia dos jogos, com o retrato (`public/images/lia.webp`) e os sprites do motor
+  animados (espera, caminhada, comemoração e tristeza);
 - o [vídeo tutorial](#vídeo-tutorial) com a construção do jogo "Noite estrelada de Van Gogh";
 - **Por que usar**, **Sobre** (o projeto e seus valores: colaboração, acolhimento, disseminação e acessibilidade) e o
   **Histórico** das versões;

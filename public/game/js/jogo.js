@@ -248,7 +248,7 @@
   }
 
   // Lado do nó em que o personagem fica parado (em tamanhos do boneco; ver .tl-personagem no CSS).
-  var LADO_ESQ = -0.62, LADO_DIR = 0.62;
+  var LADO_ESQ = -0.72, LADO_DIR = 0.72;
   var caminhada = null; // { quadro: id do requestAnimationFrame }
 
   function ladoDe(p) {

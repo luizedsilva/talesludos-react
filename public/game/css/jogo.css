@@ -398,7 +398,7 @@ button {
   --tam: clamp(56px, 9vw, 88px);
   /* Distância do centro do boneco ao centro do nó, em tamanhos do boneco
      (à esquerda; à direita quando o nó está perto da borda esquerda). */
-  --desloc: -0.62;
+  --desloc: -0.72;
   --vira: 1;
   position: absolute;
   z-index: 2;
@@ -409,7 +409,7 @@ button {
 }
 
 .tl-personagem.tl-direita {
-  --desloc: 0.62;
+  --desloc: 0.72;
 }
 
 .tl-personagem.tl-esquerda {

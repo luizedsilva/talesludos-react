@@ -62,6 +62,14 @@ const HISTORY = [
   }
 ]
 
+// Sprites da personagem usados pelo motor do jogo (public/game/media): quadros de 180 × 184 px.
+const LIA_POSES = [
+  { sprite: 'idle', frames: 8, dur: '1.6s', label: 'Espera o jogador' },
+  { sprite: 'walk', frames: 12, dur: '1.1s', label: 'Caminha pela trilha' },
+  { sprite: 'alegre', frames: 8, dur: '1.1s', label: 'Comemora o acerto' },
+  { sprite: 'triste', frames: 8, dur: '1.6s', label: 'Fica triste no erro' }
+]
+
 const MANUAL_URL = 'https://www.pimentacultural.com/livro/manual-tales-ludos/'
 const CONTACT_EMAIL = 'talesludos@gmail.com'
 
@@ -156,6 +164,43 @@ export default function Home() {
                 </div>
               </Col>
             ))}
+          </Row>
+        </Container>
+      </section>
+
+      {/* Personagem */}
+      <section id="lia" className="landing-section landing-section-lia">
+        <Container className="landing-narrow">
+          <Row className="align-items-center g-5">
+            <Col md={5} className="text-center">
+              <img src={img('lia.webp')} alt="Lia, a personagem do Tales Ludos, acenando" className="landing-lia-retrato" />
+            </Col>
+            <Col md={7}>
+              <span className="landing-eyebrow text-md-start">Personagem</span>
+              <h2 className="landing-section-title text-md-start">Conheça a Lia</h2>
+              <p className="landing-lia-texto">
+                A Lia é a guia dos jogos do Tales Ludos: uma estudante curiosa, colaborativa e apaixonada por jogos,
+                tecnologia e aprendizagem. Ela percorre a trilha com o jogador, local por local, e reage a cada
+                desafio.
+              </p>
+              <ul className="landing-lia-poses">
+                {LIA_POSES.map(p => (
+                  <li key={p.sprite}>
+                    <span
+                      className="landing-lia-sprite"
+                      aria-hidden="true"
+                      style={{
+                        backgroundImage: `url(${BASE}game/media/${p.sprite}.png?v=${__VERSAO_MOTOR__})`,
+                        backgroundSize: `${p.frames * 100}% 100%`,
+                        '--quadros': p.frames,
+                        '--dur': p.dur
+                      }}
+                    />
+                    <span>{p.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </Col>
           </Row>
         </Container>
       </section>
