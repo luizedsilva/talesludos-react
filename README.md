@@ -169,25 +169,38 @@ O jogo exportado (e a visualização do editor) usa o motor em [public/game/](pu
 puros, sem dependências, com a identidade visual da marca:
 
 - **Trilha sobre o mapa**: os locais ficam onde o autor os marcou na imagem e viram nós da trilha: concluído (✓),
-  atual (laranja, pulsando, com o balão "Começar") e bloqueado (cadeado). O caminho já percorrido fica laranja e o
-  personagem caminha até o próximo local a cada acerto.
+  atual (laranja, pulsando, com o balão "Começar") e bloqueado (cadeado). O caminho já percorrido fica laranja.
+- **Personagem caminhando**: a cada acerto, o personagem anda até o próximo local em velocidade constante (trechos
+  longos levam mais tempo, de 0,9 s a 3,2 s), com aceleração na saída e freada na chegada. O quadro do sprite
+  acompanha a distância percorrida, para os pés não "deslizarem", e ele vira de lado sem saltos. Ao chegar, a cena
+  do novo local abre sozinha.
 - **Lição por local**: a cena e depois o desafio, em tela cheia, com barra de progresso, botão **Verificar** e uma
   faixa de resultado (roxa no acerto, laranja no erro). Locais sem cena vão direto ao desafio.
-- **Vidas**: 3 corações. Cada erro custa uma vida; o jogador pode **Rever a cena** ou **Tentar de novo**. Sem vidas,
-  ele relê a cena e recebe vidas novas. Em lacunas e associações, as respostas certas ficam travadas.
+- **Reação ao resultado**: depois de **Verificar**, o personagem aparece no lugar da lição reagindo à resposta:
+  - **acerto**: festeja (pulos, um giro e estrelas coloridas) com uma frase como "Muito bem!" ou "Mandou bem!"; após
+    cerca de 2,4 s, ele caminha até o próximo local;
+  - **erro**: fica triste (acinzentado, cabisbaixo, com uma nuvem de chuva) com "Não foi dessa vez…"; após cerca de
+    2,8 s, a cena do local é mostrada de novo (ou o desafio, se não houver cena).
+
+  Uma barrinha no botão principal mostra o tempo até o jogo seguir sozinho; clicar nele pula a espera. As reações
+  são animações CSS feitas com os sprites do próprio personagem, sem arquivos novos.
+- **Vidas**: 3 corações. Cada erro custa uma vida; enquanto o personagem está triste, o jogador pode ir direto ao
+  desafio com **Tentar de novo**. Sem vidas, o jogo espera o clique em **Rever a cena**, e o jogador relê a cena e
+  recebe vidas novas. Em lacunas e associações, as respostas certas ficam travadas.
 - **Nota**: `100 × (1 − erros / locais)`, no mínimo 0, como nas versões anteriores.
 - **SCORM 1.2** ([js/scorm.js](public/game/js/scorm.js)): dentro do Moodle, o jogo envia `cmi.core.score.raw` (0 a
   100) e `lesson_status = completed` ao terminar, e guarda o progresso em `cmi.suspend_data` para o aluno continuar
   de onde parou. Fora de um LMS, nada é enviado.
 - **Responsivo e acessível**: funciona no celular, com teclado (Enter verifica, Esc volta à trilha) e leitores de
-  tela; respeita "reduzir movimento".
+  tela; respeita "reduzir movimento" (o personagem chega ao próximo local sem caminhar e as reações ficam paradas).
 
 ```
 public/game/js/jogo.js       motor (trilha, lições, vidas, fim de jogo)
 public/game/js/scorm.js      comunicação com o LMS (SCORM 1.2)
 public/game/css/jogo.css     estilos com as cores da marca
 public/game/font/            Inter (woff2) e sua licença OFL, para funcionar offline
-public/game/media/           símbolo da marca e sprites do personagem
+public/game/media/           símbolo da marca e sprites do personagem (idle.png parado, walk.png andando; 15
+                             quadros de 128 × 128 px, com o boneco na metade esquerda de cada quadro)
 public/game/index.html       jogo de exemplo ("Descobrimento do Brasil")
 public/game/preview.html     visualização do editor (lê o projeto do IndexedDB)
 ```
