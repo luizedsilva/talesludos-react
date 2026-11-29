@@ -292,7 +292,7 @@ export default function Home() {
             <div>
               <h3 className="h5 mb-1">Idealização e contato</h3>
               <p className="mb-1">
-                Projeto idealizado por <strong>Luiz Eduardo da Silva</strong>.
+                Projeto idealizado pelo <strong>Prof. Luiz Eduardo da Silva</strong>.
               </p>
               <a href={`mailto:${CONTACT_EMAIL}`}>
                 <i className="bi bi-envelope me-2" />{CONTACT_EMAIL}
@@ -361,7 +361,7 @@ export default function Home() {
       <footer className="landing-footer">
         <Container className="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <img src={marca('logo-negativo.svg')} alt="Tales Ludos" />
-          <span>Um projeto da UNIFAL-MG idealizado por Luiz Eduardo da Silva · gratuito e de código aberto</span>
+          <span>Um projeto da UNIFAL-MG idealizado pelo Prof. Luiz Eduardo da Silva · gratuito e de código aberto</span>
           <div className="d-flex flex-wrap gap-3">
             <a href={`mailto:${CONTACT_EMAIL}`}>
               <i className="bi bi-envelope me-1" />Contato
