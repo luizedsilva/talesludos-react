@@ -221,3 +221,9 @@ O motor espera, em `config/game.js`, um objeto `game` com `title`, `introduce`,
 Os arquivos `.tlud` são compatíveis com os da versão Vue com armazenamento local, e o formato de `config/game.js` é o
 mesmo das versões anteriores: jogos antigos rodam no motor novo (desafios sem `type` são tratados como verdadeiro ou
 falso).
+
+## Idealização e contato
+
+Projeto idealizado por **Luiz Eduardo da Silva** (UNIFAL-MG).
+
+Contato: [talesludos@gmail.com](mailto:talesludos@gmail.com)

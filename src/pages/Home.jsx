@@ -63,6 +63,7 @@ const HISTORY = [
 ]
 
 const MANUAL_URL = 'https://www.pimentacultural.com/livro/manual-tales-ludos/'
+const CONTACT_EMAIL = 'talesludos@gmail.com'
 
 const TECH = [
   { href: 'https://react.dev', src: img('react.svg'), label: 'React' },
@@ -241,6 +242,19 @@ export default function Home() {
             ))}
           </Row>
 
+          <div className="landing-contact mx-auto mb-5">
+            <span className="landing-book-icon" aria-hidden="true"><i className="bi bi-person-circle" /></span>
+            <div>
+              <h3 className="h5 mb-1">Idealização e contato</h3>
+              <p className="mb-1">
+                Projeto idealizado por <strong>Luiz Eduardo da Silva</strong>.
+              </p>
+              <a href={`mailto:${CONTACT_EMAIL}`}>
+                <i className="bi bi-envelope me-2" />{CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
+
           <div className="landing-narrow mx-auto">
             <h3 className="h5 text-center mb-3" style={{ color: 'var(--tl-roxo)' }}>Histórico</h3>
             <Accordion defaultActiveKey="2">
@@ -302,8 +316,11 @@ export default function Home() {
       <footer className="landing-footer">
         <Container className="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <img src={marca('logo-negativo.svg')} alt="Tales Ludos" />
-          <span>Um projeto da UNIFAL-MG · gratuito e de código aberto</span>
+          <span>Um projeto da UNIFAL-MG idealizado por Luiz Eduardo da Silva · gratuito e de código aberto</span>
           <div className="d-flex flex-wrap gap-3">
+            <a href={`mailto:${CONTACT_EMAIL}`}>
+              <i className="bi bi-envelope me-1" />Contato
+            </a>
             <a href={MANUAL_URL} target="_blank" rel="noopener">
               <i className="bi bi-book me-1" />Manual (livro)
             </a>

@@ -591,6 +591,47 @@ code {
   font-size: 0.95rem;
 }
 
+/* Idealização e contato */
+.landing-contact {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 560px;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.landing-contact .landing-book-icon {
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+}
+
+@media (max-width: 575.98px) {
+  .landing-contact {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.landing-contact h3 {
+  color: var(--tl-roxo);
+  font-weight: 800;
+}
+
+.landing-contact a {
+  color: var(--tl-laranja-escuro);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.landing-contact a:hover {
+  text-decoration: underline;
+}
+
 /* Chamada final */
 .landing-cta {
   background-color: var(--tl-laranja);
