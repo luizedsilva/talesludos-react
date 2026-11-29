@@ -103,7 +103,7 @@ export default function Home() {
                 <Button as={Link} to="/jogos" size="lg" className="btn-laranja">
                   <i className="bi bi-play-circle-fill me-2" />TalesLudos online
                 </Button>
-                <Button variant="outline-light" size="lg" href={`${BASE}game/index.html`} target="_blank" rel="noopener">
+                <Button variant="outline-light" size="lg" href={`${BASE}game/index.html?v=${__VERSAO_MOTOR__}`} target="_blank" rel="noopener">
                   <i className="bi bi-controller me-2" />Exemplo de jogo
                 </Button>
               </div>

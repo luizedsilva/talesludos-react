@@ -478,22 +478,48 @@ button {
 
 .tl-reacao-palco {
   position: relative;
-  width: 240px;
-  height: 210px;
   display: flex;
-  align-items: flex-end;
   justify-content: center;
 }
 
-.tl-reacao .tl-personagem {
-  --tam: min(144px, 30vh); /* perto do tamanho original do sprite (128 px), para não borrar */
-  --desloc: 0;
+/* Sprites de reação (media/alegre.png e media/triste.png): 8 quadros lado a lado, montados por
+   scripts/sprites/montar.py com o boneco centrado e a sombra na mesma linha em todos. */
+.tl-reacao-boneco {
   position: relative;
-  transform: none;
+  height: min(260px, 38vh);
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
 }
 
-.tl-reacao .tl-personagem::before {
-  top: 86%;
+/* Alegre: o pulo inteiro (8 quadros) em loop. */
+.tl-festeja .tl-reacao-boneco {
+  aspect-ratio: 188 / 256;
+  background-image: url('../media/alegre.png');
+  background-position: calc(100% * 3 / 7) 0; /* braços para cima, se as animações estiverem desligadas */
+  animation: tl-quadros-8 1.1s steps(8) infinite;
+}
+
+@keyframes tl-quadros-8 {
+  from { background-position: 0 0; }
+  to { background-position: calc(100% * 8 / 7) 0; }
+}
+
+/* Triste: a sequência toca uma vez (até sentar chorando) e depois repete só o choro (quadros 6 a 8). */
+.tl-triste .tl-reacao-boneco {
+  aspect-ratio: 207 / 256;
+  background-image: url('../media/triste.png');
+  background-position: 100% 0;
+  animation: tl-triste-entra 1.5s steps(7) forwards, tl-triste-chora 0.9s steps(3) 1.5s infinite;
+}
+
+@keyframes tl-triste-entra {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
+}
+
+@keyframes tl-triste-chora {
+  from { background-position: calc(100% * 5 / 7) 0; }
+  to { background-position: calc(100% * 8 / 7) 0; }
 }
 
 .tl-reacao-texto {
@@ -506,39 +532,7 @@ button {
 .tl-festeja .tl-reacao-texto { color: var(--roxo); }
 .tl-triste .tl-reacao-texto { color: var(--laranja-escuro); }
 
-/* Festa: pulos com um giro no meio e estrelas saindo do boneco. */
-.tl-festeja .tl-sprite {
-  animation: tl-sprite 0.45s steps(15) infinite, tl-pula 0.6s cubic-bezier(0.3, 0, 0.4, 1) infinite;
-  transform-origin: 50% 87%;
-}
-
-.tl-festeja .tl-personagem {
-  animation: tl-gira 1.2s ease-in-out infinite;
-}
-
-.tl-festeja .tl-personagem::before {
-  animation: tl-sombra-pula 0.6s cubic-bezier(0.3, 0, 0.4, 1) infinite;
-}
-
-@keyframes tl-pula {
-  0% { transform: translateY(0) scale(1.08, 0.9); }
-  15% { transform: translateY(-6%) scale(0.95, 1.06); }
-  50% { transform: translateY(-30%) scale(1, 1); }
-  85% { transform: translateY(-4%) scale(0.97, 1.04); }
-  100% { transform: translateY(0) scale(1.08, 0.9); }
-}
-
-@keyframes tl-sombra-pula {
-  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
-  50% { transform: translateX(-50%) scale(0.6); opacity: 0.5; }
-}
-
-@keyframes tl-gira {
-  0%, 40% { transform: scaleX(1); }
-  50%, 90% { transform: scaleX(-1); }
-  100% { transform: scaleX(1); }
-}
-
+/* Estrelas saindo do boneco na festa. */
 .tl-estrela {
   position: absolute;
   left: 50%;
@@ -563,72 +557,6 @@ button {
   15% { opacity: 1; }
   70% { opacity: 1; }
   100% { opacity: 0; transform: rotate(var(--ang)) translateY(calc(var(--dist, 120px) * -1)) scale(1) rotate(160deg); }
-}
-
-/* Tristeza: boneco murcho e acinzentado, com uma nuvem de chuva sobre a cabeça. */
-.tl-triste .tl-personagem {
-  filter: saturate(0.45) brightness(0.95);
-  animation: tl-nega 0.9s ease-in-out 1, tl-murcha 2.4s ease-in-out 0.9s infinite;
-  transform-origin: 50% 87%;
-}
-
-.tl-triste .tl-sprite {
-  animation-duration: 2s;
-}
-
-@keyframes tl-nega {
-  0%, 100% { transform: rotate(0); }
-  20% { transform: rotate(-6deg); }
-  40% { transform: rotate(5deg); }
-  60% { transform: rotate(-4deg); }
-  80% { transform: rotate(2deg); }
-}
-
-@keyframes tl-murcha {
-  0%, 100% { transform: translateY(3%) rotate(-3deg) scale(1, 0.96); }
-  50% { transform: translateY(4%) rotate(-4deg) scale(1.02, 0.93); }
-}
-
-.tl-nuvem {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 110px;
-  margin-left: -55px;
-  animation: tl-nuvem-chega 0.6s ease-out both, tl-nuvem-flutua 3s ease-in-out 0.6s infinite;
-}
-
-.tl-nuvem svg {
-  display: block;
-  width: 100%;
-}
-
-@keyframes tl-nuvem-chega {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes tl-nuvem-flutua {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(6px); }
-}
-
-.tl-gota {
-  position: absolute;
-  top: 46px;
-  width: 6px;
-  height: 12px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: #7fa6d9;
-  opacity: 0;
-  animation: tl-chove 0.9s linear infinite;
-  animation-delay: var(--atraso, 0s);
-}
-
-@keyframes tl-chove {
-  0% { opacity: 0; transform: translateY(0); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(90px); }
 }
 
 /* Botão que segue sozinho: a barra mostra o tempo até avançar. */

@@ -21,7 +21,6 @@
     cadeado: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
     fechar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
     estrela: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.9 6.4 7 .8-5.2 4.7 1.5 6.9L12 17.1l-6.2 3.5 1.5-6.9L2.1 9l7-.8z"/></svg>',
-    nuvem: '<svg viewBox="0 0 120 60" aria-hidden="true"><path fill="#9aa3b5" d="M28 54a18 18 0 0 1-2-35.9A24 24 0 0 1 71 12a17 17 0 0 1 26 10.5A16 16 0 0 1 96 54z"/><path fill="#b7bfcd" d="M30 46a12 12 0 0 1 0-24 18 18 0 0 1 34-6 13 13 0 0 1 22 8 10 10 0 0 1 8 18z" opacity=".55"/></svg>',
     trofeu: '<svg class="tl-trofeu" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#5a3aba"/><path d="M32 24h32v10c0 10-7 18-16 18s-16-8-16-18z" fill="#e57145"/><path d="M32 28h-8c0 8 4 13 10 14M64 28h8c0 8-4 13-10 14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M44 52h8v10h-8z" fill="#fff"/><rect x="34" y="62" width="28" height="8" rx="3" fill="#fff"/></svg>'
   };
 
@@ -639,7 +638,7 @@
     r.setAttribute('aria-hidden', 'true'); // o resultado é anunciado pelo rodapé e por anunciar()
     var palco = el('div', 'tl-reacao-palco');
     if (festa) {
-      for (var k = 0; k < 12; k++) {
+      for (var k = 0; k < 10; k++) {
         var e = el('span', 'tl-estrela', ICONE.estrela);
         e.style.setProperty('--ang', (k * 30 + Math.random() * 14 - 7) + 'deg');
         e.style.setProperty('--dist', (95 + Math.random() * 45) + 'px');
@@ -648,19 +647,8 @@
         e.style.setProperty('--cor', CORES_ESTRELA[k % CORES_ESTRELA.length]);
         palco.appendChild(e);
       }
-    } else {
-      var nuvem = el('div', 'tl-nuvem', ICONE.nuvem);
-      [28, 50, 72, 92, 40, 82].forEach(function (x, k) {
-        var g = el('span', 'tl-gota');
-        g.style.left = x + 'px';
-        g.style.setProperty('--atraso', (k * 0.15 + (k > 3 ? 0.07 : 0)) + 's');
-        nuvem.appendChild(g);
-      });
-      palco.appendChild(nuvem);
     }
-    var boneco = el('div', 'tl-personagem');
-    boneco.appendChild(el('div', 'tl-sprite'));
-    palco.appendChild(boneco);
+    palco.appendChild(el('div', 'tl-reacao-boneco'));
     r.appendChild(palco);
     r.appendChild(texto('p', 'tl-reacao-texto', titulo));
     l.tela.insertBefore(r, l.rodape);
@@ -916,6 +904,8 @@
     desenharTrilha();
     posicionarPersonagem(estado.feitos);
     apresentacao(retomando);
+    // Carrega já os sprites das reações, para aparecerem na hora do primeiro resultado.
+    ['media/alegre.png', 'media/triste.png'].forEach(function (src) { new Image().src = src; });
   }
 
   window.TalesLudos = { iniciar: iniciar };

@@ -20,11 +20,14 @@ const RUNTIME_FILES = [
   'media/tales-ludos.svg',
   'media/favicon.svg',
   'media/walk.png',
-  'media/idle.png'
+  'media/idle.png',
+  'media/alegre.png',
+  'media/triste.png'
 ]
 
+// ?v= (versão do build, ver vite.config.js) evita copiar para o pacote um arquivo antigo do cache.
 function runtimeUrl(path) {
-  return `${import.meta.env.BASE_URL}game/${path}`
+  return `${import.meta.env.BASE_URL}game/${path}?v=${__VERSAO_MOTOR__}`
 }
 
 function imageExt(project) {
@@ -193,5 +196,5 @@ export function gameZipName(project) {
 
 // Abre a visualização local (public/game/preview.html lê o projeto do IndexedDB).
 export function previewUrl(project) {
-  return `${import.meta.env.BASE_URL}game/preview.html?id=${encodeURIComponent(project.id)}`
+  return `${import.meta.env.BASE_URL}game/preview.html?id=${encodeURIComponent(project.id)}&v=${__VERSAO_MOTOR__}`
 }

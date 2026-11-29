@@ -17,15 +17,16 @@ eXeLearning online.
 
 [![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo.mp4)
 
-*Clique na imagem para assistir (4min35s).* O vídeo mostra, do início ao fim, a construção do jogo
+*Clique na imagem para assistir (3min48s).* O vídeo mostra, do início ao fim, a construção do jogo
 "Noite estrelada de Van Gogh":
 
 1. **Dados do jogo**: título, apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
    alinhamento ao centro), a pintura como imagem de fundo e a área de conhecimento;
 2. **Mapa**: os quatro locais marcados sobre a pintura;
 3. **Cenas e desafios** de múltipla escolha em cada local (do 2º ao 4º local, em velocidade acelerada);
-4. **Jogando a trilha**: apresentação, cena, desafio e **Verificar**; o personagem caminha até o próximo local; um
-   erro proposital mostra a perda de uma vida e as opções **Rever a cena** e **Tentar de novo**; no fim, a nota;
+4. **Jogando a trilha**: apresentação, cena, desafio e **Verificar**; o personagem festeja o acerto e caminha até o
+   próximo local, cuja cena abre sozinha; um erro proposital deixa o personagem triste, custa uma vida e mostra a cena
+   de novo; no fim, a nota;
 5. **Salvar projeto em arquivo** (`.tlud`) e **Exportar jogo (.zip)** para publicar ou enviar ao Moodle.
 
 O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele também está na página inicial do site.
@@ -46,7 +47,9 @@ o site com `vite preview`, grava a construção do jogo (cerca de 5 minutos) e s
 mostra a duração do vídeo: atualize-a acima.
 
 - [gravar.mjs](scripts/video-tutorial/gravar.mjs): o roteiro (textos do jogo, legendas, cliques e esperas), com
-  `puppeteer-core`. Grava em três partes; a do meio (cenas e desafios dos locais 2 a 4) é acelerada em 3x.
+  `puppeteer-core`. Grava em três partes; a do meio (cenas e desafios dos locais 2 a 4) é acelerada em 3x. Usa um
+  gravador próprio (e não `page.screencast()`, que descarta quadros quando a página anima a 60 quadros/s e deixava
+  as animações aceleradas no vídeo).
 - [gravar.sh](scripts/video-tutorial/gravar.sh): build, servidor, gravação, junção das partes e o MP4 final.
 - [imagens/](scripts/video-tutorial/imagens/): a pintura (fundo do mapa) e a imagem da apresentação.
 
@@ -177,13 +180,13 @@ puros, sem dependências, com a identidade visual da marca:
 - **Lição por local**: a cena e depois o desafio, em tela cheia, com barra de progresso, botão **Verificar** e uma
   faixa de resultado (roxa no acerto, laranja no erro). Locais sem cena vão direto ao desafio.
 - **Reação ao resultado**: depois de **Verificar**, o personagem aparece no lugar da lição reagindo à resposta:
-  - **acerto**: festeja (pulos, um giro e estrelas coloridas) com uma frase como "Muito bem!" ou "Mandou bem!"; após
-    cerca de 2,4 s, ele caminha até o próximo local;
-  - **erro**: fica triste (acinzentado, cabisbaixo, com uma nuvem de chuva) com "Não foi dessa vez…"; após cerca de
-    2,8 s, a cena do local é mostrada de novo (ou o desafio, se não houver cena).
+  - **acerto**: pula de alegria, de braços para cima, com estrelas coloridas em volta, e uma frase como
+    "Muito bem!" ou "Mandou bem!"; após cerca de 2,4 s, ele caminha até o próximo local;
+  - **erro**: fica triste, senta e chora (a sequência toca uma vez e depois repete só o choro), com "Não foi dessa
+    vez…"; após cerca de 2,8 s, a cena do local é mostrada de novo (ou o desafio, se não houver cena).
 
   Uma barrinha no botão principal mostra o tempo até o jogo seguir sozinho; clicar nele pula a espera. As reações
-  são animações CSS feitas com os sprites do próprio personagem, sem arquivos novos.
+  usam os sprites `media/alegre.png` e `media/triste.png` (8 quadros cada).
 - **Vidas**: 3 corações. Cada erro custa uma vida; enquanto o personagem está triste, o jogador pode ir direto ao
   desafio com **Tentar de novo**. Sem vidas, o jogo espera o clique em **Rever a cena**, e o jogador relê a cena e
   recebe vidas novas. Em lacunas e associações, as respostas certas ficam travadas.
@@ -199,8 +202,11 @@ public/game/js/jogo.js       motor (trilha, lições, vidas, fim de jogo)
 public/game/js/scorm.js      comunicação com o LMS (SCORM 1.2)
 public/game/css/jogo.css     estilos com as cores da marca
 public/game/font/            Inter (woff2) e sua licença OFL, para funcionar offline
-public/game/media/           símbolo da marca e sprites do personagem (idle.png parado, walk.png andando; 15
-                             quadros de 128 × 128 px, com o boneco na metade esquerda de cada quadro)
+public/game/media/           símbolo da marca e sprites do personagem: idle.png (parado) e walk.png (andando),
+                             15 quadros de 128 × 128 px com o boneco na metade esquerda de cada quadro;
+                             alegre.png e triste.png (reações), 8 quadros gerados por scripts/sprites/
+scripts/sprites/             montar.py e as imagens originais das reações: recorta os 8 quadros, alinha
+                             todos pela sombra no chão e grava as tiras em public/game/media/
 public/game/index.html       jogo de exemplo ("Descobrimento do Brasil")
 public/game/preview.html     visualização do editor (lê o projeto do IndexedDB)
 ```

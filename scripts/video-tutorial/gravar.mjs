@@ -13,6 +13,7 @@
 import puppeteer from 'puppeteer-core'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { spawn } from 'node:child_process'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const [BASE = 'http://localhost:4173/', ASSETS = path.join(HERE, 'imagens'), OUT = '.'] = process.argv.slice(2)
@@ -286,6 +287,12 @@ async function clickOption(text) {
   await click(h.asElement())
 }
 
+// Espera a cena do local n na tela (depois da caminhada ou da reação ao erro).
+const waitScene = n => page.waitForFunction(n => {
+  const r = document.querySelector('.tl-licao:not(.tl-com-reacao) .tl-rotulo')
+  return r && r.textContent === `Local ${n} · Cena`
+}, { timeout: 25000 }, n)
+
 async function answer(optionText) {
   const radio = await page.waitForFunction(t =>
     [...document.querySelectorAll('input[type="radio"]')].find(r => r.value === t && r.offsetParent), {}, optionText)
@@ -298,11 +305,59 @@ await page.goto(BASE, { waitUntil: 'networkidle0' })
 await tl('card', `<img src="${LOGO}" alt=""><h1>Como criar um jogo no Tales Ludos</h1><p>Exemplo: “Noite estrelada de Van Gogh”</p>`, true)
 await sleep(900)
 let part = 1
-let recorder = await page.screencast({ path: path.join(OUT, 'parte1.webm') })
+// Gravador próprio, no lugar de page.screencast(): o do puppeteer arredonda o intervalo entre
+// quadros para um número inteiro de quadros do vídeo, e a 60 quadros/s (página animando) esse
+// intervalo vira zero. Os trechos com animação (festa, caminhada) ficavam acelerados no vídeo.
+// Aqui a fração que sobra é acumulada, e cada quadro dura no vídeo o mesmo que durou na tela.
+const FPS = 25
+async function record(file) {
+  const ff = spawn('ffmpeg', ['-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS),
+    '-i', 'pipe:0', '-an', '-c:v', 'libvpx-vp9', '-deadline', 'realtime', '-cpu-used', '8', '-crf', '20', '-b:v', '0',
+    '-y', file], { stdio: ['pipe', 'ignore', 'inherit'] })
+  const closed = new Promise((resolve, reject) => {
+    ff.on('error', reject)
+    ff.on('close', code => (code === 0 ? resolve() : reject(new Error(`ffmpeg terminou com código ${code}`))))
+  })
+  let queue = Promise.resolve()
+  const write = (buf, n) => {
+    for (let i = 0; i < n; i++) {
+      queue = queue.then(() => new Promise(resolve => (ff.stdin.write(buf) ? resolve() : ff.stdin.once('drain', resolve))))
+    }
+  }
+  let last = null, lastTime = 0, acc = 0
+  const advance = time => { // escreve o último quadro pelo tempo que ele ficou na tela
+    acc += (time - lastTime) * FPS
+    const n = Math.floor(acc)
+    acc -= n
+    write(last, n)
+    lastTime = time
+  }
+  const client = await page.createCDPSession()
+  client.on('Page.screencastFrame', e => {
+    client.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {})
+    const time = e.metadata.timestamp ?? Date.now() / 1000
+    if (last) advance(time)
+    else lastTime = time
+    last = Buffer.from(e.data, 'base64')
+  })
+  await client.send('Page.startScreencast', { format: 'jpeg', quality: 95, maxWidth: W, maxHeight: H })
+  return {
+    async stop() {
+      await client.send('Page.stopScreencast').catch(() => {})
+      await client.detach().catch(() => {})
+      if (last) advance(Date.now() / 1000) // a tela ficou parada até agora
+      await queue
+      ff.stdin.end()
+      await closed
+    }
+  }
+}
+
+let recorder = await record(path.join(OUT, 'parte1.webm'))
 async function nextPart() {
   await recorder.stop()
   part++
-  recorder = await page.screencast({ path: path.join(OUT, `parte${part}.webm`) })
+  recorder = await record(path.join(OUT, `parte${part}.webm`))
 }
 try {
   await sleep(4200)
@@ -420,39 +475,35 @@ try {
   await sleep(1200)
   await clickOption(GAME.steps[0].options[GAME.steps[0].correct])
   await click(await gameButton('Verificar'))
-  await caption('Acertou!', 1800)
-  await click(await gameButton('Continuar'))
-  await caption('O personagem <b>caminha</b> e o próximo local é liberado.', 3000)
+  await caption('Acertou! O personagem <b>festeja</b>…', 2600)
+  await caption('…e <b>caminha</b> até o próximo local. A cena seguinte abre sozinha.')
 
-  await click('.tl-no.tl-atual')
+  await waitScene(2)
+  await sleep(1400)
   await caption('')
   await click(await gameButton('Continuar'))
   await clickOption(GAME.steps[1].options[GAME.steps[1].correct])
   await click(await gameButton('Verificar'))
-  await sleep(700)
-  await click(await gameButton('Continuar'))
-  await sleep(2600)
 
-  await click('.tl-no.tl-atual')
+  await waitScene(3)
+  await sleep(900)
   await click(await gameButton('Continuar'))
   await caption('E se o jogador <b>errar</b>?')
   await clickOption(GAME.steps[2].options[0]) // resposta errada, de propósito
   await click(await gameButton('Verificar'))
-  await caption('Perde uma <b>vida</b> ❤ e pode rever a cena ou tentar de novo.', 4200)
-  await click(await gameButton('Tentar de novo'))
+  await caption('O personagem fica <b>triste</b> e o jogador perde uma <b>vida</b> ❤…', 2900)
+  await waitScene(3)
+  await caption('…e a <b>cena</b> aparece de novo, para ele reler antes de tentar outra vez.', 3600)
   await caption('')
+  await click(await gameButton('Continuar'))
   await clickOption(GAME.steps[2].options[GAME.steps[2].correct])
   await click(await gameButton('Verificar'))
-  await sleep(700)
-  await click(await gameButton('Continuar'))
-  await sleep(2600)
 
-  await click('.tl-no.tl-atual')
+  await waitScene(4)
+  await sleep(900)
   await click(await gameButton('Continuar'))
   await clickOption(GAME.steps[3].options[GAME.steps[3].correct])
   await click(await gameButton('Verificar'))
-  await sleep(700)
-  await click(await gameButton('Continuar'))
   await gameButton('Jogar de novo')
   await caption('No fim, a <b>nota</b>. No Moodle, ela vai direto para o livro de notas.', 5000)
 

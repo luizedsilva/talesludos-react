@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Visualização - Tales Ludos</title>
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/jogo.css">
+  <link rel="stylesheet" href="css/jogo.css?v=__VERSAO__">
 </head>
 <body>
   <img id="mapa" alt="" hidden>
@@ -80,7 +80,7 @@
         });
       }).then(function () {
         msg.remove();
-        return loadScript('js/jogo.js');
+        return loadScript('js/jogo.js?v=__VERSAO__');
       }).catch(function (err) {
         fail(err.message || String(err));
       });
