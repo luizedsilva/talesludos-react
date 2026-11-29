@@ -296,7 +296,7 @@
     var dist = Math.sqrt(dx * dx + dy * dy);
     if (dist < 1) { posicionarPersonagem(i + 1); depois(); return; }
 
-    var passada = tam * 0.8; // distância percorrida em um ciclo completo do sprite (15 quadros)
+    var passada = tam * 0.8; // distância percorrida em um ciclo completo do sprite (12 quadros)
     var duracao = Math.min(3.2, Math.max(0.9, dist / (tam * 1.25))); // segundos
     var rampa = Math.min(0.3, duracao * 0.2);
     var vmax = 1 / (duracao - rampa);
@@ -320,8 +320,8 @@
       pers.style.left = (a.x + (b.x - a.x) * f) + '%';
       pers.style.top = (a.y + (b.y - a.y) * f) + '%';
       pers.style.setProperty('--desloc', String(ladoA + (ladoB - ladoA) * f));
-      var n = Math.floor((f * dist / passada) * 15) % 15;
-      ui.sprite.style.backgroundPosition = (-n * tam) + 'px 0';
+      var n = Math.floor((f * dist / passada) * 12) % 12;
+      ui.sprite.style.backgroundPosition = (100 * n / 11) + '% 0';
       if (f < 1) { caminhada.quadro = requestAnimationFrame(quadro); return; }
       caminhada = null;
       pers.classList.remove('tl-andando');

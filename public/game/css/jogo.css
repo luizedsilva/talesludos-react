@@ -391,9 +391,9 @@ button {
 }
 
 /* Personagem
-   Os quadros dos sprites (idle.png, walk.png) têm 128 × 128 px, mas o boneco ocupa só a metade
-   esquerda de cada quadro: o elemento mostra essa metade, assim o espelhamento (virar para a
-   esquerda) gira em torno do centro do boneco, sem salto. */
+   Os quadros dos sprites (idle.png: 8 quadros; walk.png: 12) têm 180 × 184 px, com o boneco
+   centrado: o elemento mostra um quadro inteiro, assim o espelhamento (virar para a esquerda)
+   gira em torno do centro do boneco, sem salto. Os pés ficam a 94% da altura do quadro. */
 .tl-personagem {
   --tam: clamp(56px, 9vw, 88px);
   /* Distância do centro do boneco ao centro do nó, em tamanhos do boneco
@@ -402,9 +402,9 @@ button {
   --vira: 1;
   position: absolute;
   z-index: 2;
-  width: calc(var(--tam) * 0.5);
+  width: calc(var(--tam) * 180 / 184);
   height: var(--tam);
-  transform: translate(calc(-50% + var(--desloc) * var(--tam)), -84%) scaleX(var(--vira));
+  transform: translate(calc(-50% + var(--desloc) * var(--tam)), -94%) scaleX(var(--vira));
   pointer-events: none;
 }
 
@@ -421,8 +421,8 @@ button {
   content: '';
   position: absolute;
   left: 50%;
-  top: 84%;
-  width: 90%;
+  top: 89%;
+  width: 62%;
   height: 10%;
   transform: translateX(-50%);
   border-radius: 50%;
@@ -434,21 +434,25 @@ button {
   position: absolute;
   inset: 0;
   background-image: url('../media/idle.png');
-  background-size: calc(var(--tam) * 15) var(--tam);
+  background-size: 800% 100%;
   background-repeat: no-repeat;
-  animation: tl-sprite 0.9s steps(15) infinite;
+  animation: tl-sprite 1.6s steps(8) infinite;
 }
 
 /* Caminhando: o quadro é escolhido pelo script conforme a distância percorrida,
-   para os pés acompanharem o deslocamento. */
+   para os pés acompanharem o deslocamento. No walk.png os pés ficam um pouco mais acima
+   (a 90% do quadro), por isso o sprite desce um pouco para pisar na mesma linha. */
 .tl-andando .tl-sprite {
   background-image: url('../media/walk.png');
+  background-size: 1200% 100%;
+  top: 4%;
+  bottom: -4%;
   animation: none;
 }
 
 @keyframes tl-sprite {
   from { background-position: 0 0; }
-  to { background-position: calc(var(--tam) * -15) 0; }
+  to { background-position: calc(100% * 8 / 7) 0; }
 }
 
 /* Reação ao resultado do desafio: o personagem festeja ou fica triste. */
@@ -482,8 +486,8 @@ button {
   justify-content: center;
 }
 
-/* Sprites de reação (media/alegre.png e media/triste.png): 8 quadros lado a lado, montados por
-   scripts/sprites/montar.py com o boneco centrado e a sombra na mesma linha em todos. */
+/* Sprites de reação (media/alegre.png e media/triste.png): 8 quadros de 180 × 184 px lado a lado,
+   com o boneco centrado. */
 .tl-reacao-boneco {
   position: relative;
   height: min(260px, 38vh);
@@ -493,7 +497,7 @@ button {
 
 /* Alegre: o pulo inteiro (8 quadros) em loop. */
 .tl-festeja .tl-reacao-boneco {
-  aspect-ratio: 188 / 256;
+  aspect-ratio: 180 / 184;
   background-image: url('../media/alegre.png');
   background-position: calc(100% * 3 / 7) 0; /* braços para cima, se as animações estiverem desligadas */
   animation: tl-quadros-8 1.1s steps(8) infinite;
@@ -504,12 +508,12 @@ button {
   to { background-position: calc(100% * 8 / 7) 0; }
 }
 
-/* Triste: a sequência toca uma vez (até sentar chorando) e depois repete só o choro (quadros 6 a 8). */
+/* Triste: a sequência toca uma vez (até sentar chorando) e depois repete só o choro (quadros 7 e 8). */
 .tl-triste .tl-reacao-boneco {
-  aspect-ratio: 207 / 256;
+  aspect-ratio: 180 / 184;
   background-image: url('../media/triste.png');
   background-position: 100% 0;
-  animation: tl-triste-entra 1.5s steps(7) forwards, tl-triste-chora 0.9s steps(3) 1.5s infinite;
+  animation: tl-triste-entra 1.5s steps(7) forwards, tl-triste-chora 0.8s steps(2) 1.5s infinite;
 }
 
 @keyframes tl-triste-entra {
@@ -518,7 +522,7 @@ button {
 }
 
 @keyframes tl-triste-chora {
-  from { background-position: calc(100% * 5 / 7) 0; }
+  from { background-position: calc(100% * 6 / 7) 0; }
   to { background-position: calc(100% * 8 / 7) 0; }
 }
 

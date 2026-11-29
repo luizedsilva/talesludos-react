@@ -202,11 +202,9 @@ public/game/js/jogo.js       motor (trilha, lições, vidas, fim de jogo)
 public/game/js/scorm.js      comunicação com o LMS (SCORM 1.2)
 public/game/css/jogo.css     estilos com as cores da marca
 public/game/font/            Inter (woff2) e sua licença OFL, para funcionar offline
-public/game/media/           símbolo da marca e sprites do personagem: idle.png (parado) e walk.png (andando),
-                             15 quadros de 128 × 128 px com o boneco na metade esquerda de cada quadro;
-                             alegre.png e triste.png (reações), 8 quadros gerados por scripts/sprites/
-scripts/sprites/             montar.py e as imagens originais das reações: recorta os 8 quadros, alinha
-                             todos pela sombra no chão e grava as tiras em public/game/media/
+public/game/media/           símbolo da marca e sprites do personagem, em quadros de 180 × 184 px com o
+                             boneco centrado: idle.png (parado, 8 quadros), walk.png (andando, 12 quadros),
+                             alegre.png e triste.png (reações, 8 quadros cada)
 public/game/index.html       jogo de exemplo ("Descobrimento do Brasil")
 public/game/preview.html     visualização do editor (lê o projeto do IndexedDB)
 ```
