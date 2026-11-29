@@ -224,6 +224,6 @@ falso).
 
 ## Idealização e contato
 
-Projeto idealizado por **Luiz Eduardo da Silva** (UNIFAL-MG).
+Projeto idealizado pelo **Prof. Luiz Eduardo da Silva** (UNIFAL-MG).
 
 Contato: [talesludos@gmail.com](mailto:talesludos@gmail.com)
