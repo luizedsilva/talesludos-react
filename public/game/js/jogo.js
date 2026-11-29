@@ -20,6 +20,8 @@
     errado: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>',
     cadeado: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
     fechar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    estrela: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.9 6.4 7 .8-5.2 4.7 1.5 6.9L12 17.1l-6.2 3.5 1.5-6.9L2.1 9l7-.8z"/></svg>',
+    nuvem: '<svg viewBox="0 0 120 60" aria-hidden="true"><path fill="#9aa3b5" d="M28 54a18 18 0 0 1-2-35.9A24 24 0 0 1 71 12a17 17 0 0 1 26 10.5A16 16 0 0 1 96 54z"/><path fill="#b7bfcd" d="M30 46a12 12 0 0 1 0-24 18 18 0 0 1 34-6 13 13 0 0 1 22 8 10 10 0 0 1 8 18z" opacity=".55"/></svg>',
     trofeu: '<svg class="tl-trofeu" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#5a3aba"/><path d="M32 24h32v10c0 10-7 18-16 18s-16-8-16-18z" fill="#e57145"/><path d="M32 28h-8c0 8 4 13 10 14M64 28h8c0 8-4 13-10 14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M44 52h8v10h-8z" fill="#fff"/><rect x="34" y="62" width="28" height="8" rx="3" fill="#fff"/></svg>'
   };
 
@@ -140,6 +142,8 @@
     ui.svg.setAttribute('aria-hidden', 'true');
     ui.mapa.appendChild(ui.svg);
     ui.personagem = el('div', 'tl-personagem');
+    ui.sprite = el('div', 'tl-sprite');
+    ui.personagem.appendChild(ui.sprite);
     ui.mapa.appendChild(ui.personagem);
     palco.appendChild(ui.mapa);
     ui.dica = el('p', 'tl-dica');
@@ -244,37 +248,90 @@
     atualizarTopo(false);
   }
 
-  function posicionarPersonagem(i) {
-    var p = pos(Math.min(i, locais.length - 1));
-    ui.personagem.classList.toggle('tl-direita', p.x < 15);
-    ui.personagem.style.transition = 'none';
-    ui.personagem.style.left = p.x + '%';
-    ui.personagem.style.top = p.y + '%';
-    void ui.personagem.offsetWidth;
-    ui.personagem.style.transition = '';
+  // Lado do nó em que o personagem fica parado (em tamanhos do boneco; ver .tl-personagem no CSS).
+  var LADO_ESQ = -0.62, LADO_DIR = 0.62;
+  var caminhada = null; // { quadro: id do requestAnimationFrame }
+
+  function ladoDe(p) {
+    return p.x < 15 ? LADO_DIR : LADO_ESQ;
   }
 
-  // Personagem caminha do local i ao local i + 1.
+  function semMovimento() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function pararCaminhada() {
+    if (!caminhada) return;
+    cancelAnimationFrame(caminhada.quadro);
+    caminhada = null;
+    var pers = ui.personagem;
+    pers.classList.remove('tl-andando');
+    pers.style.removeProperty('--desloc');
+    ui.sprite.style.backgroundPosition = '';
+  }
+
+  function posicionarPersonagem(i) {
+    pararCaminhada();
+    var p = pos(Math.min(i, locais.length - 1));
+    ui.personagem.classList.toggle('tl-direita', ladoDe(p) === LADO_DIR);
+    ui.personagem.style.left = p.x + '%';
+    ui.personagem.style.top = p.y + '%';
+  }
+
+  // Personagem caminha do local i ao local i + 1, em velocidade constante (com uma pequena
+  // aceleração na saída e freada na chegada). O quadro do sprite acompanha a distância
+  // percorrida, para os passos combinarem com o deslocamento.
   function caminhar(i, depois) {
     if (i + 1 >= locais.length) { depois(); return; }
     var a = pos(i), b = pos(i + 1);
+    if (semMovimento()) { posicionarPersonagem(i + 1); depois(); return; }
+    pararCaminhada();
+
     var pers = ui.personagem;
-    pers.classList.toggle('tl-esquerda', b.x < a.x);
+    var tam = pers.offsetHeight || 80;
+    var larg = ui.mapa.clientWidth, alt = ui.mapa.clientHeight;
+    var ladoA = ladoDe(a), ladoB = ladoDe(b);
+    // posição real (px) dos pés no início e no fim, incluindo o lado do nó
+    var xa = a.x / 100 * larg + ladoA * tam, xb = b.x / 100 * larg + ladoB * tam;
+    var dx = xb - xa, dy = (b.y - a.y) / 100 * alt;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 1) { posicionarPersonagem(i + 1); depois(); return; }
+
+    var passada = tam * 0.8; // distância percorrida em um ciclo completo do sprite (15 quadros)
+    var duracao = Math.min(3.2, Math.max(0.9, dist / (tam * 1.25))); // segundos
+    var rampa = Math.min(0.3, duracao * 0.2);
+    var vmax = 1 / (duracao - rampa);
+    // fração do caminho já percorrida no instante t (perfil de velocidade trapezoidal)
+    function fracao(t) {
+      if (t <= 0) return 0;
+      if (t >= duracao) return 1;
+      if (t < rampa) return vmax * t * t / (2 * rampa);
+      if (t > duracao - rampa) return 1 - vmax * (duracao - t) * (duracao - t) / (2 * rampa);
+      return vmax * (rampa / 2 + (t - rampa));
+    }
+
+    pers.classList.remove('tl-direita');
+    pers.classList.toggle('tl-esquerda', dx < 0);
     pers.classList.add('tl-andando');
-    var fim = false;
-    function terminou() {
-      if (fim) return;
-      fim = true;
+    var inicio = null;
+    caminhada = {};
+    function quadro(agora) {
+      if (inicio == null) inicio = agora;
+      var f = fracao((agora - inicio) / 1000);
+      pers.style.left = (a.x + (b.x - a.x) * f) + '%';
+      pers.style.top = (a.y + (b.y - a.y) * f) + '%';
+      pers.style.setProperty('--desloc', String(ladoA + (ladoB - ladoA) * f));
+      var n = Math.floor((f * dist / passada) * 15) % 15;
+      ui.sprite.style.backgroundPosition = (-n * tam) + 'px 0';
+      if (f < 1) { caminhada.quadro = requestAnimationFrame(quadro); return; }
+      caminhada = null;
       pers.classList.remove('tl-andando');
+      pers.style.removeProperty('--desloc');
+      pers.classList.toggle('tl-direita', ladoB === LADO_DIR);
+      ui.sprite.style.backgroundPosition = '';
       depois();
     }
-    pers.addEventListener('transitionend', terminou, { once: true });
-    setTimeout(terminou, 2200);
-    requestAnimationFrame(function () {
-      pers.classList.toggle('tl-direita', b.x < 15);
-      pers.style.left = b.x + '%';
-      pers.style.top = b.y + '%';
-    });
+    caminhada.quadro = requestAnimationFrame(quadro);
   }
 
   // ---------------------------------------------------------------------------------------
@@ -321,6 +378,9 @@
 
   function fecharLicao() {
     if (!licao) return;
+    // Fechar durante a festa conta como continuar (a resposta já foi aceita).
+    if (licao.reacao && licao.reacao.aoFechar) { licao.reacao.aoFechar(); return; }
+    fimReacao();
     document.removeEventListener('keydown', teclaLicao);
     licao.tela.parentNode.removeChild(licao.tela);
     licao = null;
@@ -563,14 +623,92 @@
     return r;
   }
 
+  // ---------------------------------------------------------------------------------------
+  // Reação do personagem ao resultado (festa ou tristeza)
+  // ---------------------------------------------------------------------------------------
+  var FRASES_ACERTO = ['Muito bem!', 'Mandou bem!', 'Isso aí!', 'Excelente!'];
+  var CORES_ESTRELA = ['#e57145', '#5a3aba', '#f5b83d', '#f39a75', '#8c6be0'];
+
+  // Mostra o personagem reagindo no lugar do corpo da lição. Devolve a função que encerra a
+  // reação e chama "seguir"; com "espera" (ms) ela é chamada sozinha depois desse tempo.
+  // "fecharSegue": fechar a lição durante a reação também chama "seguir".
+  function reagir(festa, titulo, espera, seguir, fecharSegue) {
+    var l = licao;
+    fimReacao();
+    var r = el('div', 'tl-reacao ' + (festa ? 'tl-festeja' : 'tl-triste'));
+    r.setAttribute('aria-hidden', 'true'); // o resultado é anunciado pelo rodapé e por anunciar()
+    var palco = el('div', 'tl-reacao-palco');
+    if (festa) {
+      for (var k = 0; k < 12; k++) {
+        var e = el('span', 'tl-estrela', ICONE.estrela);
+        e.style.setProperty('--ang', (k * 30 + Math.random() * 14 - 7) + 'deg');
+        e.style.setProperty('--dist', (95 + Math.random() * 45) + 'px');
+        e.style.setProperty('--atraso', ((k % 3) * 0.4 + Math.random() * 0.15) + 's');
+        e.style.setProperty('--t', (14 + Math.random() * 14) + 'px');
+        e.style.setProperty('--cor', CORES_ESTRELA[k % CORES_ESTRELA.length]);
+        palco.appendChild(e);
+      }
+    } else {
+      var nuvem = el('div', 'tl-nuvem', ICONE.nuvem);
+      [28, 50, 72, 92, 40, 82].forEach(function (x, k) {
+        var g = el('span', 'tl-gota');
+        g.style.left = x + 'px';
+        g.style.setProperty('--atraso', (k * 0.15 + (k > 3 ? 0.07 : 0)) + 's');
+        nuvem.appendChild(g);
+      });
+      palco.appendChild(nuvem);
+    }
+    var boneco = el('div', 'tl-personagem');
+    boneco.appendChild(el('div', 'tl-sprite'));
+    palco.appendChild(boneco);
+    r.appendChild(palco);
+    r.appendChild(texto('p', 'tl-reacao-texto', titulo));
+    l.tela.insertBefore(r, l.rodape);
+    l.tela.classList.add('tl-com-reacao');
+
+    var feito = false;
+    function avancar() {
+      if (feito || licao !== l) return;
+      feito = true;
+      fimReacao();
+      seguir();
+    }
+    l.reacao = { el: r, timer: espera ? setTimeout(avancar, espera) : null, aoFechar: fecharSegue ? avancar : null };
+    return avancar;
+  }
+
+  function fimReacao() {
+    if (!licao || !licao.reacao) return;
+    var r = licao.reacao;
+    licao.reacao = null;
+    clearTimeout(r.timer);
+    if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+    licao.tela.classList.remove('tl-com-reacao');
+  }
+
+  // Botão principal que avança sozinho: a barrinha mostra quanto falta.
+  function botaoAuto(rotulo, classe, espera, acao) {
+    var b = botao(rotulo, (classe || '') + ' tl-auto', acao);
+    b.style.setProperty('--espera', espera + 'ms');
+    return b;
+  }
+
+  // Encerra a reação antes de outra ação (botões secundários do rodapé).
+  function depoisDaReacao(acao) {
+    return function () { fimReacao(); acao(); };
+  }
+
   function verificarResposta() {
     if (licao.ctrl.resposta() == null) return;
     var ok = licao.ctrl.corrigir();
     if (ok) {
       progressoLicao((licao.cena ? 1 : 0) + 1);
       anunciar('Resposta correta.');
-      rodape('tl-ok', resultado(ICONE.certo, 'Muito bem!', 'Resposta correta.'),
-        [botao('Continuar', '', concluirLocal)]);
+      var frase = FRASES_ACERTO[Math.floor(Math.random() * FRASES_ACERTO.length)];
+      var esperaOk = 2400;
+      var seguir = reagir(true, frase, esperaOk, concluirLocal, true);
+      rodape('tl-ok', resultado(ICONE.certo, frase, 'Resposta correta.'),
+        [botaoAuto('Continuar', '', esperaOk, seguir)]);
       licao.principal.focus();
       return;
     }
@@ -583,16 +721,25 @@
 
     if (estado.vidas > 0) {
       anunciar('Resposta incorreta. Você perdeu uma vida.');
+      // Depois da tristeza, a cena é mostrada de novo (ou o desafio, se o local não tem cena).
+      var esperaErro = 2800;
+      var repetir = reagir(false, 'Não foi dessa vez…', esperaErro, licao.cena ? mostrarCena : mostrarDesafio);
       var botoes = [];
-      if (licao.cena) botoes.push(botao('Rever a cena', 'tl-botao-claro', mostrarCena));
-      botoes.push(botao('Tentar de novo', 'tl-botao-laranja', mostrarDesafio));
+      if (licao.cena) {
+        botoes.push(botao('Tentar de novo', 'tl-botao-claro', depoisDaReacao(mostrarDesafio)));
+        botoes.push(botaoAuto('Rever a cena', 'tl-botao-laranja', esperaErro, repetir));
+      } else {
+        botoes.push(botaoAuto('Tentar de novo', 'tl-botao-laranja', esperaErro, repetir));
+      }
       rodape('tl-erro', resultado(ICONE.errado, 'Resposta incorreta',
         'Você perdeu uma vida. ' + (estado.vidas === 1 ? 'Resta 1.' : 'Restam ' + estado.vidas + '.')), botoes);
     } else {
       anunciar('Suas vidas acabaram.');
+      reagir(false, 'Suas vidas acabaram', 0, function () {});
       rodape('tl-erro', resultado(ICONE.coracao.replace('tl-coracao', 'tl-coracao tl-vazio'), 'Suas vidas acabaram',
         'Leia a cena com atenção e tente outra vez. Você ganhou ' + VIDAS + ' vidas novas.'),
         [botao(licao.cena ? 'Rever a cena' : 'Tentar de novo', 'tl-botao-laranja', function () {
+          fimReacao();
           estado.vidas = VIDAS;
           desenharVidas(ui.vidas, false);
           guardarProgresso();
@@ -611,8 +758,12 @@
     desenharTrilha();
     anunciar('Local ' + (i + 1) + ' concluído.');
     caminhar(i, function () {
-      if (estado.feitos >= locais.length) fimDeJogo();
-      else if (ui.noAtual) ui.noAtual.focus();
+      if (estado.feitos >= locais.length) { fimDeJogo(); return; }
+      // Ao chegar, a cena do próximo local abre sozinha (a menos que o jogador já a tenha aberto).
+      setTimeout(function () {
+        if (licao || document.querySelector('.tl-tela')) return;
+        if (estado.feitos < locais.length) abrirLicao(estado.feitos, false);
+      }, 350);
     });
   }
 
