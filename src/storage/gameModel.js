@@ -30,7 +30,8 @@ export function emptyChallenge(id) {
     options: [{ text: '' }, { text: '' }],
     correctOptionIndex: -1,
     answer: '',
-    associations: [{ text: '', associated: '' }]
+    associations: [{ text: '', associated: '' }],
+    feedback: '' // opcional: mostrado no jogo quando o jogador erra
   }
 }
 

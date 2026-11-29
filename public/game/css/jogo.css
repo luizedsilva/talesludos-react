@@ -808,6 +808,14 @@ button {
   line-height: 1.65;
 }
 
+.tl-feedback {
+  white-space: pre-line;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--laranja);
+  border-radius: 12px;
+  background: var(--laranja-claro);
+}
+
 .tl-conteudo img,
 .tl-conteudo video {
   max-width: 100%;

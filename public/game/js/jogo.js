@@ -4,7 +4,8 @@
 //
 // Entrada: variável global "game" (config/game.js), no mesmo formato das versões anteriores:
 //   { title, introduce, marks: { coords: [{ id, x, y }] }, links, scenes: [{ id, content }],
-//     challenges: [{ id, type, content, correct, options, correctOptionIndex, answer, associations }] }
+//     challenges: [{ id, type, content, correct, options, correctOptionIndex, answer, associations, feedback }] }
+// ("feedback" é opcional: texto mostrado ao jogador quando ele erra, antes de rever a cena)
 // e a imagem do mapa em <img id="mapa">.
 (function () {
   'use strict';
@@ -707,33 +708,62 @@
     desenharVidas(ui.vidas, false);
     guardarProgresso();
 
+    var feedback = String(licao.desafio.feedback || '').trim();
+
     if (estado.vidas > 0) {
       anunciar('Resposta incorreta. Você perdeu uma vida.');
-      // Depois da tristeza, a cena é mostrada de novo (ou o desafio, se o local não tem cena).
+      // Depois da tristeza, vem o feedback do autor (se houver) e depois a cena de novo
+      // (ou o desafio, se o local não tem cena).
       var esperaErro = 2800;
-      var repetir = reagir(false, 'Não foi dessa vez…', esperaErro, licao.cena ? mostrarCena : mostrarDesafio);
-      var botoes = [];
-      if (licao.cena) {
-        botoes.push(botao('Tentar de novo', 'tl-botao-claro', depoisDaReacao(mostrarDesafio)));
-        botoes.push(botaoAuto('Rever a cena', 'tl-botao-laranja', esperaErro, repetir));
-      } else {
-        botoes.push(botaoAuto('Tentar de novo', 'tl-botao-laranja', esperaErro, repetir));
-      }
+      var repetir = reagir(false, 'Não foi dessa vez…', esperaErro,
+        feedback ? function () { mostrarFeedback(feedback, botoesRepetir(false)); }
+          : licao.cena ? mostrarCena : mostrarDesafio);
+      var botoes = feedback ? [botaoAuto('Continuar', 'tl-botao-laranja', esperaErro, repetir)]
+        : botoesRepetir(esperaErro, repetir);
       rodape('tl-erro', resultado(ICONE.errado, 'Resposta incorreta',
         'Você perdeu uma vida. ' + (estado.vidas === 1 ? 'Resta 1.' : 'Restam ' + estado.vidas + '.')), botoes);
     } else {
       anunciar('Suas vidas acabaram.');
       reagir(false, 'Suas vidas acabaram', 0, function () {});
+      var recomecar = function () {
+        fimReacao();
+        estado.vidas = VIDAS;
+        desenharVidas(ui.vidas, false);
+        guardarProgresso();
+        if (licao.cena) mostrarCena(); else mostrarDesafio();
+      };
+      var rotulo = licao.cena ? 'Rever a cena' : 'Tentar de novo';
       rodape('tl-erro', resultado(ICONE.coracao.replace('tl-coracao', 'tl-coracao tl-vazio'), 'Suas vidas acabaram',
         'Leia a cena com atenção e tente outra vez. Você ganhou ' + VIDAS + ' vidas novas.'),
-        [botao(licao.cena ? 'Rever a cena' : 'Tentar de novo', 'tl-botao-laranja', function () {
-          fimReacao();
-          estado.vidas = VIDAS;
-          desenharVidas(ui.vidas, false);
-          guardarProgresso();
-          if (licao.cena) mostrarCena(); else mostrarDesafio();
-        })]);
+        [feedback
+          ? botao('Continuar', 'tl-botao-laranja', depoisDaReacao(function () {
+            mostrarFeedback(feedback, [botao(rotulo, 'tl-botao-laranja', recomecar)]);
+          }))
+          : botao(rotulo, 'tl-botao-laranja', recomecar)]);
     }
+    licao.principal.focus();
+  }
+
+  // Botões para repetir a lição depois de um erro. Com "espera" (ms), o principal avança
+  // sozinho chamando "repetir" (o fim da reação); sem ela, são botões comuns.
+  function botoesRepetir(espera, repetir) {
+    var principal = function (rotulo, acao) {
+      return espera ? botaoAuto(rotulo, 'tl-botao-laranja', espera, repetir) : botao(rotulo, 'tl-botao-laranja', acao);
+    };
+    if (!licao.cena) return [principal('Tentar de novo', mostrarDesafio)];
+    return [botao('Tentar de novo', 'tl-botao-claro', depoisDaReacao(mostrarDesafio)), principal('Rever a cena', mostrarCena)];
+  }
+
+  // Feedback do autor para a resposta errada, antes de repetir a lição.
+  function mostrarFeedback(feedback, botoes) {
+    licao.fase = 'feedback';
+    var c = licao.corpo;
+    c.innerHTML = '';
+    c.scrollTop = 0;
+    c.appendChild(texto('span', 'tl-rotulo tl-rotulo-desafio', 'Local ' + (licao.i + 1) + ' · Feedback'));
+    c.appendChild(texto('div', 'tl-conteudo tl-feedback', feedback));
+    rodape('', null, botoes);
+    anunciar(feedback);
     licao.principal.focus();
   }
 

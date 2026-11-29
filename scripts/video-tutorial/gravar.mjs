@@ -43,7 +43,8 @@ const GAME = {
         'considerada uma das mais famosas pinturas de Van Gogh e uma das mais icônicas da arte ocidental.',
       question: 'A pintura retrata a vista da janela do hospício de Saint-Rémy-de-Provence?',
       options: ['Sim', 'Não'],
-      correct: 0
+      correct: 0,
+      feedback: 'Releia o começo da cena: ela conta de onde Van Gogh via a paisagem que pintou.'
     },
     {
       scene: 'Van Gogh pintou a vista da janela em diferentes períodos do dia, sob várias condições, como na alvorada, ' +
@@ -60,7 +61,9 @@ const GAME = {
       question: 'É possível afirmarmos que essa não é a única pintura que retrata a noite da série de pinturas de Van ' +
         'Gogh feitas da janela do hospício?',
       options: ['Sim', 'Não'],
-      correct: 1
+      correct: 1,
+      // Este é o desafio errado de propósito no jogo: o feedback aparece antes de rever a cena.
+      feedback: 'Atenção: a cena diz que a Noite Estrelada é a única pintura noturna da série feita da janela do quarto.'
     },
     {
       scene: 'A lua foi uma estilização, pois registros astronômicos indicam que o astro estivera minguante giboso ' +
@@ -271,6 +274,13 @@ async function fillStep(i, { first }) {
   if (first) await caption('Marque qual é a <b>opção correta</b>…')
   const radios = await page.$$('input[type="radio"][name^="correct-option"]')
   await click(radios[step.correct])
+  if (step.feedback) {
+    if (first) await caption('Se quiser, escreva um <b>feedback</b> para quem errar: ele aparece antes de o jogador rever a cena.')
+    await click('textarea[id^="feedback-"]')
+    if (first) await type(step.feedback, 30)
+    else await typeLong(step.feedback, 25)
+    await sleep(first ? 900 : 300)
+  }
   if (first) await caption('…e clique em <b>Finalizar edição</b>. O editor grava tudo automaticamente.')
   await click(await byText('Finalizar edição', 'button'))
   await sleep(first ? 1500 : 600)
@@ -492,6 +502,12 @@ try {
   await clickOption(GAME.steps[2].options[0]) // resposta errada, de propósito
   await click(await gameButton('Verificar'))
   await caption('O personagem fica <b>triste</b> e o jogador perde uma <b>vida</b> ❤…', 2900)
+  await page.waitForFunction(() => {
+    const r = document.querySelector('.tl-licao:not(.tl-com-reacao) .tl-rotulo')
+    return r && r.textContent === 'Local 3 · Feedback'
+  }, { timeout: 25000 })
+  await caption('…aparece o <b>feedback</b> escrito pelo autor…', 4200)
+  await click(await gameButton('Rever a cena'))
   await waitScene(3)
   await caption('…e a <b>cena</b> aparece de novo, para ele reler antes de tentar outra vez.', 3600)
   await caption('')

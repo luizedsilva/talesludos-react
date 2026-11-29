@@ -17,16 +17,17 @@ eXeLearning online.
 
 [![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo.mp4)
 
-*Clique na imagem para assistir (3min48s).* O vídeo mostra, do início ao fim, a construção do jogo
+*Clique na imagem para assistir (4min01s).* O vídeo mostra, do início ao fim, a construção do jogo
 "Noite estrelada de Van Gogh":
 
 1. **Dados do jogo**: título, apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
    alinhamento ao centro), a pintura como imagem de fundo e a área de conhecimento;
 2. **Mapa**: os quatro locais marcados sobre a pintura;
-3. **Cenas e desafios** de múltipla escolha em cada local (do 2º ao 4º local, em velocidade acelerada);
+3. **Cenas e desafios** de múltipla escolha em cada local (do 2º ao 4º local, em velocidade acelerada), com o
+   **feedback para resposta errada** no 1º e no 3º local;
 4. **Jogando a trilha**: apresentação, cena, desafio e **Verificar**; o personagem festeja o acerto e caminha até o
-   próximo local, cuja cena abre sozinha; um erro proposital deixa o personagem triste, custa uma vida e mostra a cena
-   de novo; no fim, a nota;
+   próximo local, cuja cena abre sozinha; um erro proposital deixa o personagem triste, custa uma vida, mostra o
+   feedback do autor e depois a cena de novo; no fim, a nota;
 5. **Salvar projeto em arquivo** (`.tlud`) e **Exportar jogo (.zip)** para publicar ou enviar ao Moodle.
 
 O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele também está na página inicial do site.
@@ -119,6 +120,8 @@ distorça e respeite a área de preservação ao redor dela.
   proporção) e use a barra que aparece embaixo para alinhar à esquerda, ao centro ou à direita, diminuir, aumentar,
   ocupar a largura toda ou apagar. No editor, o vídeo não toca (o toque serve para selecioná-lo); no jogo ele toca
   normalmente.
+- **Feedback para resposta errada** (opcional): em cada desafio, um campo de texto com uma orientação para o
+  jogador que errar. Se preenchido, aparece no jogo depois do erro, antes de o jogador rever a cena.
 - **Salvar projeto em arquivo**: baixa um `.tlud` (zip com `project.json` e a imagem de fundo). Use como cópia de
   segurança ou para continuar em outro computador, com **Abrir projeto**.
 - **Visualizar**: abre o jogo em uma nova aba (`public/game/preview.html`, que lê o projeto do IndexedDB).
@@ -185,7 +188,9 @@ puros, sem dependências, com a identidade visual da marca:
   - **acerto**: pula de alegria, de braços para cima, com estrelas coloridas em volta, e uma frase como
     "Muito bem!" ou "Mandou bem!"; após cerca de 2,4 s, ele caminha até o próximo local;
   - **erro**: fica triste, senta e chora (a sequência toca uma vez e depois repete só o choro), com "Não foi dessa
-    vez…"; após cerca de 2,8 s, a cena do local é mostrada de novo (ou o desafio, se não houver cena).
+    vez…"; após cerca de 2,8 s, a cena do local é mostrada de novo (ou o desafio, se não houver cena). Se o
+    autor escreveu um **feedback para resposta errada** no desafio, ele aparece antes, numa tela própria, e o
+    jogo espera o jogador escolher **Rever a cena** ou **Tentar de novo**.
 
   Uma barrinha no botão principal mostra o tempo até o jogo seguir sozinho; clicar nele pula a espera. As reações
   usam os sprites `media/alegre.png` e `media/triste.png` (8 quadros cada).
@@ -216,7 +221,8 @@ public/game/preview.html     visualização do editor (lê o projeto do IndexedD
 O motor espera, em `config/game.js`, um objeto `game` com `title`, `introduce`,
 `marks.coords` (frações 0..1 da área do mapa, que tem proporção 700×500), `links` sequenciais (marca k → k+1) e
 `scenes`/`challenges` ligados à marca pelo `id`. Tipos de desafio: 1 verdadeiro ou falso, 2 múltipla escolha,
-3 preenchimento de lacuna (palavras entre `$`), 4 associação, 5 resposta curta.
+3 preenchimento de lacuna (palavras entre `$`), 4 associação, 5 resposta curta. O campo `feedback` (texto, opcional)
+é mostrado ao jogador quando ele erra o desafio.
 
 Os arquivos `.tlud` são compatíveis com os da versão Vue com armazenamento local, e o formato de `config/game.js` é o
 mesmo das versões anteriores: jogos antigos rodam no motor novo (desafios sem `type` são tratados como verdadeiro ou

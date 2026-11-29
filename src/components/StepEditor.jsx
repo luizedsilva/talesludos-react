@@ -118,6 +118,20 @@ export default function StepEditor({ index, initial, onFinish, onDelete, onCance
         </Form.Group>
       )}
 
+      {type !== 0 && (
+        <Form.Group className="mt-3" controlId={`feedback-${number}`}>
+          <Form.Label className="mb-1">Feedback para resposta errada <span className="text-muted">(opcional)</span></Form.Label>
+          <Form.Control
+            as="textarea"
+            rows={2}
+            placeholder="Escreva uma orientação para o jogador que errar"
+            value={challenge.feedback}
+            onChange={e => update({ feedback: e.target.value })}
+          />
+          <Form.Text>Se preenchido, aparece ao jogador quando ele erra, antes de rever a cena.</Form.Text>
+        </Form.Group>
+      )}
+
       {errors.length > 0 && (
         <Alert variant="danger" className="mt-3 mb-0 py-2">
           Corrija antes de finalizar: {errors.join('; ')}.
