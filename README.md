@@ -68,8 +68,8 @@ A página traz:
 - **Conheça a Lia**: a personagem guia dos jogos, com o retrato (`public/images/lia.webp`) e os sprites do motor
   animados (espera, caminhada, comemoração e tristeza);
 - o [vídeo tutorial](#vídeo-tutorial) com a construção do jogo "Noite estrelada de Van Gogh";
-- **Por que usar**, **Sobre** (o projeto e seus valores: colaboração, acolhimento, disseminação e acessibilidade) e o
-  **Histórico** das versões;
+- **Por que usar**, **Sobre** (o projeto e seus valores: colaboração, acolhimento, disseminação e acessibilidade),
+  **Como citar** (a referência do manual, com botão para copiar) e o **Histórico** das versões;
 - **Apoio** (CAPES, UNIFAL-MG) e **Desenvolvido com** (React, p5.js).
 
 ## Identidade visual
@@ -227,6 +227,12 @@ O motor espera, em `config/game.js`, um objeto `game` com `title`, `introduce`,
 Os arquivos `.tlud` são compatíveis com os da versão Vue com armazenamento local, e o formato de `config/game.js` é o
 mesmo das versões anteriores: jogos antigos rodam no motor novo (desafios sem `type` são tratados como verdadeiro ou
 falso).
+
+## Como citar
+
+SILVA, Luiz Eduardo da; LIMA, Daniel da Costa; LAGE, Renan Magalhães. **Manual do Tales Ludos**: uma ferramenta online
+para criação de jogos educacionais. São Paulo: Pimenta Cultural, 2025. DOI:
+https://doi.org/10.31560/pimentacultural/978-85-7221-391-2
 
 ## Idealização e contato
 

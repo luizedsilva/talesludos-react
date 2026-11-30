@@ -672,6 +672,15 @@ code {
   font-size: 2rem;
 }
 
+/* Como citar: mesmo cartão, mais largo para a referência */
+.landing-cite {
+  max-width: 760px;
+}
+
+.landing-cite p {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 575.98px) {
   .landing-contact {
     flex-direction: column;

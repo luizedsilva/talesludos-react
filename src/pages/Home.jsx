@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Accordion, Button, Container, Row, Col, Ratio } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 
@@ -72,6 +73,42 @@ const LIA_POSES = [
 
 const MANUAL_URL = 'https://www.pimentacultural.com/livro/manual-tales-ludos/'
 const CONTACT_EMAIL = 'talesludos@gmail.com'
+const CITATION_DOI = 'https://doi.org/10.31560/pimentacultural/978-85-7221-391-2'
+const CITATION_AUTHORS = 'SILVA, Luiz Eduardo da; LIMA, Daniel da Costa; LAGE, Renan Magalhães.'
+const CITATION_TITLE = 'Manual do Tales Ludos'
+const CITATION_REST = ': uma ferramenta online para criação de jogos educacionais. São Paulo: Pimenta Cultural, 2025.'
+const CITATION_TEXT = `${CITATION_AUTHORS} ${CITATION_TITLE}${CITATION_REST} DOI: ${CITATION_DOI}`
+
+// Referência (ABNT) para citar o Tales Ludos, com botão para copiar.
+function HowToCite() {
+  const [copied, setCopied] = useState(false)
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(CITATION_TEXT)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    } catch {
+      setCopied(false)
+    }
+  }
+  return (
+    <div id="como-citar" className="landing-contact landing-cite mx-auto mb-5">
+      <span className="landing-book-icon" aria-hidden="true"><i className="bi bi-quote" /></span>
+      <div>
+        <h3 className="h5 mb-2">Como citar</h3>
+        <p className="mb-2">
+          {CITATION_AUTHORS} <strong>{CITATION_TITLE}</strong>{CITATION_REST} DOI:{' '}
+          <a href={CITATION_DOI} target="_blank" rel="noopener">{CITATION_DOI}</a>
+        </p>
+        <Button size="sm" variant="outline-primary" onClick={copy}>
+          <i className={`bi ${copied ? 'bi-check-lg' : 'bi-clipboard'} me-2`} />
+          {copied ? 'Copiado!' : 'Copiar referência'}
+        </Button>
+        <span className="visually-hidden" aria-live="polite">{copied ? 'Referência copiada.' : ''}</span>
+      </div>
+    </div>
+  )
+}
 
 const TECH = [
   { href: 'https://react.dev', src: img('react.svg'), label: 'React' },
@@ -300,6 +337,8 @@ export default function Home() {
             </div>
           </div>
 
+          <HowToCite />
+
           <div className="landing-narrow mx-auto">
             <h3 className="h5 text-center mb-3" style={{ color: 'var(--tl-roxo)' }}>Histórico</h3>
             <Accordion defaultActiveKey="2">
@@ -368,6 +407,9 @@ export default function Home() {
             </a>
             <a href={MANUAL_URL} target="_blank" rel="noopener">
               <i className="bi bi-book me-1" />Manual (livro)
+            </a>
+            <a href="#como-citar">
+              <i className="bi bi-quote me-1" />Como citar
             </a>
             <a href="https://github.com/luizedsilva/talesludos-react" target="_blank" rel="noopener">
               <i className="bi bi-github me-1" />Código-fonte
