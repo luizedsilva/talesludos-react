@@ -675,6 +675,7 @@ code {
 /* Como citar: mesmo cartão, mais largo para a referência */
 .landing-cite {
   max-width: 760px;
+  scroll-margin-top: 96px; /* não fica escondido sob o menu fixo do topo */
 }
 
 .landing-cite p {

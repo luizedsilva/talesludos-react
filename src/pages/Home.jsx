@@ -129,6 +129,7 @@ export default function Home() {
             <a href="#sem-cadastro" className="landing-nav-link d-none d-md-inline">Sem cadastro</a>
             <a href="#manual" className="landing-nav-link d-none d-lg-inline">Manual</a>
             <a href="#sobre" className="landing-nav-link d-none d-lg-inline">Sobre</a>
+            <a href="#como-citar" className="landing-nav-link d-none d-lg-inline">Como citar</a>
             <Button as={Link} to="/jogos" size="sm" variant="primary">TalesLudos online</Button>
           </div>
         </Container>
