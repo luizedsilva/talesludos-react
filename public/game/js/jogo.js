@@ -7,10 +7,20 @@
 //     challenges: [{ id, type, content, correct, options, correctOptionIndex, answer, associations, feedback }] }
 // ("feedback" é opcional: texto mostrado ao jogador quando ele erra, antes de rever a cena)
 // e a imagem do mapa em <img id="mapa">.
+// Antes de começar, o jogador escolhe o personagem que vai percorrer a trilha.
 (function () {
   'use strict';
 
   var VIDAS = 3;
+
+  // Personagens disponíveis. Os sprites ficam em media/personagens/<id>/ e o CSS os escolhe
+  // pela classe tl-p-<id> (ver "Personagens" em css/jogo.css).
+  var PERSONAGENS = [
+    { id: 'caca', nome: 'Cacá' },
+    { id: 'bibi', nome: 'Bibi' },
+    { id: 'joao', nome: 'João' },
+    { id: 'leo', nome: 'Léo' }
+  ];
 
   // ---------------------------------------------------------------------------------------
   // Ícones (SVG em linha)
@@ -74,7 +84,23 @@
   // Dados do jogo
   // ---------------------------------------------------------------------------------------
   var jogo, locais, imagemMapa;
-  var estado = { feitos: 0, erros: 0, vidas: VIDAS };
+  var estado = { feitos: 0, erros: 0, vidas: VIDAS, personagem: null };
+
+  function personagemValido(id) {
+    return PERSONAGENS.some(function (p) { return p.id === id; });
+  }
+
+  // Troca o personagem do jogo (mapa e reações) e já carrega os sprites dele.
+  function usarPersonagem(id) {
+    if (!personagemValido(id)) return;
+    estado.personagem = id;
+    PERSONAGENS.forEach(function (p) { document.body.classList.remove('tl-p-' + p.id); });
+    document.body.classList.add('tl-p-' + id);
+    if (ui.personagem) ui.personagem.hidden = false;
+    ['idle', 'walk', 'alegre', 'triste'].forEach(function (a) {
+      new Image().src = 'media/personagens/' + id + '/' + a + '.png';
+    });
+  }
 
   function cenaDe(i) {
     var id = locais[i].id;
@@ -144,6 +170,7 @@
     ui.personagem = el('div', 'tl-personagem');
     ui.sprite = el('div', 'tl-sprite');
     ui.personagem.appendChild(ui.sprite);
+    ui.personagem.hidden = !estado.personagem; // aparece quando o jogador escolhe
     ui.mapa.appendChild(ui.personagem);
     palco.appendChild(ui.mapa);
     ui.dica = el('p', 'tl-dica');
@@ -297,7 +324,7 @@
     var dist = Math.sqrt(dx * dx + dy * dy);
     if (dist < 1) { posicionarPersonagem(i + 1); depois(); return; }
 
-    var passada = tam * 0.8; // distância percorrida em um ciclo completo do sprite (12 quadros)
+    var passada = tam * 0.8; // distância percorrida em um ciclo completo do sprite (8 quadros)
     var duracao = Math.min(3.2, Math.max(0.9, dist / (tam * 1.25))); // segundos
     var rampa = Math.min(0.3, duracao * 0.2);
     var vmax = 1 / (duracao - rampa);
@@ -321,8 +348,8 @@
       pers.style.left = (a.x + (b.x - a.x) * f) + '%';
       pers.style.top = (a.y + (b.y - a.y) * f) + '%';
       pers.style.setProperty('--desloc', String(ladoA + (ladoB - ladoA) * f));
-      var n = Math.floor((f * dist / passada) * 12) % 12;
-      ui.sprite.style.backgroundPosition = (100 * n / 11) + '% 0';
+      var n = Math.floor((f * dist / passada) * 8) % 8;
+      ui.sprite.style.backgroundPosition = (100 * n / 7) + '% 0';
       if (f < 1) { caminhada.quadro = requestAnimationFrame(quadro); return; }
       caminhada = null;
       pers.classList.remove('tl-andando');
@@ -823,10 +850,72 @@
     corpo.appendChild(regras);
     var tela;
     var comecar = botao(retomando ? 'Continuar de onde parei' : 'Começar a trilha', 'tl-botao-laranja', function () {
+      if (!estado.personagem) return;
       tela.parentNode.removeChild(tela);
+      guardarProgresso();
       if (ui.noAtual) ui.noAtual.focus();
     });
+    corpo.appendChild(escolhaPersonagem(comecar));
     tela = telaCartao(jogo.title || 'Tales Ludos', corpo, [comecar]);
+    // Sem personagem escolhido, o foco vai para a escolha (o botão ainda está desativado).
+    if (!estado.personagem) tela.querySelector('.tl-escolha-opcao').focus();
+  }
+
+  // Lista de personagens para o jogador escolher. O botão "comecar" só fica ativo depois da
+  // escolha. Setas do teclado mudam a escolha (como num grupo de rádio).
+  function escolhaPersonagem(comecar) {
+    var caixa = el('div', 'tl-escolha');
+    var titulo = texto('h3', '', 'Escolha o seu personagem');
+    titulo.id = 'tl-escolha-titulo';
+    caixa.appendChild(titulo);
+    var lista = el('div', 'tl-escolha-lista');
+    lista.setAttribute('role', 'radiogroup');
+    lista.setAttribute('aria-labelledby', titulo.id);
+    var aviso = texto('p', 'tl-escolha-aviso', '');
+
+    var opcoes = PERSONAGENS.map(function (p, k) {
+      var b = el('button', 'tl-escolha-opcao tl-p-' + p.id);
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.appendChild(el('span', 'tl-escolha-sprite')).setAttribute('aria-hidden', 'true');
+      b.appendChild(texto('span', '', p.nome));
+      b.addEventListener('click', function () { escolher(k); });
+      b.addEventListener('keydown', function (ev) {
+        var passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+        if (!passo) return;
+        ev.preventDefault();
+        var j = (k + passo + PERSONAGENS.length) % PERSONAGENS.length;
+        escolher(j);
+        opcoes[j].focus();
+      });
+      lista.appendChild(b);
+      return b;
+    });
+
+    function marcar() {
+      var atual = -1;
+      opcoes.forEach(function (b, k) {
+        var sim = PERSONAGENS[k].id === estado.personagem;
+        if (sim) atual = k;
+        b.setAttribute('aria-checked', sim ? 'true' : 'false');
+      });
+      // só um item do grupo entra no Tab: o escolhido (ou o primeiro)
+      opcoes.forEach(function (b, k) { b.tabIndex = k === (atual < 0 ? 0 : atual) ? 0 : -1; });
+      comecar.disabled = atual < 0;
+      aviso.textContent = atual < 0
+        ? 'Escolha um personagem para começar.'
+        : PERSONAGENS[atual].nome + ' vai percorrer a trilha com você.';
+    }
+
+    function escolher(k) {
+      usarPersonagem(PERSONAGENS[k].id);
+      marcar();
+    }
+
+    marcar();
+    caixa.appendChild(lista);
+    caixa.appendChild(aviso);
+    return caixa;
   }
 
   function fimDeJogo() {
@@ -849,7 +938,7 @@
       botao('Ver a trilha', 'tl-botao-claro', function () { tela.parentNode.removeChild(tela); }),
       botao('Jogar de novo', 'tl-botao-laranja', function () {
         tela.parentNode.removeChild(tela);
-        estado = { feitos: 0, erros: 0, vidas: VIDAS };
+        estado = { feitos: 0, erros: 0, vidas: VIDAS, personagem: estado.personagem };
         if (window.TLScorm) window.TLScorm.recomecar();
         desenharTrilha();
         posicionarPersonagem(0);
@@ -905,7 +994,8 @@
     if (!salvo || typeof salvo !== 'object') return false;
     var f = Number(salvo.feitos), e = Number(salvo.erros), v = Number(salvo.vidas);
     if (!(f >= 0 && f < locais.length) || !(e >= 0) || !(v >= 1 && v <= VIDAS)) return false;
-    estado = { feitos: Math.floor(f), erros: Math.floor(e), vidas: Math.floor(v) };
+    estado = { feitos: Math.floor(f), erros: Math.floor(e), vidas: Math.floor(v), personagem: null };
+    if (personagemValido(salvo.personagem)) usarPersonagem(salvo.personagem);
     return estado.feitos > 0 || estado.erros > 0;
   }
 
@@ -934,8 +1024,6 @@
     desenharTrilha();
     posicionarPersonagem(estado.feitos);
     apresentacao(retomando);
-    // Carrega já os sprites das reações, para aparecerem na hora do primeiro resultado.
-    ['media/alegre.png', 'media/triste.png'].forEach(function (src) { new Image().src = src; });
   }
 
   window.TalesLudos = { iniciar: iniciar };

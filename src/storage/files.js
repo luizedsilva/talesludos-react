@@ -19,10 +19,9 @@ const RUNTIME_FILES = [
   'font/OFL.txt',
   'media/tales-ludos.svg',
   'media/favicon.svg',
-  'media/walk.png',
-  'media/idle.png',
-  'media/alegre.png',
-  'media/triste.png'
+  // sprites dos personagens que o jogador pode escolher (ver PERSONAGENS em js/jogo.js)
+  ...['caca', 'bibi', 'joao', 'leo'].flatMap(p =>
+    ['idle', 'walk', 'alegre', 'triste'].map(a => `media/personagens/${p}/${a}.png`))
 ]
 
 // ?v= (versão do build, ver vite.config.js) evita copiar para o pacote um arquivo antigo do cache.

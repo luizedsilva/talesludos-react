@@ -63,13 +63,59 @@ const HISTORY = [
   }
 ]
 
-// Sprites da personagem usados pelo motor do jogo (public/game/media): quadros de 180 × 184 px.
-const LIA_POSES = [
-  { sprite: 'idle', frames: 8, dur: '1.6s', label: 'Espera o jogador' },
-  { sprite: 'walk', frames: 12, dur: '1.1s', label: 'Caminha pela trilha' },
-  { sprite: 'alegre', frames: 8, dur: '1.1s', label: 'Comemora o acerto' },
-  { sprite: 'triste', frames: 8, dur: '1.6s', label: 'Fica triste no erro' }
+// Personagens do motor do jogo (public/game/media/personagens/<id>/): cada sprite é uma tira de
+// 8 quadros de 240 × 181 px. Mesma lista de PERSONAGENS em public/game/js/jogo.js.
+const PERSONAGENS = [
+  { id: 'caca', nome: 'Cacá' },
+  { id: 'bibi', nome: 'Bibi' },
+  { id: 'joao', nome: 'João' },
+  { id: 'leo', nome: 'Léo' }
 ]
+
+const POSES = [
+  { sprite: 'idle', dur: '1.6s', label: 'Espera' },
+  { sprite: 'walk', dur: '0.9s', label: 'Caminha' },
+  { sprite: 'alegre', dur: '1.1s', label: 'Comemora' },
+  { sprite: 'triste', dur: '1.6s', label: 'Fica triste' }
+]
+
+// Os quatro personagens lado a lado; os botões trocam a pose de todos ao mesmo tempo.
+function Characters() {
+  const [pose, setPose] = useState(POSES[0])
+  return (
+    <>
+      <div className="landing-poses" role="group" aria-label="Pose dos personagens">
+        {POSES.map(p => (
+          <button
+            key={p.sprite}
+            type="button"
+            className="landing-pose"
+            aria-pressed={p === pose}
+            onClick={() => setPose(p)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+      <ul className="landing-personagens">
+        {PERSONAGENS.map(c => (
+          <li key={c.id}>
+            <span
+              key={pose.sprite}
+              className="landing-personagem-sprite"
+              aria-hidden="true"
+              style={{
+                backgroundImage: `url(${BASE}game/media/personagens/${c.id}/${pose.sprite}.png?v=${__VERSAO_MOTOR__})`,
+                '--dur': pose.dur
+              }}
+            />
+            <span className="landing-personagem-nome">{c.nome}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
 
 const MANUAL_URL = 'https://www.pimentacultural.com/livro/manual-tales-ludos/'
 const CONTACT_EMAIL = 'talesludos@gmail.com'
@@ -206,40 +252,16 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Personagem */}
-      <section id="lia" className="landing-section landing-section-lia">
+      {/* Personagens */}
+      <section id="personagens" className="landing-section landing-section-personagens">
         <Container className="landing-narrow">
-          <Row className="align-items-center g-5">
-            <Col md={5} className="text-center">
-              <img src={img('lia.webp')} alt="Lia, a personagem do Tales Ludos, acenando" className="landing-lia-retrato" />
-            </Col>
-            <Col md={7}>
-              <span className="landing-eyebrow text-md-start">Personagem</span>
-              <h2 className="landing-section-title text-md-start">Conheça a Lia</h2>
-              <p className="landing-lia-texto">
-                A Lia é a guia dos jogos do Tales Ludos: uma estudante curiosa, colaborativa e apaixonada por jogos,
-                tecnologia e aprendizagem. Ela percorre a trilha com o jogador, local por local, e reage a cada
-                desafio.
-              </p>
-              <ul className="landing-lia-poses">
-                {LIA_POSES.map(p => (
-                  <li key={p.sprite}>
-                    <span
-                      className="landing-lia-sprite"
-                      aria-hidden="true"
-                      style={{
-                        backgroundImage: `url(${BASE}game/media/${p.sprite}.png?v=${__VERSAO_MOTOR__})`,
-                        backgroundSize: `${p.frames * 100}% 100%`,
-                        '--quadros': p.frames,
-                        '--dur': p.dur
-                      }}
-                    />
-                    <span>{p.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </Col>
-          </Row>
+          <span className="landing-eyebrow">Personagens</span>
+          <h2 className="landing-section-title">Conheça a Cacá, a Bibi, o João e o Léo</h2>
+          <p className="landing-personagens-texto">
+            Antes de começar a trilha, o jogador escolhe quem vai acompanhá-lo. O personagem escolhido percorre
+            o mapa local por local, comemora cada acerto e fica triste quando a resposta não está certa.
+          </p>
+          <Characters />
         </Container>
       </section>
 

@@ -65,8 +65,8 @@ A página traz:
 - **Não é preciso criar conta**: explica que os jogos são salvos localmente, no navegador, sem envio a servidor, e
   recomenda salvar o `.tlud` como cópia de segurança;
 - **Como funciona** (cenário → locais → cenas e desafios → exportação), com os ícones da marca;
-- **Conheça a Lia**: a personagem guia dos jogos, com o retrato (`public/images/lia.webp`) e os sprites do motor
-  animados (espera, caminhada, comemoração e tristeza);
+- **Personagens**: Cacá, Bibi, João e Léo lado a lado, com os sprites do motor animados e botões para trocar a
+  pose de todos (espera, caminhada, comemoração e tristeza);
 - o [vídeo tutorial](#vídeo-tutorial) com a construção do jogo "Noite estrelada de Van Gogh";
 - **Por que usar**, **Sobre** (o projeto e seus valores: colaboração, acolhimento, disseminação e acessibilidade),
   **Como citar** (a referência do manual, com botão para copiar) e o **Histórico** das versões;
@@ -178,6 +178,10 @@ puros, sem dependências, com a identidade visual da marca:
 
 - **Trilha sobre o mapa**: os locais ficam onde o autor os marcou na imagem e viram nós da trilha: concluído (✓),
   atual (laranja, pulsando, com o balão "Começar") e bloqueado (cadeado). O caminho já percorrido fica laranja.
+- **Escolha do personagem**: na apresentação, antes de começar, o jogador escolhe quem vai percorrer a trilha:
+  **Cacá**, **Bibi**, **João** ou **Léo** (o botão de começar só fica ativo depois da escolha; dá para usar as
+  setas do teclado). A escolha vale para o mapa e para as reações, e é guardada junto com o progresso no SCORM.
+  Os sprites ficam em `media/personagens/<id>/` (`idle`, `walk`, `alegre` e `triste`, 8 quadros de 240 × 181 px).
 - **Personagem caminhando**: a cada acerto, o personagem anda até o próximo local em velocidade constante (trechos
   longos levam mais tempo, de 0,9 s a 3,2 s), com aceleração na saída e freada na chegada. O quadro do sprite
   acompanha a distância percorrida, para os pés não "deslizarem", e ele vira de lado sem saltos. Ao chegar, a cena
@@ -193,7 +197,7 @@ puros, sem dependências, com a identidade visual da marca:
     jogo espera o jogador escolher **Rever a cena** ou **Tentar de novo**.
 
   Uma barrinha no botão principal mostra o tempo até o jogo seguir sozinho; clicar nele pula a espera. As reações
-  usam os sprites `media/alegre.png` e `media/triste.png` (8 quadros cada).
+  usam os sprites `alegre.png` e `triste.png` do personagem escolhido.
 - **Vidas**: 3 corações. Cada erro custa uma vida; enquanto o personagem está triste, o jogador pode ir direto ao
   desafio com **Tentar de novo**. Sem vidas, o jogo espera o clique em **Rever a cena**, e o jogador relê a cena e
   recebe vidas novas. Em lacunas e associações, as respostas certas ficam travadas.
@@ -209,9 +213,9 @@ public/game/js/jogo.js       motor (trilha, lições, vidas, fim de jogo)
 public/game/js/scorm.js      comunicação com o LMS (SCORM 1.2)
 public/game/css/jogo.css     estilos com as cores da marca
 public/game/font/            Inter (woff2) e sua licença OFL, para funcionar offline
-public/game/media/           símbolo da marca e sprites do personagem, em quadros de 180 × 184 px com o
-                             boneco centrado: idle.png (parado, 8 quadros), walk.png (andando, 12 quadros),
-                             alegre.png e triste.png (reações, 8 quadros cada)
+public/game/media/           símbolo da marca e, em personagens/<id>/ (caca, bibi, joao, leo), os sprites de
+                             cada personagem: idle.png (parado), walk.png (andando), alegre.png e triste.png
+                             (reações), todos com 8 quadros de 240 × 181 px e o boneco centrado
 public/game/index.html       jogo de exemplo ("Descobrimento do Brasil")
 public/game/preview.html     visualização do editor (lê o projeto do IndexedDB)
 ```
