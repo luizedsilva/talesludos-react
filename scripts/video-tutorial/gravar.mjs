@@ -475,6 +475,11 @@ try {
   await page.evaluate(() => { window.__tl.init(); window.__tl.gameMode() })
   await gameButton('Começar a trilha')
   await caption('O jogo começa pela <b>apresentação</b>, com as regras.', 3600)
+  await caption('Antes de começar, o jogador <b>escolhe o personagem</b>: Cacá, Bibi, João ou Léo.')
+  await centerOf('.tl-escolha')
+  await sleep(1800)
+  await click('.tl-escolha-opcao.tl-p-joao')
+  await sleep(2200) // o escolhido comemora
   await click(await gameButton('Começar a trilha'))
   await sleep(600)
   await caption('Os locais viram uma <b>trilha</b> sobre a imagem. O jogador toca no local destacado.', 3600)

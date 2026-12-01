@@ -17,7 +17,7 @@ eXeLearning online.
 
 [![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo.mp4)
 
-*Clique na imagem para assistir (4min01s).* O vídeo mostra, do início ao fim, a construção do jogo
+*Clique na imagem para assistir (4min20s).* O vídeo mostra, do início ao fim, a construção do jogo
 "Noite estrelada de Van Gogh":
 
 1. **Dados do jogo**: título, apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
@@ -25,7 +25,7 @@ eXeLearning online.
 2. **Mapa**: os quatro locais marcados sobre a pintura;
 3. **Cenas e desafios** de múltipla escolha em cada local (do 2º ao 4º local, em velocidade acelerada), com o
    **feedback para resposta errada** no 1º e no 3º local;
-4. **Jogando a trilha**: apresentação, cena, desafio e **Verificar**; o personagem festeja o acerto e caminha até o
+4. **Jogando a trilha**: apresentação e escolha do personagem, cena, desafio e **Verificar**; o personagem festeja o acerto e caminha até o
    próximo local, cuja cena abre sozinha; um erro proposital deixa o personagem triste, custa uma vida, mostra o
    feedback do autor e depois a cena de novo; no fim, a nota;
 5. **Salvar projeto em arquivo** (`.tlud`) e **Exportar jogo (.zip)** para publicar ou enviar ao Moodle.
