@@ -686,6 +686,68 @@ code {
   font-size: 0.95rem;
 }
 
+/* Significado do nome */
+.landing-name {
+  max-width: 920px;
+  margin-top: -1rem;
+  padding: 2rem 2.25rem;
+  background: #fff;
+  border-radius: 1rem;
+  border-top: 6px solid var(--tl-roxo);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  scroll-margin-top: 96px; /* não fica escondido sob o menu fixo do topo */
+}
+
+.landing-name-head {
+  max-width: 44rem;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.landing-name-title {
+  color: var(--tl-roxo);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.landing-name-sub {
+  text-align: center;
+  color: var(--tl-laranja-escuro);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.landing-name-item {
+  height: 100%;
+  padding: 1.25rem;
+  background: var(--tl-cinza-claro);
+  border-radius: var(--tl-raio);
+}
+
+.landing-name-item .landing-feature-icon {
+  margin-bottom: 0.75rem;
+}
+
+.landing-name-item h5 {
+  color: var(--tl-roxo);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.landing-name-item p {
+  color: var(--tl-texto-suave);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 575.98px) {
+  .landing-name {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
 /* Idealização e contato */
 .landing-contact {
   display: flex;

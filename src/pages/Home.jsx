@@ -117,6 +117,71 @@ function Characters() {
   )
 }
 
+// Significado do nome: a tradução do latim e três sentidos que o reforçam.
+const NAME_MEANINGS = [
+  {
+    icon: 'bi-mortarboard',
+    title: 'Ludus: escola e treino',
+    text: (
+      <>
+        <em>Ludus</em> também quer dizer escola e treino. O <em>ludus litterarius</em> era a escola das primeiras
+        letras; o <em>ludus gladiatorius</em>, o lugar onde os gladiadores treinavam.
+      </>
+    )
+  },
+  {
+    icon: 'bi-dice-5',
+    title: 'Tali: os dados romanos',
+    text: (
+      <>
+        <em>Tales</em> lembra <em>tali</em>, os ossinhos de astrágalo que os romanos usavam como dados. Jogar com
+        eles era <em>talis ludere</em>. A semelhança não vem da gramática, mas liga o nome à tradição do jogo.
+      </>
+    )
+  },
+  {
+    icon: 'bi-book-half',
+    title: 'Tales: histórias',
+    text: (
+      <>
+        Em inglês, <em>tales</em> são histórias. Para quem lê em inglês, o nome sugere “histórias jogáveis”, o que
+        combina com o papel da narrativa no círculo mágico de Huizinga.
+      </>
+    )
+  }
+]
+
+function NameMeaning() {
+  return (
+    <div id="o-nome" className="landing-name mx-auto mb-5">
+      <div className="landing-name-head">
+        <span className="landing-eyebrow">O nome</span>
+        <h3 className="landing-name-title">
+          <em lang="la">Tales ludos</em>: “jogos assim”
+        </h3>
+        <p className="mb-2">
+          Em latim, <em lang="la">tales ludos</em> quer dizer “tais jogos” ou “jogos assim”, ou seja, jogos desse
+          tipo. <em lang="la">Tales</em> é o plural de <em lang="la">talis</em>, “tal” ou “de tal natureza”.{' '}
+          <em lang="la">Ludos</em> é o plural de <em lang="la">ludus</em> no caso acusativo, a forma usada para o
+          objeto de um verbo. Uma frase como <em lang="la">tales ludos amo</em> significa “amo jogos assim”.
+        </p>
+      </div>
+      <h4 className="landing-name-sub">Significados que reforçam o nome</h4>
+      <Row xs={1} md={3} className="g-3">
+        {NAME_MEANINGS.map(m => (
+          <Col key={m.title}>
+            <div className="landing-name-item">
+              <span className="landing-feature-icon"><i className={`bi ${m.icon}`} /></span>
+              <h5>{m.title}</h5>
+              <p className="mb-0">{m.text}</p>
+            </div>
+          </Col>
+        ))}
+      </Row>
+    </div>
+  )
+}
+
 const MANUAL_URL = 'https://www.pimentacultural.com/livro/manual-tales-ludos/'
 const CONTACT_EMAIL = 'talesludos@gmail.com'
 const CITATION_DOI = 'https://doi.org/10.31560/pimentacultural/978-85-7221-391-2'
@@ -175,6 +240,7 @@ export default function Home() {
             <a href="#sem-cadastro" className="landing-nav-link d-none d-md-inline">Sem cadastro</a>
             <a href="#manual" className="landing-nav-link d-none d-lg-inline">Manual</a>
             <a href="#sobre" className="landing-nav-link d-none d-lg-inline">Sobre</a>
+            <a href="#o-nome" className="landing-nav-link d-none d-xl-inline">O nome</a>
             <a href="#como-citar" className="landing-nav-link d-none d-lg-inline">Como citar</a>
             <Button as={Link} to="/jogos" size="sm" variant="primary">TalesLudos online</Button>
           </div>
@@ -336,6 +402,7 @@ export default function Home() {
             metodologias ativas na construção e no compartilhamento de materiais para todas as modalidades e níveis
             de ensino.
           </p>
+          <NameMeaning />
           <Row xs={1} sm={2} lg={4} className="g-4 mb-5">
             {VALUES.map(v => (
               <Col key={v.title}>

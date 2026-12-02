@@ -13,6 +13,21 @@ eXeLearning online.
 
 **Acesse:** https://luizedsilva.github.io/talesludos-react/
 
+## O nome
+
+Em latim, *tales ludos* quer dizer "tais jogos" ou "jogos assim", ou seja, jogos desse tipo. *Tales* é o plural de
+*talis*, "tal" ou "de tal natureza". *Ludos* é o plural de *ludus* no caso acusativo, a forma usada para o objeto de um
+verbo. Uma frase como *tales ludos amo* significa "amo jogos assim".
+
+Significados que reforçam o nome:
+
+- ***Ludus*** também quer dizer escola e treino. O *ludus litterarius* era a escola das primeiras letras. O *ludus
+  gladiatorius* era onde os gladiadores treinavam.
+- ***Tales*** lembra *tali*, os ossinhos de astrágalo que os romanos usavam como dados. A expressão para jogar com eles
+  era *talis ludere*. A semelhança não vem da gramática, mas liga o nome à tradição do jogo.
+- Em inglês, ***tales*** são histórias. Para quem lê em inglês, o nome sugere "histórias jogáveis", o que combina com o
+  papel da narrativa no círculo mágico de Huizinga.
+
 ## Vídeo tutorial
 
 [![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo.mp4)
