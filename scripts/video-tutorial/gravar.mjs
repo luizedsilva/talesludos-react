@@ -132,6 +132,108 @@ const GAME_EN = {
   ]
 }
 
+// Mesmo jogo em espanhol (VIDEO_LANG=es).
+const GAME_ES = {
+  title: 'La noche estrellada de Van Gogh',
+  intro1: 'Considerado uno de los artistas más influyentes de la historia del arte, Vincent Willem van Gogh fue un pintor ' +
+    'postimpresionista neerlandés nacido el 30 de marzo de 1853. Talentoso y genial, Vincent sufrió diversos problemas ' +
+    'de salud y soledad y, aunque no tuvo reconocimiento en vida, fue en el arte donde encontró el amor que tanto ' +
+    'buscaba.',
+  intro2: 'En este juego, estudiaremos la obra "La noche estrellada" de Vincent van Gogh.',
+  marks: GAME_PT.marks,
+  steps: [
+    {
+      scene: 'La noche estrellada es una pintura de Vincent van Gogh de 1889. La obra retrata la vista desde la ventana ' +
+        'de una habitación del sanatorio de Saint-Rémy-de-Provence, poco antes del amanecer, con un pueblo idealizado ' +
+        'por el artista. El lienzo forma parte de la colección permanente del Museo de Arte Moderno de Nueva York desde ' +
+        '1941. Está considerada una de las pinturas más famosas de Van Gogh y una de las más icónicas del arte occidental.',
+      question: '¿La pintura retrata la vista desde la ventana del sanatorio de Saint-Rémy-de-Provence?',
+      options: ['Sí', 'No'],
+      correct: 0,
+      feedback: 'Vuelve a leer el comienzo de la escena: cuenta desde dónde veía Van Gogh el paisaje que pintó.'
+    },
+    {
+      scene: 'Van Gogh pintó la vista desde la ventana en distintos momentos del día y en varias condiciones: al ' +
+        'amanecer, al anochecer, en días soleados, nublados, ventosos y en un día lluvioso. El elemento pictórico común ' +
+        'a todas estas pinturas y dibujos es la línea diagonal que representa las colinas bajas de los Alpilles.',
+      question: '¿Van Gogh pintó esta vista en varios momentos del día y con distintas condiciones climáticas?',
+      options: ['No', 'Sí'],
+      correct: 1
+    },
+    {
+      scene: 'La noche estrellada es la única obra nocturna de la serie de vistas desde la habitación del sanatorio. Los ' +
+        'investigadores concluyeron que la "estrella" más brillante de la pintura, justo a la derecha del ciprés, es ' +
+        'Venus, el segundo planeta del sistema solar.',
+      question: '¿Podemos afirmar que esta no es la única pintura nocturna de la serie que Van Gogh hizo desde la ventana ' +
+        'del sanatorio?',
+      options: ['Sí', 'No'],
+      correct: 1,
+      // Este é o desafio errado de propósito no jogo: o feedback aparece antes de rever a cena.
+      feedback: 'Atención: la escena dice que La noche estrellada es la única pintura nocturna de la serie hecha desde la ventana.'
+    },
+    {
+      scene: 'La luna es una estilización, pues los registros astronómicos indican que estaba en fase menguante gibosa ' +
+        'cuando Van Gogh pintó el lienzo. El único elemento que sin duda quedaba fuera de aquella vista es el pueblo, ' +
+        'basado en un boceto hecho desde una ladera por encima de Saint-Rémy.',
+      question: '¿La representación de la Luna que hizo Van Gogh es una estilización del pintor?',
+      options: ['Sí, porque era menguante cuando la pintó.', 'No. Era, de hecho, luna llena.'],
+      correct: 0
+    }
+  ]
+}
+
+// Mesmo jogo em francês (VIDEO_LANG=fr). Espace insécable (\u00a0) avant « ; : ! ? ».
+const GAME_FR = {
+  title: 'La Nuit étoilée de Van Gogh',
+  intro1: 'Considéré comme l’un des artistes les plus influents de l’histoire de l’art, Vincent Willem van Gogh est un ' +
+    'peintre postimpressionniste néerlandais né le 30 mars 1853. Talentueux et génial, Vincent a connu de nombreux ' +
+    'problèmes de santé et la solitude et, bien qu’il n’ait pas été reconnu de son vivant, c’est dans l’art qu’il a ' +
+    'trouvé l’amour qu’il cherchait tant.',
+  intro2: 'Dans ce jeu, nous étudierons le tableau «\u00a0La Nuit étoilée\u00a0» de Vincent van Gogh.',
+  marks: GAME_PT.marks,
+  steps: [
+    {
+      scene: 'La Nuit étoilée est un tableau de Vincent van Gogh datant de 1889. Il représente la vue depuis la fenêtre ' +
+        'd’une chambre de l’asile de Saint-Rémy-de-Provence, peu avant le lever du soleil, avec un village imaginé par ' +
+        'l’artiste. La toile fait partie de la collection permanente du Museum of Modern Art de New York depuis 1941. ' +
+        'Elle est considérée comme l’un des tableaux les plus célèbres de Van Gogh et l’une des œuvres les plus ' +
+        'emblématiques de l’art occidental.',
+      question: 'Le tableau représente-t-il la vue depuis la fenêtre de l’asile de Saint-Rémy-de-Provence\u00a0?',
+      options: ['Oui', 'Non'],
+      correct: 0,
+      feedback: 'Relis le début de la scène\u00a0: elle dit d’où Van Gogh voyait le paysage qu’il a peint.'
+    },
+    {
+      scene: 'Van Gogh a peint la vue depuis sa fenêtre à différents moments de la journée et dans diverses ' +
+        'conditions\u00a0: à l’aube, au crépuscule, par temps ensoleillé, nuageux, venteux et un jour de pluie. ' +
+        'L’élément pictural commun à tous ces tableaux et dessins est la ligne diagonale qui représente les basses ' +
+        'collines des Alpilles.',
+      question: 'Van Gogh a-t-il peint cette vue à plusieurs moments de la journée et par différents temps\u00a0?',
+      options: ['Non', 'Oui'],
+      correct: 1
+    },
+    {
+      scene: 'La Nuit étoilée est la seule scène nocturne de la série de vues depuis la chambre de l’asile. Des ' +
+        'chercheurs ont conclu que l’«\u00a0étoile\u00a0» la plus brillante du tableau, juste à droite du cyprès, est ' +
+        'Vénus, la deuxième planète du Système solaire.',
+      question: 'Peut-on affirmer que ce n’est pas le seul tableau nocturne de la série peinte par Van Gogh depuis la ' +
+        'fenêtre de l’asile\u00a0?',
+      options: ['Oui', 'Non'],
+      correct: 1,
+      // Este é o desafio errado de propósito no jogo: o feedback aparece antes de rever a cena.
+      feedback: 'Attention\u00a0: la scène dit que La Nuit étoilée est le seul tableau nocturne de la série peinte depuis la fenêtre.'
+    },
+    {
+      scene: 'La lune est stylisée, car les relevés astronomiques indiquent qu’elle était gibbeuse décroissante quand ' +
+        'Van Gogh a peint la toile. Le seul élément qui se trouvait sans aucun doute hors de cette vue est le village, ' +
+        'inspiré d’une esquisse faite depuis une colline au-dessus de Saint-Rémy.',
+      question: 'La représentation de la Lune par Van Gogh est-elle une stylisation de la part du peintre\u00a0?',
+      options: ['Oui, car elle était décroissante quand il l’a peinte.', 'Non. C’était vraiment la pleine lune.'],
+      correct: 0
+    }
+  ]
+}
+
 // ---- textos por língua --------------------------------------------------------------
 // ui: textos da interface (src/i18n e public/game/js/jogo.js) usados para achar botões e campos;
 // cap: legendas do vídeo; card: cartões de abertura e de encerramento.
@@ -273,10 +375,149 @@ const TEXTS = {
       saveFile: '<b>Save project to file</b> (.tlud) keeps a copy so you can continue editing on another computer.',
       exportGame: '<b>Export game (.zip)</b> builds the finished game: publish it on any website or upload it to <b>Moodle</b> as a SCORM package.'
     }
+  },
+  es: {
+    browserLang: 'es-ES',
+    game: GAME_ES,
+    ui: {
+      challengeType: 'Tipo de desafío',
+      multipleChoice: 'Opción múltiple',
+      optionPlaceholder: 'Escribe la opción aquí',
+      finishEditing: 'Terminar edición',
+      online: 'TalesLudos online',
+      newGame: 'Nuevo juego',
+      backgroundAlt: 'Imagen de fondo',
+      saveAndEditMap: 'Guardar y editar el mapa',
+      preview: 'Ver',
+      exportGame: 'Exportar juego',
+      saveFile: 'Guardar proyecto en archivo',
+      startTrail: 'Empezar el sendero',
+      continue: 'Continuar',
+      check: 'Comprobar',
+      reviewScene: 'Volver a ver la escena',
+      playAgain: 'Jugar otra vez',
+      sceneLabel: n => `Parada ${n} · Escena`,
+      feedbackLabel: n => `Parada ${n} · Comentario`
+    },
+    card: {
+      title: 'Cómo crear un juego en Tales Ludos',
+      example: 'Ejemplo: “La noche estrellada de Van Gogh”',
+      end: '¡Ahora te toca a ti!',
+      endText: 'Crea tu juego educativo, sin registro y directamente en el navegador.'
+    },
+    cap: {
+      scene: 'La <b>escena</b> presenta el contenido de ese lugar: textos, imágenes, enlaces, vídeos.',
+      type: 'Después, elige el tipo de <b>desafío</b>. Aquí, <b>opción múltiple</b>.',
+      correct: 'Marca cuál es la <b>opción correcta</b>…',
+      feedback: 'Si quieres, escribe una <b>retroalimentación</b> para quien se equivoque: aparece antes de que el jugador vuelva a ver la escena.',
+      finish: '…y haz clic en <b>Terminar edición</b>. El editor lo guarda todo automáticamente.',
+      home: 'Abre Tales Ludos en el navegador. <b>No hace falta crear una cuenta</b>: los juegos se guardan en tu ordenador.',
+      start: 'Para empezar, haz clic en <b>TalesLudos online</b>.',
+      myGames: 'En <b>Mis juegos</b> están los juegos guardados en este navegador. Haz clic en <b>Nuevo juego</b>.',
+      title: 'Dale un <b>título</b> al juego…',
+      intro: '…escribe la <b>presentación</b>, que el jugador lee al empezar…',
+      images: '…y, si quieres, inserta <b>imágenes</b> en el texto.',
+      format: 'Haz clic en la imagen para <b>darle formato</b>.',
+      handle: 'Arrastra el <b>tirador</b> redondo para cambiar el tamaño…',
+      align: '…y usa la barra de botones para <b>alinearla</b>: aquí, al centro.',
+      touch: 'También funciona con el dedo, en el <b>móvil</b>. Lo mismo vale para los <b>vídeos</b>.',
+      background: 'Elige la <b>imagen de fondo</b>, donde estará el recorrido: aquí, la propia pintura.',
+      area: 'Por último, el <b>área de conocimiento</b>, y <b>Guardar y editar el mapa</b>.',
+      marks: 'Ahora, <b>haz clic en la imagen</b> para marcar los lugares del recorrido, en el orden en que pasará el jugador.',
+      redBorder: 'Las marcas con <b>borde rojo</b> aún no tienen escena ni desafío.',
+      editMode: 'En el modo <b>editar</b>, haz clic en una marca para crear la escena y el desafío.',
+      repeat: 'Haz lo mismo en cada lugar del recorrido… <b>(acelerado)</b>',
+      ready: 'Listo: cuatro lugares, cada uno con escena y desafío. También hay verdadero o falso, rellenar huecos, asociación y respuesta corta.',
+      preview: 'Haz clic en <b>Ver</b> para jugar y probar el juego.',
+      gameIntro: 'El juego empieza con la <b>presentación</b> y las reglas.',
+      character: 'Antes de empezar, el jugador <b>elige el personaje</b>: Cacá, Bibi, João o Léo.',
+      trail: 'Los lugares forman un <b>sendero</b> sobre la imagen. El jugador toca la parada destacada.',
+      readScene: 'Primero, lee la <b>escena</b>…',
+      answer: '…después responde al <b>desafío</b> y hace clic en <b>Comprobar</b>.',
+      right: '¡Acertó! El personaje <b>lo celebra</b>…',
+      walk: '…y <b>camina</b> hasta la siguiente parada. La escena siguiente se abre sola.',
+      wrongQ: '¿Y si el jugador se <b>equivoca</b>?',
+      sad: 'El personaje se pone <b>triste</b> y el jugador pierde una <b>vida</b> ❤…',
+      showFeedback: '…aparece la <b>retroalimentación</b> escrita por el autor…',
+      sceneAgain: '…y la <b>escena</b> aparece de nuevo, para releerla antes de volver a intentarlo.',
+      score: 'Al final, la <b>nota</b>. En Moodle, va directamente al libro de calificaciones.',
+      saveFile: '<b>Guardar proyecto en archivo</b> (.tlud) guarda una copia para seguir editando en otro ordenador.',
+      exportGame: '<b>Exportar juego (.zip)</b> genera el juego listo: publícalo en cualquier sitio web o súbelo a <b>Moodle</b> como paquete SCORM.'
+    }
+  },
+  fr: {
+    browserLang: 'fr-FR',
+    game: GAME_FR,
+    ui: {
+      challengeType: 'Type de défi',
+      multipleChoice: 'Choix multiple',
+      optionPlaceholder: 'Écrivez l’option ici',
+      finishEditing: 'Terminer la modification',
+      online: 'TalesLudos en ligne',
+      newGame: 'Nouveau jeu',
+      backgroundAlt: 'Image de fond',
+      saveAndEditMap: 'Enregistrer et modifier la carte',
+      preview: 'Aperçu',
+      exportGame: 'Exporter le jeu',
+      saveFile: 'Enregistrer le projet dans un fichier',
+      startTrail: 'Commencer le parcours',
+      continue: 'Continuer',
+      check: 'Vérifier',
+      reviewScene: 'Revoir la scène',
+      playAgain: 'Rejouer',
+      sceneLabel: n => `Étape ${n} · Scène`,
+      feedbackLabel: n => `Étape ${n} · Commentaire`
+    },
+    card: {
+      title: 'Comment créer un jeu dans Tales Ludos',
+      example: 'Exemple\u00a0: «\u00a0La Nuit étoilée de Van Gogh\u00a0»',
+      end: 'À vous de jouer\u00a0!',
+      endText: 'Créez votre jeu éducatif, sans inscription et directement dans le navigateur.'
+    },
+    // Espace insécable (\u00a0) avant « ; : ! ? » et à l'intérieur des guillemets.
+    cap: {
+      scene: 'La <b>scène</b> présente le contenu de ce lieu\u00a0: textes, images, liens, vidéos.',
+      type: 'Choisissez ensuite le type de <b>défi</b>. Ici, <b>choix multiple</b>.',
+      correct: 'Cochez la <b>bonne réponse</b>…',
+      feedback: 'Si vous le souhaitez, écrivez un <b>commentaire</b> pour qui se trompe\u00a0: il s’affiche avant que le joueur revoie la scène.',
+      finish: '…et cliquez sur <b>Terminer la modification</b>. L’éditeur enregistre tout automatiquement.',
+      home: 'Ouvrez Tales Ludos dans le navigateur. <b>Pas besoin de créer un compte</b>\u00a0: les jeux sont enregistrés sur votre ordinateur.',
+      start: 'Pour commencer, cliquez sur <b>TalesLudos en ligne</b>.',
+      myGames: '<b>Mes jeux</b> réunit les jeux stockés dans ce navigateur. Cliquez sur <b>Nouveau jeu</b>.',
+      title: 'Donnez un <b>titre</b> au jeu…',
+      intro: '…rédigez la <b>présentation</b>, que le joueur lit au départ…',
+      images: '…et, si vous le souhaitez, insérez des <b>images</b> dans le texte.',
+      format: 'Cliquez sur l’image pour la <b>mettre en forme</b>.',
+      handle: 'Faites glisser la <b>poignée</b> ronde pour changer la taille…',
+      align: '…et utilisez la barre de boutons pour l’<b>aligner</b>\u00a0: ici, au centre.',
+      touch: 'Cela fonctionne aussi au doigt, sur <b>téléphone</b>. De même pour les <b>vidéos</b>.',
+      background: 'Choisissez l’<b>image de fond</b>, où se trouvera le parcours\u00a0: ici, le tableau lui-même.',
+      area: 'Enfin, le <b>domaine de connaissances</b>, puis <b>Enregistrer et modifier la carte</b>.',
+      marks: 'Maintenant, <b>cliquez sur l’image</b> pour marquer les lieux du parcours, dans l’ordre où le joueur passera.',
+      redBorder: 'Les marques à <b>bordure rouge</b> n’ont pas encore de scène ni de défi.',
+      editMode: 'En mode <b>modification</b>, cliquez sur une marque pour créer sa scène et son défi.',
+      repeat: 'Faites de même pour chaque lieu du parcours… <b>(accéléré)</b>',
+      ready: 'Terminé\u00a0: quatre lieux, chacun avec sa scène et son défi. Il existe aussi vrai ou faux, texte à trous, association et réponse courte.',
+      preview: 'Cliquez sur <b>Aperçu</b> pour jouer et tester le jeu.',
+      gameIntro: 'Le jeu commence par la <b>présentation</b> et les règles.',
+      character: 'Avant de commencer, le joueur <b>choisit son personnage</b>\u00a0: Cacá, Bibi, João ou Léo.',
+      trail: 'Les lieux forment un <b>parcours</b> sur l’image. Le joueur touche l’étape mise en avant.',
+      readScene: 'D’abord, il lit la <b>scène</b>…',
+      answer: '…puis il répond au <b>défi</b> et clique sur <b>Vérifier</b>.',
+      right: 'Bonne réponse\u00a0! Le personnage <b>fait la fête</b>…',
+      walk: '…et <b>marche</b> jusqu’à l’étape suivante. La scène suivante s’ouvre toute seule.',
+      wrongQ: 'Et si le joueur se <b>trompe</b>\u00a0?',
+      sad: 'Le personnage devient <b>triste</b> et le joueur perd une <b>vie</b> ❤…',
+      showFeedback: '…le <b>commentaire</b> écrit par l’auteur apparaît…',
+      sceneAgain: '…puis la <b>scène</b> revient, pour la relire avant de réessayer.',
+      score: 'À la fin, la <b>note</b>. Dans Moodle, elle va directement dans le carnet de notes.',
+      saveFile: '<b>Enregistrer le projet dans un fichier</b> (.tlud) garde une copie pour continuer sur un autre ordinateur.',
+      exportGame: '<b>Exporter le jeu (.zip)</b> crée le jeu terminé\u00a0: publiez-le sur n’importe quel site ou envoyez-le dans <b>Moodle</b> comme paquet SCORM.'
+    }
   }
 }
 const VIDEO_LANG = process.env.VIDEO_LANG || 'pt'
-if (!TEXTS[VIDEO_LANG]) throw new Error(`VIDEO_LANG inválido: ${VIDEO_LANG} (use pt ou en)`)
+if (!TEXTS[VIDEO_LANG]) throw new Error(`VIDEO_LANG inválido: ${VIDEO_LANG} (use pt, en, es ou fr)`)
 const { game: GAME, ui: UI, cap: CAP, card: CARD, browserLang } = TEXTS[VIDEO_LANG]
 
 // ---- camada sobreposta: legenda, cursor e cartões (cores da marca) ----------------------
@@ -425,8 +666,11 @@ async function click(target) {
 }
 
 async function byText(text, sel = 'a,button,label') {
-  const handle = await page.waitForFunction((text, sel) =>
-    [...document.querySelectorAll(sel)].find(e => e.offsetParent !== null && e.textContent.trim().includes(text)),
+  const handle = await page.waitForFunction((text, sel) => {
+    // Prefere o texto exato: em espanhol, "Ver" (visualizar) também está em "Ver todos los desafíos".
+    const visible = [...document.querySelectorAll(sel)].filter(e => e.offsetParent !== null)
+    return visible.find(e => e.textContent.trim() === text) || visible.find(e => e.textContent.trim().includes(text))
+  },
   { timeout: 20000 }, text, sel)
   return handle.asElement()
 }

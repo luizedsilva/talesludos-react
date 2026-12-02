@@ -47,10 +47,12 @@ Significados que reforçam o nome:
 
 O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele também está na página inicial do site.
 
-Há também uma versão em inglês, com a ferramenta, o jogo e as legendas em inglês:
-[como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4)
-(4min08s). A página inicial mostra essa versão quando o idioma escolhido é o inglês; em espanhol e em francês, mostra
-a versão em português.
+Há também versões em outras línguas, com a ferramenta, o jogo e as legendas traduzidos. A página inicial mostra a
+versão da língua escolhida:
+
+- inglês: [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) (4min08s);
+- espanhol: [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) (4min11s);
+- francês: [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) (4min10s).
 
 ### Regravar o vídeo
 
@@ -67,8 +69,8 @@ o site com `vite preview`, grava a construção do jogo (cerca de 5 minutos) e s
 `public/video/como-criar-um-jogo.mp4` e a capa `.jpg`; com `OUT_DIR=/outra/pasta`, grava em outro lugar. No fim, ele
 mostra a duração do vídeo: atualize-a acima.
 
-Para a versão em inglês, use `VIDEO_LANG=en scripts/video-tutorial/gravar.sh`: grava `como-criar-um-jogo-en.mp4` e a
-capa `-en.jpg`, com a ferramenta e o jogo em inglês. O conteúdo do jogo, as legendas e os textos da interface usados
+Para as outras línguas, use `VIDEO_LANG=en`, `es` ou `fr`, por exemplo `VIDEO_LANG=es scripts/video-tutorial/gravar.sh`:
+grava `como-criar-um-jogo-es.mp4` e a capa `-es.jpg`, com a ferramenta e o jogo em espanhol. O conteúdo do jogo, as legendas e os textos da interface usados
 para achar botões e campos de cada língua ficam em `TEXTS`, no `gravar.mjs`; ao mudar um texto da interface em
 `src/i18n` ou no motor do jogo, atualize-o também ali.
 
