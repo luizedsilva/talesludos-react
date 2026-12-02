@@ -13,6 +13,33 @@ eXeLearning online.
 
 **Acesse:** https://talesludos.bcc.unifal-mg.edu.br/
 
+## Languages
+
+*Tales Ludos* is an authoring tool for map-based educational games: authors choose a background image, mark places
+on it and, at each place, add a scene (content) and a challenge. In the generated game, the places become a trail
+that players follow one stop at a time, with lives; the final score can be sent to Moodle (SCORM 1.2 package). It runs
+entirely in the browser, with no sign-up.
+
+The tool is available in **Portuguese, English, Spanish and French**. Use the flag in the top-right corner (on the
+home page and in the editor) to switch languages. Your choice is remembered in the browser; on your first visit, the
+tool follows your browser's language.
+
+- The game engine (buttons, messages, character selection, final score) is translated too. An exported game uses
+  the language the tool was set to when it was exported.
+- Content written by the author (title, scenes, challenges) is not translated.
+
+Tutorial videos (no audio, with on-screen captions), each showing the tool and the game in that language:
+
+| Language   | Video                                                                                            | Length  |
+| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
+| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)    | 4min09s |
+| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min08s |
+| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min11s |
+| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min10s |
+
+The rest of this README, including developer notes (see *Idiomas* under *Estrutura* for how translations are
+organised), is in Portuguese.
+
 ## O nome
 
 Em latim, *tales ludos* quer dizer "tais jogos" ou "jogos assim", ou seja, jogos desse tipo. *Tales* é o plural de
