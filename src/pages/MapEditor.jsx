@@ -167,6 +167,7 @@ export default function MapEditor() {
   const onExport = () => run(async () => {
     warnIfIncomplete()
     await exportGameZip(await persist())
+    toast.success(t('common.exportedMoodle'), { duration: 10000 })
   }, t('map.exportError'))
 
   // ---- interface -------------------------------------------------------------

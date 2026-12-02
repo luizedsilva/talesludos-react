@@ -34,10 +34,10 @@ Tutorial videos (no audio, with on-screen captions), each showing the tool and t
 
 | Language   | Video                                                                                            | Length  |
 | ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)    | 4min14s |
-| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min17s |
-| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min17s |
-| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min18s |
+| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)    | 4min17s |
+| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min19s |
+| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min21s |
+| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min22s |
 
 The rest of this README is in Portuguese. **A full English version is in [README.en.md](README.en.md)** (también en [español](README.es.md), aussi en [français](README.fr.md)).
 
@@ -60,7 +60,7 @@ Significados que reforçam o nome:
 
 [![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)
 
-*Clique na imagem para assistir (4min14s).* O vídeo mostra, do início ao fim, a construção do jogo
+*Clique na imagem para assistir (4min17s).* O vídeo mostra, do início ao fim, a construção do jogo
 "Noite estrelada de Van Gogh":
 
 1. **Dados do jogo**: título, autor (que aparece no aviso de licença), apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
@@ -78,9 +78,9 @@ O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele tam
 Há também versões em outras línguas, com a ferramenta, o jogo e as legendas traduzidos. A página inicial mostra a
 versão da língua escolhida:
 
-- inglês: [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) (4min17s);
-- espanhol: [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) (4min17s);
-- francês: [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) (4min18s).
+- inglês: [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) (4min19s);
+- espanhol: [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) (4min21s);
+- francês: [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) (4min22s).
 
 ### Regravar o vídeo
 
@@ -274,6 +274,9 @@ puros, sem dependências, com a identidade visual da marca:
 - **SCORM 1.2** ([js/scorm.js](public/game/js/scorm.js)): dentro do Moodle, o jogo envia `cmi.core.score.raw` (0 a
   100) e `lesson_status = completed` ao terminar, e guarda o progresso em `cmi.suspend_data` para o aluno continuar
   de onde parou. Fora de um LMS, nada é enviado.
+  **No Moodle, deixe a Nota máxima da atividade SCORM em 100.** Com os métodos de avaliação usuais, o Moodle usa a
+  nota recebida (0 a 100) sem convertê-la: com Nota máxima 10, 75% de acerto apareceria como 750%. Para notas de 0 a
+  10, mantenha a atividade em 100 e faça a conversão no livro de notas. A ferramenta lembra disso ao exportar.
 - **Responsivo e acessível**: funciona no celular, com teclado (Enter verifica, Esc volta à trilha) e leitores de
   tela; respeita "reduzir movimento" (o personagem chega ao próximo local sem caminhar e as reações ficam paradas).
 

@@ -309,7 +309,8 @@ const TEXTS = {
       sceneAgain: '…e a <b>cena</b> aparece de novo, para ele reler antes de tentar outra vez.',
       score: 'No fim, a <b>nota</b>. No Moodle, ela vai direto para o livro de notas.',
       saveFile: '<b>Salvar projeto em arquivo</b> (.tlud) guarda uma cópia para continuar a edição em outro computador.',
-      exportGame: '<b>Exportar jogo (.zip)</b> gera o jogo pronto: publique em qualquer site ou envie ao <b>Moodle</b> como pacote SCORM.'
+      exportGame: '<b>Exportar jogo (.zip)</b> gera o jogo pronto: publique em qualquer site ou envie ao <b>Moodle</b> como pacote SCORM.',
+      moodleGrade: 'No <b>Moodle</b>, deixe a <b>Nota máxima</b> da atividade SCORM em <b>100</b>: o jogo envia a nota de 0 a 100.'
     }
   },
   en: {
@@ -379,7 +380,8 @@ const TEXTS = {
       sceneAgain: '…and the <b>scene</b> is shown again, so the player can reread it before trying again.',
       score: 'At the end, the <b>score</b>. In Moodle, it goes straight to the gradebook.',
       saveFile: '<b>Save project to file</b> (.tlud) keeps a copy so you can continue editing on another computer.',
-      exportGame: '<b>Export game (.zip)</b> builds the finished game: publish it on any website or upload it to <b>Moodle</b> as a SCORM package.'
+      exportGame: '<b>Export game (.zip)</b> builds the finished game: publish it on any website or upload it to <b>Moodle</b> as a SCORM package.',
+      moodleGrade: 'In <b>Moodle</b>, set the SCORM activity’s <b>Maximum grade</b> to <b>100</b>: the game sends a score from 0 to 100.'
     }
   },
   es: {
@@ -449,7 +451,8 @@ const TEXTS = {
       sceneAgain: '…y la <b>escena</b> aparece de nuevo, para releerla antes de volver a intentarlo.',
       score: 'Al final, la <b>nota</b>. En Moodle, va directamente al libro de calificaciones.',
       saveFile: '<b>Guardar proyecto en archivo</b> (.tlud) guarda una copia para seguir editando en otro ordenador.',
-      exportGame: '<b>Exportar juego (.zip)</b> genera el juego listo: publícalo en cualquier sitio web o súbelo a <b>Moodle</b> como paquete SCORM.'
+      exportGame: '<b>Exportar juego (.zip)</b> genera el juego listo: publícalo en cualquier sitio web o súbelo a <b>Moodle</b> como paquete SCORM.',
+      moodleGrade: 'En <b>Moodle</b>, deja la <b>Calificación máxima</b> de la actividad SCORM en <b>100</b>: el juego envía la nota de 0 a 100.'
     }
   },
   fr: {
@@ -520,7 +523,8 @@ const TEXTS = {
       sceneAgain: '…puis la <b>scène</b> revient, pour la relire avant de réessayer.',
       score: 'À la fin, la <b>note</b>. Dans Moodle, elle va directement dans le carnet de notes.',
       saveFile: '<b>Enregistrer le projet dans un fichier</b> (.tlud) garde une copie pour continuer sur un autre ordinateur.',
-      exportGame: '<b>Exporter le jeu (.zip)</b> crée le jeu terminé\u00a0: publiez-le sur n’importe quel site ou envoyez-le dans <b>Moodle</b> comme paquet SCORM.'
+      exportGame: '<b>Exporter le jeu (.zip)</b> crée le jeu terminé\u00a0: publiez-le sur n’importe quel site ou envoyez-le dans <b>Moodle</b> comme paquet SCORM.',
+      moodleGrade: 'Dans <b>Moodle</b>, réglez la <b>Note maximale</b> de l’activité SCORM sur <b>100</b>\u00a0: le jeu envoie une note de 0 à 100.'
     }
   }
 }
@@ -1008,7 +1012,9 @@ try {
   await sleep(2800)
   await caption(CAP.exportGame)
   await click(exportBtn)
-  await sleep(4800)
+  await sleep(3000)
+  // a ferramenta mostra o lembrete da Nota máxima 100 ao exportar (o jogo envia a nota de 0 a 100)
+  await caption(CAP.moodleGrade, 5500)
   await caption('')
   await card(`<img src="${LOGO}" alt=""><h1>${CARD.end}</h1><p>${CARD.endText}</p><div class="url">talesludos.bcc.unifal-mg.edu.br</div>`, 5500)
 } finally {

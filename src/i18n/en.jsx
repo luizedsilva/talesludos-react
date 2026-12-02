@@ -15,6 +15,7 @@ export default {
     cancel: 'Cancel',
     no: 'No',
     yesDelete: 'Yes, delete',
+    exportedMoodle: 'Game exported. In Moodle, set the SCORM activity’s Maximum grade to 100: the game sends a score from 0 to 100.',
     instructions: 'Instructions',
     back: 'Back',
     delete: 'Delete'
@@ -263,7 +264,6 @@ export default {
     openError: 'Error opening project',
     copySuffix: '(copy)',
     exporting: 'Building the game package...',
-    exported: 'Game exported',
     exportError: 'Error exporting',
     previewError: 'Error opening preview',
     saveFileError: 'Error saving file',
@@ -291,7 +291,8 @@ export default {
           another computer, with the <b>Open project</b> button.</>],
       export: ['Export game',
         <>Downloads a <code>.zip</code> with the finished game. Unzip it and open <code>index.html</code>, publish
-          it on a website or upload it to Moodle as a SCORM package.</>]
+          it on a website or upload it to Moodle as a SCORM package. In Moodle, set the activity’s <b>Maximum grade</b>
+          to <b>100</b>: the game sends a score from 0 to 100.</>]
     }
   },
 

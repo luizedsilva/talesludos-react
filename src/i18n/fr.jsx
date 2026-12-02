@@ -16,6 +16,7 @@ export default {
     cancel: 'Annuler',
     no: 'Non',
     yesDelete: 'Oui, supprimer',
+    exportedMoodle: 'Jeu exporté. Dans Moodle, réglez la Note maximale de l’activité SCORM sur 100 : le jeu envoie une note de 0 à 100.',
     instructions: 'Instructions',
     back: 'Retour',
     delete: 'Supprimer'
@@ -268,7 +269,6 @@ export default {
     openError: 'Erreur lors de l’ouverture du projet',
     copySuffix: '(copie)',
     exporting: 'Création du paquet du jeu...',
-    exported: 'Jeu exporté',
     exportError: 'Erreur lors de l’export',
     previewError: 'Erreur lors de l’aperçu',
     saveFileError: 'Erreur lors de l’enregistrement du fichier',
@@ -296,7 +296,8 @@ export default {
           pour continuer la modification sur un autre ordinateur, avec le bouton <b>Ouvrir un projet</b>.</>],
       export: ['Exporter le jeu',
         <>Télécharge un <code>.zip</code> avec le jeu terminé. Décompressez-le et ouvrez <code>index.html</code>,
-          publiez-le sur un site ou envoyez-le dans Moodle comme paquet SCORM.</>]
+          publiez-le sur un site ou envoyez-le dans Moodle comme paquet SCORM. Dans Moodle, réglez la <b>Note
+          maximale</b> de l’activité sur <b>100</b> : le jeu envoie une note de 0 à 100.</>]
     }
   },
 

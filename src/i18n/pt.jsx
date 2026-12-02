@@ -15,6 +15,8 @@ export default {
     cancel: 'Cancelar',
     no: 'Não',
     yesDelete: 'Sim, excluir',
+    // depois de exportar: o jogo envia a nota de 0 a 100 (SCORM); com Nota máxima 10 o Moodle mostraria 750%
+    exportedMoodle: 'Jogo exportado. No Moodle, deixe a Nota máxima da atividade SCORM em 100: o jogo envia a nota de 0 a 100.',
     instructions: 'Instruções',
     back: 'Voltar',
     delete: 'Excluir'
@@ -268,7 +270,6 @@ export default {
     openError: 'Erro ao abrir projeto',
     copySuffix: '(cópia)',
     exporting: 'Gerando o pacote do jogo...',
-    exported: 'Jogo exportado',
     exportError: 'Erro ao exportar',
     previewError: 'Erro ao visualizar',
     saveFileError: 'Erro ao salvar arquivo',
@@ -296,7 +297,8 @@ export default {
           continuar a edição em outro computador, com o botão <b>Abrir projeto</b>.</>],
       export: ['Exportar jogo',
         <>Baixa um <code>.zip</code> com o jogo pronto. Descompacte e abra o <code>index.html</code>,
-          publique em um site ou envie ao Moodle como pacote SCORM.</>]
+          publique em um site ou envie ao Moodle como pacote SCORM. No Moodle, deixe a <b>Nota máxima</b> da
+          atividade em <b>100</b>: o jogo envia a nota de 0 a 100.</>]
     }
   },
 

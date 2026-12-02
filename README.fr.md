@@ -49,7 +49,7 @@ Des sens qui renforcent le nom :
 
 [![Vidéo : comment créer un jeu dans Tales Ludos](public/video/como-criar-um-jogo-fr.jpg)](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4)
 
-*Cliquez sur l’image pour regarder (4min18s).* La vidéo montre, du début à la fin, la construction du jeu « La Nuit
+*Cliquez sur l’image pour regarder (4min22s).* La vidéo montre, du début à la fin, la construction du jeu « La Nuit
 étoilée de Van Gogh » :
 
 1. **Informations du jeu** : titre, auteur (affiché dans la mention de licence), présentation avec une image insérée dans le texte et mise en forme (redimensionnée
@@ -69,10 +69,10 @@ propre langue :
 
 | Langue    | Vidéo                                                                                                | Durée   |
 | --------- | ---------------------------------------------------------------------------------------------------- | ------- |
-| Portugais | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)       | 4min14s |
-| Anglais   | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min17s |
-| Espagnol  | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min17s |
-| Français  | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min18s |
+| Portugais | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)       | 4min17s |
+| Anglais   | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min19s |
+| Espagnol  | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min21s |
+| Français  | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min22s |
 
 ### Réenregistrer la vidéo
 
@@ -283,6 +283,10 @@ JavaScript purs, sans dépendances, avec l’identité visuelle de la marque :
 - **SCORM 1.2** ([js/scorm.js](public/game/js/scorm.js)) : dans Moodle, le jeu envoie `cmi.core.score.raw` (0 à 100)
   et `lesson_status = completed` à la fin, et stocke la progression dans `cmi.suspend_data` pour que l’élève puisse
   reprendre là où il s’était arrêté. En dehors d’un LMS, rien n’est envoyé.
+  **Dans Moodle, réglez la Note maximale de l’activité SCORM sur 100.** Avec les méthodes d’évaluation habituelles,
+  Moodle utilise la note reçue (0 à 100) sans la convertir : avec une Note maximale de 10, 75 % de bonnes réponses
+  s’afficheraient comme 750 %. Pour des notes sur 10, gardez l’activité sur 100 et faites la conversion dans le
+  carnet de notes. L’outil le rappelle au moment de l’export.
 - **Adaptatif et accessible** : fonctionne sur smartphone, au clavier (Entrée vérifie, Échap revient au parcours) et
   avec les lecteurs d’écran ; respecte l’option « réduire les animations » (le personnage atteint l’étape suivante sans
   marcher et les réactions restent immobiles).

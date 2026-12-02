@@ -47,7 +47,7 @@ Meanings that strengthen the name:
 
 [![Video: how to create a game in Tales Ludos](public/video/como-criar-um-jogo-en.jpg)](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4)
 
-*Click the image to watch (4min17s).* The video shows, from start to finish, how the game "Van Gogh's Starry Night"
+*Click the image to watch (4min19s).* The video shows, from start to finish, how the game "Van Gogh's Starry Night"
 is built:
 
 1. **Game details**: title, author (shown in the licence notice), an introduction with an image inserted into the text and formatted (resized with the
@@ -65,10 +65,10 @@ the version in the selected language. Each version shows the tool and the game i
 
 | Language   | Video                                                                                                | Length  |
 | ---------- | ---------------------------------------------------------------------------------------------------- | ------- |
-| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)       | 4min14s |
-| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min17s |
-| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min17s |
-| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min18s |
+| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)       | 4min17s |
+| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min19s |
+| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min21s |
+| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min22s |
 
 ### Re-recording the video
 
@@ -266,6 +266,10 @@ JavaScript, with no dependencies, and the brand's visual identity:
 - **SCORM 1.2** ([js/scorm.js](public/game/js/scorm.js)): inside Moodle, the game sends `cmi.core.score.raw` (0 to
   100) and `lesson_status = completed` when it ends, and stores progress in `cmi.suspend_data` so the student can
   continue where they left off. Outside an LMS, nothing is sent.
+  **In Moodle, set the SCORM activity's Maximum grade to 100.** With the usual grading methods, Moodle uses the score
+  it receives (0 to 100) without converting it: with a Maximum grade of 10, 75% correct would show as 750%. For grades
+  from 0 to 10, keep the activity at 100 and do the conversion in the gradebook. The tool reminds you of this when
+  exporting.
 - **Responsive and accessible**: works on phones, with the keyboard (Enter checks, Esc goes back to the trail) and
   with screen readers; respects "reduce motion" (the character reaches the next place without walking and the
   reactions stay still).

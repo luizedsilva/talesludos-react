@@ -71,7 +71,7 @@ export default function GameList() {
   function exportZip(project) {
     const id = toast.loading(t('list.exporting'))
     exportGameZip(project)
-      .then(() => toast.success(t('list.exported'), { id }))
+      .then(() => toast.success(t('common.exportedMoodle'), { id, duration: 10000 }))
       .catch(err => { toast.dismiss(id); fail(t('list.exportError'))(err) })
   }
 
