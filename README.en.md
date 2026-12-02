@@ -282,7 +282,7 @@ public/game/font/            Inter (woff2) and its OFL licence, to work offline
 public/game/media/           brand symbol and, in personagens/<id>/ (caca, bibi, joao, leo), each character's
                              sprites: idle.png (standing), walk.png (walking), alegre.png and triste.png
                              (reactions), all with 8 frames of 240 × 181 px and the character centred
-public/game/index.html       sample game ("Descobrimento do Brasil", in Portuguese)
+public/game/index.html       sample game ("Van Gogh's Starry Night", in the site language)
 public/game/preview.html     editor preview (reads the project from IndexedDB)
 ```
 

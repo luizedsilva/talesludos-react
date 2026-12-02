@@ -299,7 +299,7 @@ public/game/font/            Inter (woff2) et sa licence OFL, pour fonctionner h
 public/game/media/           symbole de la marque et, dans personagens/<id>/ (caca, bibi, joao, leo), les sprites
                              de chaque personnage : idle.png (debout), walk.png (marche), alegre.png et triste.png
                              (réactions), tous de 8 images de 240 × 181 px avec le personnage centré
-public/game/index.html       exemple de jeu (« Descobrimento do Brasil », en portugais)
+public/game/index.html       exemple de jeu (« La Nuit étoilée de Van Gogh », dans la langue du site)
 public/game/preview.html     aperçu de l'éditeur (lit le projet dans IndexedDB)
 ```
 

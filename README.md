@@ -288,7 +288,7 @@ public/game/font/            Inter (woff2) e sua licença OFL, para funcionar of
 public/game/media/           símbolo da marca e, em personagens/<id>/ (caca, bibi, joao, leo), os sprites de
                              cada personagem: idle.png (parado), walk.png (andando), alegre.png e triste.png
                              (reações), todos com 8 quadros de 240 × 181 px e o boneco centrado
-public/game/index.html       jogo de exemplo ("Descobrimento do Brasil")
+public/game/index.html       jogo de exemplo ("Noite estrelada de Van Gogh", no idioma do site)
 public/game/preview.html     visualização do editor (lê o projeto do IndexedDB)
 ```
 

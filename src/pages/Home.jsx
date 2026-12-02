@@ -146,7 +146,7 @@ const TECH = [
 ]
 
 export default function Home() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   return (
     <div className="landing">
       {/* Barra superior */}
@@ -180,7 +180,7 @@ export default function Home() {
                 <Button as={Link} to="/jogos" size="lg" className="btn-laranja">
                   <i className="bi bi-play-circle-fill me-2" />{t('home.nav.online')}
                 </Button>
-                <Button variant="outline-light" size="lg" href={`${BASE}game/index.html?v=${__VERSAO_MOTOR__}`} target="_blank" rel="noopener">
+                <Button variant="outline-light" size="lg" href={`${BASE}game/index.html?v=${__VERSAO_MOTOR__}&lang=${lang}`} target="_blank" rel="noopener">
                   <i className="bi bi-controller me-2" />{t('home.hero.example')}
                 </Button>
               </div>
