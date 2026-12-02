@@ -5,8 +5,10 @@ import { Alert, Button, Form } from 'react-bootstrap'
 import RichTextEditor from './RichTextEditor'
 import Icon from './Icon'
 import { CHALLENGE_TYPES, validateStep } from '../storage/gameModel'
+import { useI18n } from '../i18n'
 
 export default function StepEditor({ index, initial, onFinish, onDelete, onCancel }) {
+  const { t } = useI18n()
   const [scene, setScene] = useState(initial.scene)
   const [challenge, setChallenge] = useState(initial.challenge)
   const [errors, setErrors] = useState([])
@@ -37,18 +39,18 @@ export default function StepEditor({ index, initial, onFinish, onDelete, onCance
 
   return (
     <div className="border rounded p-3 my-3 bg-white">
-      <h4>Descrição da cena {number}</h4>
+      <h4>{t('step.sceneTitle', { n: number })}</h4>
       <RichTextEditor value={scene} onChange={setScene} />
 
-      <h4 className="mt-4">Desafio {number}</h4>
+      <h4 className="mt-4">{t('step.challengeTitle', { n: number })}</h4>
       <Form.Select
         className="w-auto bg-primary text-white mb-3"
         value={type}
         onChange={e => update({ type: Number(e.target.value) })}
-        aria-label="Tipo de desafio"
+        aria-label={t('step.typeAria')}
       >
-        <option value={0}>Escolha o tipo de pergunta</option>
-        {CHALLENGE_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+        <option value={0}>{t('step.chooseType')}</option>
+        {CHALLENGE_TYPES.map(c => <option key={c.value} value={c.value}>{t(`challengeTypes.${c.value}`)}</option>)}
       </Form.Select>
 
       {type !== 0 && <RichTextEditor value={challenge.content} onChange={content => update({ content })} />}
@@ -57,7 +59,7 @@ export default function StepEditor({ index, initial, onFinish, onDelete, onCance
         <Form.Check
           className="my-2"
           id={`correct-${number}`}
-          label="Marque se a afirmativa estiver correta"
+          label={t('step.trueLabel')}
           checked={!!challenge.correct}
           onChange={e => update({ correct: e.target.checked })}
         />
@@ -72,26 +74,23 @@ export default function StepEditor({ index, initial, onFinish, onDelete, onCance
                 name={`correct-option-${number}`}
                 checked={challenge.correctOptionIndex === i}
                 onChange={() => update({ correctOptionIndex: i })}
-                title="Opção correta"
+                title={t('step.correctOption')}
               />
-              <Form.Control size="sm" placeholder="Escreva a opção aqui" value={o.text} onChange={e => updateOption(i, e.target.value)} />
-              <Button size="sm" variant="link" onClick={() => removeOption(i)} title="Remover opção"><Icon name="trash" /></Button>
+              <Form.Control size="sm" placeholder={t('step.optionPlaceholder')} value={o.text} onChange={e => updateOption(i, e.target.value)} />
+              <Button size="sm" variant="link" onClick={() => removeOption(i)} title={t('step.removeOption')}><Icon name="trash" /></Button>
             </div>
           ))}
           <Button size="sm" variant="link" onClick={() => update({ options: [...challenge.options, { text: '' }] })}>
-            <Icon name="plus-circle-fill" /> Adicionar opção
+            <Icon name="plus-circle-fill" /> {t('step.addOption')}
           </Button>
-          <div className="small text-muted">Marque a opção correta.</div>
+          <div className="small text-muted">{t('step.markCorrect')}</div>
         </div>
       )}
 
       {type === 3 && (
         <Alert variant="secondary" className="my-2 d-flex gap-2 align-items-start">
           <Icon name="info-circle-fill" className="text-primary" />
-          <span>
-            Para criar um campo de preenchimento de lacuna, coloque a palavra entre cifrões ($).{' '}
-            <strong>Por exemplo:</strong> O $céu$ é azul. O jogador deverá preencher o campo com a palavra “céu”.
-          </span>
+          <span>{t('step.gapHelp')}</span>
         </Alert>
       )}
 
@@ -99,49 +98,49 @@ export default function StepEditor({ index, initial, onFinish, onDelete, onCance
         <div className="my-2">
           {challenge.associations.map((a, i) => (
             <div key={i} className="d-flex align-items-center gap-2 mb-2 option-row">
-              <Form.Control size="sm" placeholder="Item" value={a.text} onChange={e => updateAssociation(i, 'text', e.target.value)} />
+              <Form.Control size="sm" placeholder={t('step.item')} value={a.text} onChange={e => updateAssociation(i, 'text', e.target.value)} />
               <Icon name="arrow-right" />
-              <Form.Control size="sm" placeholder="Item associado" value={a.associated} onChange={e => updateAssociation(i, 'associated', e.target.value)} />
-              <Button size="sm" variant="link" onClick={() => removeAssociation(i)} title="Remover associação"><Icon name="trash" /></Button>
+              <Form.Control size="sm" placeholder={t('step.associated')} value={a.associated} onChange={e => updateAssociation(i, 'associated', e.target.value)} />
+              <Button size="sm" variant="link" onClick={() => removeAssociation(i)} title={t('step.removeAssociation')}><Icon name="trash" /></Button>
             </div>
           ))}
           <Button size="sm" variant="link" onClick={() => update({ associations: [...challenge.associations, { text: '', associated: '' }] })}>
-            <Icon name="plus-circle-fill" /> Adicionar associação
+            <Icon name="plus-circle-fill" /> {t('step.addAssociation')}
           </Button>
         </div>
       )}
 
       {type === 5 && (
         <Form.Group className="my-2 d-flex align-items-center gap-2 option-row" controlId={`answer-${number}`}>
-          <Form.Label className="mb-0">Resposta</Form.Label>
-          <Form.Control size="sm" placeholder="Escreva a resposta aqui" value={challenge.answer} onChange={e => update({ answer: e.target.value })} />
+          <Form.Label className="mb-0">{t('step.answer')}</Form.Label>
+          <Form.Control size="sm" placeholder={t('step.answerPlaceholder')} value={challenge.answer} onChange={e => update({ answer: e.target.value })} />
         </Form.Group>
       )}
 
       {type !== 0 && (
         <Form.Group className="mt-3" controlId={`feedback-${number}`}>
-          <Form.Label className="mb-1">Feedback para resposta errada <span className="text-muted">(opcional)</span></Form.Label>
+          <Form.Label className="mb-1">{t('step.feedbackLabel')} <span className="text-muted">{t('step.optional')}</span></Form.Label>
           <Form.Control
             as="textarea"
             rows={2}
-            placeholder="Escreva uma orientação para o jogador que errar"
+            placeholder={t('step.feedbackPlaceholder')}
             value={challenge.feedback}
             onChange={e => update({ feedback: e.target.value })}
           />
-          <Form.Text>Se preenchido, aparece ao jogador quando ele erra, antes de rever a cena.</Form.Text>
+          <Form.Text>{t('step.feedbackHelp')}</Form.Text>
         </Form.Group>
       )}
 
       {errors.length > 0 && (
         <Alert variant="danger" className="mt-3 mb-0 py-2">
-          Corrija antes de finalizar: {errors.join('; ')}.
+          {t('step.fixBefore', { list: errors.map(e => t(`validation.${e}`)).join('; ') })}
         </Alert>
       )}
 
       <div className="d-flex gap-2 mt-3 flex-wrap">
-        <Button onClick={finish}>Finalizar edição</Button>
-        {onCancel && <Button variant="light" onClick={onCancel}>Cancelar</Button>}
-        <Button variant="outline-danger" onClick={onDelete}><Icon name="trash" /> Excluir marca</Button>
+        <Button onClick={finish}>{t('step.finish')}</Button>
+        {onCancel && <Button variant="light" onClick={onCancel}>{t('common.cancel')}</Button>}
+        <Button variant="outline-danger" onClick={onDelete}><Icon name="trash" /> {t('step.deleteMark')}</Button>
       </div>
     </div>
   )

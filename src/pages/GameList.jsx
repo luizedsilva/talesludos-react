@@ -10,12 +10,12 @@ import { listProjects, loadProject, newProject, saveProject } from '../storage/p
 import { readProjectFile, PROJECT_EXT } from '../storage/files'
 import { saveProjectToFile, exportGameZip, openPreview } from '../storage/actions'
 import { errorMessage } from '../utils'
+import { useI18n } from '../i18n'
 
-function formatDate(ts) {
-  return ts ? new Date(ts).toLocaleString('pt-BR') : ''
-}
 
 export default function GameList() {
+  const { t, locale } = useI18n()
+  const formatDate = ts => (ts ? new Date(ts).toLocaleString(locale) : '')
   const [projects, setProjects] = useState(null)
   const [conflict, setConflict] = useState(null) // { incoming, existing }
   const fileInput = useRef(null)
@@ -25,9 +25,9 @@ export default function GameList() {
       .then(setProjects)
       .catch(err => {
         setProjects([])
-        toast.error('Erro ao listar os jogos: ' + errorMessage(err))
+        toast.error(`${t('list.listError')}: ${errorMessage(err)}`)
       })
-  }, [])
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { refresh() }, [refresh])
 
@@ -39,7 +39,7 @@ export default function GameList() {
   async function importProject(project) {
     await saveProject(project)
     await refresh()
-    toast.success(`"${project.title}" aberto`)
+    toast.success(t('list.opened', { title: project.title }))
   }
 
   async function onOpenFile(event) {
@@ -52,7 +52,7 @@ export default function GameList() {
       if (existing) setConflict({ incoming: project, existing })
       else await importProject(project)
     } catch (err) {
-      fail('Erro ao abrir projeto')(err)
+      fail(t('list.openError'))(err)
     }
   }
 
@@ -60,60 +60,58 @@ export default function GameList() {
     const { incoming } = conflict
     setConflict(null)
     if (choice === 'replace') {
-      importProject(incoming).catch(fail('Erro ao abrir projeto'))
+      importProject(incoming).catch(fail(t('list.openError')))
     } else if (choice === 'copy') {
       const fresh = newProject()
-      importProject({ ...incoming, id: fresh.id, title: `${incoming.title} (cópia)`, createdAt: fresh.createdAt })
-        .catch(fail('Erro ao abrir projeto'))
+      importProject({ ...incoming, id: fresh.id, title: `${incoming.title} ${t('list.copySuffix')}`, createdAt: fresh.createdAt })
+        .catch(fail(t('list.openError')))
     }
   }
 
   function exportZip(project) {
-    const id = toast.loading('Gerando o pacote do jogo...')
+    const id = toast.loading(t('list.exporting'))
     exportGameZip(project)
-      .then(() => toast.success('Jogo exportado', { id }))
-      .catch(err => { toast.dismiss(id); fail('Erro ao exportar')(err) })
+      .then(() => toast.success(t('list.exported'), { id }))
+      .catch(err => { toast.dismiss(id); fail(t('list.exportError'))(err) })
   }
 
   return (
     <div>
-      <h1>Meus jogos</h1>
+      <h1>{t('list.title')}</h1>
       <ListInstructions />
       <hr />
 
       <div className="mb-3 d-flex gap-2 flex-wrap">
         <Button as={Link} to="/jogos/novo/dados">
-          Novo jogo <Icon name="file-earmark-plus" />
+          {t('list.newGame')} <Icon name="file-earmark-plus" />
         </Button>
         <Button variant="secondary" onClick={() => fileInput.current.click()}>
-          Abrir projeto <Icon name="folder2-open" />
+          {t('list.openProject')} <Icon name="folder2-open" />
         </Button>
         <input ref={fileInput} type="file" accept={PROJECT_EXT} className="d-none" onChange={onOpenFile} />
       </div>
 
       <p className="text-muted small">
-        Os jogos ficam guardados neste navegador. Use <Icon name="save" /> para salvar o projeto em um arquivo{' '}
-        <code>{PROJECT_EXT}</code> (cópia de segurança ou para continuar em outro computador) e{' '}
-        <Icon name="file-earmark-zip" /> para exportar o jogo pronto para publicar.
+        {t('list.storedInfo', { ext: PROJECT_EXT })}
       </p>
 
       <Table bordered size="sm" responsive>
         <thead className="table-light">
           <tr>
-            <th>Título</th>
-            <th style={{ width: 170 }}>Alterado em</th>
-            <th style={{ width: 310 }}>Opções</th>
+            <th>{t('list.colTitle')}</th>
+            <th style={{ width: 170 }}>{t('list.colUpdated')}</th>
+            <th style={{ width: 310 }}>{t('list.colOptions')}</th>
           </tr>
         </thead>
         <tbody>
           {projects === null && (
             <tr><td colSpan={3} className="text-center text-danger py-2">
-              <Spinner size="sm" className="me-2" /> carregando...
+              <Spinner size="sm" className="me-2" /> {t('list.loading')}
             </td></tr>
           )}
           {projects && projects.length === 0 && (
             <tr><td colSpan={3} className="text-center text-muted py-2">
-              Nenhum jogo ainda. Crie um novo jogo ou abra um arquivo de projeto.
+              {t('list.empty')}
             </td></tr>
           )}
           {projects && projects.map(p => (
@@ -122,24 +120,24 @@ export default function GameList() {
               <td>{formatDate(p.updatedAt)}</td>
               <td>
                 <div className="d-flex gap-1 flex-wrap">
-                  <Button size="sm" className="icon-btn" title="Editar dados" as={Link} to={`/jogos/${p.id}/dados`}>
+                  <Button size="sm" className="icon-btn" title={t('list.editData')} as={Link} to={`/jogos/${p.id}/dados`}>
                     <Icon name="pencil" />
                   </Button>
-                  <Button size="sm" className="icon-btn" variant="info" title="Editar mapa e desafios" as={Link} to={`/jogos/${p.id}/mapa`}>
+                  <Button size="sm" className="icon-btn" variant="info" title={t('list.editMap')} as={Link} to={`/jogos/${p.id}/mapa`}>
                     <Icon name="geo-alt" />
                   </Button>
-                  <Button size="sm" className="icon-btn" variant="light" title="Detalhes" as={Link} to={`/jogos/${p.id}`}>
+                  <Button size="sm" className="icon-btn" variant="light" title={t('list.details')} as={Link} to={`/jogos/${p.id}`}>
                     <Icon name="eye" />
                   </Button>
-                  <Button size="sm" className="icon-btn" variant="success" title="Visualizar o jogo"
-                    onClick={() => openPreview(p).catch(fail('Erro ao visualizar'))}>
+                  <Button size="sm" className="icon-btn" variant="success" title={t('list.preview')}
+                    onClick={() => openPreview(p).catch(fail(t('list.previewError')))}>
                     <Icon name="controller" />
                   </Button>
-                  <Button size="sm" className="icon-btn" variant="secondary" title="Salvar projeto em arquivo"
-                    onClick={() => saveProjectToFile(p).catch(fail('Erro ao salvar arquivo'))}>
+                  <Button size="sm" className="icon-btn" variant="secondary" title={t('list.saveFile')}
+                    onClick={() => saveProjectToFile(p).catch(fail(t('list.saveFileError')))}>
                     <Icon name="save" />
                   </Button>
-                  <Button size="sm" className="icon-btn" variant="warning" title="Exportar jogo (.zip)" onClick={() => exportZip(p)}>
+                  <Button size="sm" className="icon-btn" variant="warning" title={t('list.export')} onClick={() => exportZip(p)}>
                     <Icon name="file-earmark-zip" />
                   </Button>
                 </div>
@@ -151,18 +149,17 @@ export default function GameList() {
 
       <ConfirmDialog
         show={!!conflict}
-        title="Jogo já existe"
+        title={t('list.conflictTitle')}
         options={[
-          { label: 'Cancelar', value: null },
-          { label: 'Abrir como cópia', value: 'copy', variant: 'primary' },
-          { label: 'Substituir', value: 'replace', variant: 'danger' }
+          { label: t('common.cancel'), value: null },
+          { label: t('list.openAsCopy'), value: 'copy', variant: 'primary' },
+          { label: t('list.replace'), value: 'replace', variant: 'danger' }
         ]}
         onClose={resolveConflict}
       >
         {conflict && (
           <p className="mb-0">
-            O jogo <b>{conflict.existing.title}</b> já está neste navegador. Deseja substituí-lo pela versão do
-            arquivo ou abrir o arquivo como uma cópia?
+            {t('list.conflictText', { title: conflict.existing.title })}
           </p>
         )}
       </ConfirmDialog>

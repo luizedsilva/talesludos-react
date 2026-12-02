@@ -6,8 +6,10 @@ import toast from 'react-hot-toast'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { AREAS, loadProject, removeProject } from '../storage/project'
 import { errorMessage } from '../utils'
+import { useI18n } from '../i18n'
 
 export default function GameDetails() {
+  const { t } = useI18n()
   const { id } = useParams()
   const navigate = useNavigate()
   const [project, setProject] = useState(null)
@@ -19,7 +21,7 @@ export default function GameDetails() {
     loadProject(id)
       .then(p => {
         if (!p) {
-          toast.error('Jogo não encontrado neste navegador')
+          toast.error(t('common.notFound'))
           navigate('/jogos')
           return
         }
@@ -31,7 +33,7 @@ export default function GameDetails() {
       })
       .catch(err => toast.error(errorMessage(err)))
     return () => { if (url) URL.revokeObjectURL(url) }
-  }, [id, navigate])
+  }, [id, navigate]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!project) return null
   const area = AREAS.find(a => a.id === project.areaId)
@@ -41,7 +43,7 @@ export default function GameDetails() {
     if (!value) return
     removeProject(id)
       .then(() => navigate('/jogos'))
-      .catch(err => toast.error('Erro ao excluir o jogo: ' + errorMessage(err)))
+      .catch(err => toast.error(`${t('details.deleteError')}: ${errorMessage(err)}`))
   }
 
   return (
@@ -49,29 +51,28 @@ export default function GameDetails() {
       <h1 className="game-details-title">{project.title}</h1>
       <Card body className="game-details">
         <div className="game-details-body mb-3">
-          {imageUrl && <img src={imageUrl} className="game-details-image" alt="Imagem do jogo" />}
+          {imageUrl && <img src={imageUrl} className="game-details-image" alt={t('details.imageAlt')} />}
           <div className="game-details-text">
-            {area && <p className="text-muted mb-2">Área: {area.title}</p>}
+            {area && <p className="text-muted mb-2">{t('details.area', { area: t(`areas.${area.id}`) })}</p>}
             <div className="game-description" dangerouslySetInnerHTML={{ __html: project.description }} />
           </div>
         </div>
         <div className="d-flex gap-2">
-          <Button onClick={() => navigate('/jogos')}>Voltar</Button>
-          <Button variant="danger" onClick={() => setConfirm(true)}>Excluir</Button>
+          <Button onClick={() => navigate('/jogos')}>{t('common.back')}</Button>
+          <Button variant="danger" onClick={() => setConfirm(true)}>{t('common.delete')}</Button>
         </div>
       </Card>
 
       <ConfirmDialog
         show={confirm}
-        title="Excluir jogo"
+        title={t('details.deleteTitle')}
         options={[
-          { label: 'Não', value: false },
-          { label: 'Sim, excluir', value: true, variant: 'danger' }
+          { label: t('common.no'), value: false },
+          { label: t('common.yesDelete'), value: true, variant: 'danger' }
         ]}
         onClose={onConfirm}
       >
-        Deseja realmente excluir o jogo <b>{project.title}</b>? Se você não salvou o projeto em arquivo, ele será
-        perdido.
+        {t('details.deleteText', { title: project.title })}
       </ConfirmDialog>
     </div>
   )

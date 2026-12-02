@@ -6,19 +6,15 @@
 //  - scenes e challenges ligados à marca pelo mesmo id.
 // Todas as funções devolvem um novo objeto "game" (não alteram o original).
 
+import { translate } from '../i18n'
+
 export const MAP_ASPECT = 700 / 500 // área do mapa no motor do jogo (largura / altura)
 
-export const CHALLENGE_TYPES = [
-  { value: 1, label: 'Verdadeiro ou falso' },
-  { value: 2, label: 'Múltipla escolha' },
-  { value: 3, label: 'Preenchimento de lacuna' },
-  { value: 4, label: 'Associação' },
-  { value: 5, label: 'Resposta curta' }
-]
+// Os nomes dos tipos ficam em src/i18n (challengeTypes.<value>).
+export const CHALLENGE_TYPES = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }, { value: 5 }]
 
 export function challengeTypeLabel(type) {
-  const t = CHALLENGE_TYPES.find(c => c.value === Number(type))
-  return t ? t.label : ''
+  return CHALLENGE_TYPES.some(c => c.value === Number(type)) ? translate(`challengeTypes.${Number(type)}`) : ''
 }
 
 export function emptyChallenge(id) {
@@ -130,30 +126,31 @@ export function missingSteps(game) {
 const isBlank = html => !html || !html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim() && !/<img/i.test(html)
 
 // Lista de problemas que impedem finalizar a edição de uma etapa.
+// Devolve as chaves dos problemas encontrados (textos em src/i18n, validation.<chave>).
 export function validateStep(sceneContent, challenge) {
   const errors = []
-  if (isBlank(sceneContent)) errors.push('a cena não pode estar vazia')
-  if (isBlank(challenge.content)) errors.push('o desafio não pode estar vazio')
+  if (isBlank(sceneContent)) errors.push('sceneEmpty')
+  if (isBlank(challenge.content)) errors.push('challengeEmpty')
   const type = Number(challenge.type)
   if (!type) {
-    errors.push('o tipo de desafio não foi selecionado')
+    errors.push('typeMissing')
   } else if (type === 2) {
-    if (challenge.options.length < 2) errors.push('é necessário ao menos duas opções')
-    if (challenge.options.some(o => !o.text.trim())) errors.push('todas as opções devem ser preenchidas')
+    if (challenge.options.length < 2) errors.push('twoOptions')
+    if (challenge.options.some(o => !o.text.trim())) errors.push('optionsFilled')
     if (challenge.correctOptionIndex < 0 || challenge.correctOptionIndex >= challenge.options.length) {
-      errors.push('a opção correta não foi selecionada')
+      errors.push('correctMissing')
     }
   } else if (type === 3) {
     if ((challenge.content.match(/\$[^$]+\$/g) || []).length === 0) {
-      errors.push('coloque ao menos uma palavra entre cifrões ($) para indicar a lacuna')
+      errors.push('gapMissing')
     }
   } else if (type === 4) {
-    if (challenge.associations.length === 0) errors.push('é necessário ao menos uma associação')
+    if (challenge.associations.length === 0) errors.push('oneAssociation')
     if (challenge.associations.some(a => !a.text.trim() || !a.associated.trim())) {
-      errors.push('todas as associações devem ser preenchidas')
+      errors.push('associationsFilled')
     }
   } else if (type === 5) {
-    if (!challenge.answer.trim()) errors.push('a resposta não pode estar vazia')
+    if (!challenge.answer.trim()) errors.push('answerEmpty')
   }
   return errors
 }

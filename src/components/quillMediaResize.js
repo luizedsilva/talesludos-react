@@ -14,6 +14,8 @@
 // alinhamento no style do elemento, como o módulo antigo fazia, para que o
 // conteúdo já criado continue igual.
 
+import { translate } from '../i18n'
+
 const MIN_WIDTH = 40
 const STEP = 0.15 // diminuir/aumentar muda 15% da largura atual
 
@@ -135,7 +137,7 @@ export default class MediaResize {
 
     const handle = document.createElement('div')
     handle.className = 'ql-media-handle'
-    handle.title = 'Arraste para mudar o tamanho'
+    handle.title = translate('media.drag')
     handle.addEventListener('pointerdown', this.startDrag)
     overlay.appendChild(handle)
 
@@ -146,13 +148,13 @@ export default class MediaResize {
     const bar = document.createElement('div')
     bar.className = 'ql-media-toolbar'
     const buttons = [
-      ['left', 'Alinhar à esquerda', () => this.align('left')],
-      ['center', 'Centralizar', () => this.align('center')],
-      ['right', 'Alinhar à direita', () => this.align('right')],
-      ['smaller', 'Diminuir', () => this.scale(1 - STEP)],
-      ['bigger', 'Aumentar', () => this.scale(1 + STEP)],
-      ['full', 'Largura total', () => this.setWidth(this.maxWidth())],
-      ['remove', 'Apagar', () => this.remove()]
+      ['left', translate('media.left'), () => this.align('left')],
+      ['center', translate('media.center'), () => this.align('center')],
+      ['right', translate('media.right'), () => this.align('right')],
+      ['smaller', translate('media.smaller'), () => this.scale(1 - STEP)],
+      ['bigger', translate('media.bigger'), () => this.scale(1 + STEP)],
+      ['full', translate('media.full'), () => this.setWidth(this.maxWidth())],
+      ['remove', translate('media.remove'), () => this.remove()]
     ]
     for (const [icon, label, action] of buttons) {
       const b = document.createElement('button')

@@ -10,17 +10,8 @@
 
 import { getProject, getAllProjects, putProject, deleteProject } from './db'
 
-export const AREAS = [
-  { id: 1, title: 'Ciências Exatas e da Terra' },
-  { id: 2, title: 'Ciências Biológicas' },
-  { id: 3, title: 'Engenharia/Tecnologia' },
-  { id: 4, title: 'Ciências da Saúde' },
-  { id: 5, title: 'Ciências Agrárias' },
-  { id: 6, title: 'Ciências Sociais' },
-  { id: 7, title: 'Ciências Humanas' },
-  { id: 8, title: 'Linguística' },
-  { id: 9, title: 'Letras e Artes' }
-]
+// Áreas do conhecimento; os nomes ficam em src/i18n (areas.<id>).
+export const AREAS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(id => ({ id }))
 
 export function emptyGame() {
   return {

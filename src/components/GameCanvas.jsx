@@ -24,11 +24,11 @@ const COR = {
 }
 
 // mode: 'add' | 'edit' | 'move'
-export default function GameCanvas({ imageUrl, marks, missing, mode, selected, onAdd, onSelect, onMove }) {
+export default function GameCanvas({ imageUrl, marks, missing, labels, mode, selected, onAdd, onSelect, onMove }) {
   const hostRef = useRef(null)
   // As funções do p5 leem sempre as props mais recentes por esta referência.
   const props = useRef({})
-  props.current = { marks, missing, mode, selected, onAdd, onSelect, onMove }
+  props.current = { marks, missing, labels, mode, selected, onAdd, onSelect, onMove }
 
   useEffect(() => {
     const host = hostRef.current
@@ -116,8 +116,8 @@ export default function GameCanvas({ imageUrl, marks, missing, mode, selected, o
         }
 
         // Rótulos de início e fim da trilha
-        if (coords.length > 0) rotulo(sk, pos(0), 'Início', COR.laranjaEscuro)
-        if (coords.length > 1) rotulo(sk, pos(coords.length - 1), 'Fim', COR.roxo)
+        if (coords.length > 0) rotulo(sk, pos(0), props.current.labels.start, COR.laranjaEscuro)
+        if (coords.length > 1) rotulo(sk, pos(coords.length - 1), props.current.labels.end, COR.roxo)
       }
 
       // Balão com texto acima do nó (abaixo, se o nó estiver perto do topo).

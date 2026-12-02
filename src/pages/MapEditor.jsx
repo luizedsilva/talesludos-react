@@ -15,10 +15,12 @@ import {
 } from '../storage/gameModel'
 import { saveProjectToFile, exportGameZip, openPreview } from '../storage/actions'
 import { isTouchDevice, errorMessage } from '../utils'
+import { useI18n } from '../i18n'
 
 const AUTOSAVE_MS = 1500
 
 export default function MapEditor() {
+  const { t, locale } = useI18n()
   const { id } = useParams()
   const navigate = useNavigate()
 
@@ -40,7 +42,7 @@ export default function MapEditor() {
     loadProject(id)
       .then(p => {
         if (!p) {
-          toast.error('Jogo não encontrado neste navegador')
+          toast.error(t('common.notFound'))
           navigate('/jogos')
           return
         }
@@ -48,14 +50,14 @@ export default function MapEditor() {
           url = URL.createObjectURL(p.image)
           setImageUrl(url)
         } else {
-          toast('O jogo não tem imagem de fundo. Escolha uma em Editar dados.', { icon: '⚠️' })
+          toast(t('map.noImage'), { icon: '⚠️' })
         }
         setProject(p)
         setGame(normalizeGame(p.game))
       })
       .catch(err => toast.error(errorMessage(err)))
     return () => { if (url) URL.revokeObjectURL(url) }
-  }, [id, navigate])
+  }, [id, navigate]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- gravação ------------------------------------------------------------
   const latest = useRef({ project: null, game: null })
@@ -70,7 +72,7 @@ export default function MapEditor() {
     if (!p || !g) return null
     dirty.current = false
     const saved = await saveProject({ ...p, game: g })
-    setSavedAt(new Date(saved.updatedAt).toLocaleTimeString('pt-BR'))
+    setSavedAt(saved.updatedAt)
     return saved
   }, [])
 
@@ -105,7 +107,7 @@ export default function MapEditor() {
     changeGame(g => setStep(g, index, scene, challenge))
     setSelected(-1)
     setOpenStep(-1)
-    toast.success(`Etapa ${index + 1} finalizada`)
+    toast.success(t('map.stepDone', { n: index + 1 }))
   }
 
   function confirmDelete(ok) {
@@ -126,11 +128,11 @@ export default function MapEditor() {
   // ---- botões de gravar / visualizar / exportar -------------------------------
   function warnIfIncomplete() {
     if (game.marks.coords.length === 0) {
-      toast('O jogo ainda não tem nenhuma marca no mapa', { icon: '⚠️' })
+      toast(t('map.noMarks'), { icon: '⚠️' })
       return false
     }
     if (missing.length) {
-      toast(`Marcas sem desafio: ${missing.map(i => i + 1).join(', ')}`, { icon: '⚠️' })
+      toast(t('map.missingWarn', { list: missing.map(i => i + 1).join(', ') }), { icon: '⚠️' })
       return false
     }
     return true
@@ -150,37 +152,34 @@ export default function MapEditor() {
 
   const onSave = () => run(async () => {
     await persist()
-    if (warnIfIncomplete()) toast.success('Gravado com sucesso')
-  }, 'Erro ao gravar')
+    if (warnIfIncomplete()) toast.success(t('map.saved'))
+  }, t('map.saveError'))
 
   const onPreview = () => {
     warnIfIncomplete()
-    return run(() => openPreview(project, persist), 'Erro ao visualizar')
+    return run(() => openPreview(project, persist), t('map.previewError'))
   }
 
   const onSaveFile = () => run(async () => {
     await saveProjectToFile(await persist())
-  }, 'Erro ao salvar arquivo')
+  }, t('map.saveFileError'))
 
   const onExport = () => run(async () => {
     warnIfIncomplete()
     await exportGameZip(await persist())
-  }, 'Erro ao exportar')
+  }, t('map.exportError'))
 
   // ---- interface -------------------------------------------------------------
   const modes = [
-    { value: 'add', icon: 'plus-circle', title: 'Adicionar marca' },
-    { value: 'edit', icon: 'puzzle', title: 'Editar cena e desafio de uma marca' },
-    ...(touch ? [{ value: 'move', icon: 'arrows-move', title: 'Mover marca' }] : [])
+    { value: 'add', icon: 'plus-circle', title: t('map.modeAdd') },
+    { value: 'edit', icon: 'puzzle', title: t('map.modeEdit') },
+    ...(touch ? [{ value: 'move', icon: 'arrows-move', title: t('map.modeMove') }] : [])
   ]
 
   return (
     <div>
       <h2>{project.title}</h2>
-      <p>
-        Com a imagem de fundo escolhida, defina a dinâmica do jogo. Clique em <strong>Instruções</strong> para uma
-        explicação detalhada de cada opção do menu abaixo.
-      </p>
+      <p>{t('map.intro')}</p>
       <MapInstructions />
       <hr />
 
@@ -209,12 +208,12 @@ export default function MapEditor() {
           disabled={game.marks.coords.length === 0}
           onClick={() => { setShowAll(s => !s); setSelected(-1); setOpenStep(-1) }}
         >
-          <Icon name="list-ol" /> Ver todos os desafios
+          <Icon name="list-ol" /> {t('map.showAll')}
         </Button>
         <span className="small text-muted">
-          {mode === 'add' && 'Clique na imagem para adicionar marcas; arraste uma marca para movê-la.'}
-          {mode === 'edit' && 'Clique em uma marca para editar a cena e o desafio.'}
-          {mode === 'move' && 'Toque na marca e depois na nova posição.'}
+          {mode === 'add' && t('map.hintAdd')}
+          {mode === 'edit' && t('map.hintEdit')}
+          {mode === 'move' && t('map.hintMove')}
         </span>
       </div>
 
@@ -223,6 +222,7 @@ export default function MapEditor() {
           imageUrl={imageUrl}
           marks={game.marks.coords}
           missing={missing}
+          labels={{ start: t('map.start'), end: t('map.end') }}
           mode={mode}
           selected={showAll ? openStep : selected}
           onAdd={(x, y) => changeGame(g => addMark(g, x, y))}
@@ -231,16 +231,16 @@ export default function MapEditor() {
         />
       )}
       {game.marks.coords.length > 0 && (
-        <div className="trilha-legenda" aria-label="Legenda da trilha">
-          <span><i className="trilha-no trilha-no-pronto" />Local pronto</span>
-          <span><i className="trilha-no trilha-no-incompleto" />Sem desafio</span>
-          <span><i className="trilha-no trilha-no-selecionado" />Selecionado</span>
-          <span className="text-body-secondary">O jogador percorre a trilha na ordem dos números.</span>
+        <div className="trilha-legenda" aria-label={t('map.legendAria')}>
+          <span><i className="trilha-no trilha-no-pronto" />{t('map.legendReady')}</span>
+          <span><i className="trilha-no trilha-no-incompleto" />{t('map.legendMissing')}</span>
+          <span><i className="trilha-no trilha-no-selecionado" />{t('map.legendSelected')}</span>
+          <span className="text-body-secondary">{t('map.legendNote')}</span>
         </div>
       )}
       {missing.length > 0 && (
         <p className="small text-danger mb-1">
-          Marcas com borda vermelha ainda não têm desafio: {missing.map(i => i + 1).join(', ')}.
+          {t('map.missing', { list: missing.map(i => i + 1).join(', ') })}
         </p>
       )}
 
@@ -269,15 +269,15 @@ export default function MapEditor() {
                     onClick={() => setOpenStep(openStep === i ? -1 : i)}
                   >
                     <Icon name={openStep === i ? 'dash-lg' : 'plus-lg'} />{' '}
-                    <strong>Cena e desafio {i + 1}</strong>{' '}
+                    <strong>{t('map.stepCard', { n: i + 1 })}</strong>{' '}
                     {step
                       ? <Badge bg="secondary">{challengeTypeLabel(step.type)}</Badge>
-                      : <Badge bg="danger">sem desafio</Badge>}
+                      : <Badge bg="danger">{t('map.noChallenge')}</Badge>}
                   </div>
-                  <Button size="sm" variant="light" disabled={i === 0} onClick={() => moveStep(i, -1)} title="Mover para cima">
+                  <Button size="sm" variant="light" disabled={i === 0} onClick={() => moveStep(i, -1)} title={t('map.moveUp')}>
                     <Icon name="chevron-up" />
                   </Button>
-                  <Button size="sm" variant="light" disabled={i === game.marks.coords.length - 1} onClick={() => moveStep(i, 1)} title="Mover para baixo">
+                  <Button size="sm" variant="light" disabled={i === game.marks.coords.length - 1} onClick={() => moveStep(i, 1)} title={t('map.moveDown')}>
                     <Icon name="chevron-down" />
                   </Button>
                 </Card.Header>
@@ -300,24 +300,24 @@ export default function MapEditor() {
       )}
 
       <div className="d-flex gap-2 flex-wrap align-items-center my-3">
-        <Button onClick={onSave} disabled={busy}><Icon name="check2" /> Gravar</Button>
-        <Button variant="success" onClick={onPreview} disabled={busy}><Icon name="controller" /> Visualizar</Button>
-        <Button variant="secondary" onClick={onSaveFile} disabled={busy}><Icon name="save" /> Salvar projeto em arquivo</Button>
-        <Button variant="warning" onClick={onExport} disabled={busy}><Icon name="file-earmark-zip" /> Exportar jogo (.zip)</Button>
-        <Button variant="light" as={Link} to="/jogos">Voltar à lista</Button>
-        {savedAt && <small className="text-muted">Gravado às {savedAt}</small>}
+        <Button onClick={onSave} disabled={busy}><Icon name="check2" /> {t('map.save')}</Button>
+        <Button variant="success" onClick={onPreview} disabled={busy}><Icon name="controller" /> {t('map.preview')}</Button>
+        <Button variant="secondary" onClick={onSaveFile} disabled={busy}><Icon name="save" /> {t('map.saveFile')}</Button>
+        <Button variant="warning" onClick={onExport} disabled={busy}><Icon name="file-earmark-zip" /> {t('map.export')}</Button>
+        <Button variant="light" as={Link} to="/jogos">{t('map.backToList')}</Button>
+        {savedAt && <small className="text-muted">{t('map.savedAt', { time: new Date(savedAt).toLocaleTimeString(locale) })}</small>}
       </div>
 
       <ConfirmDialog
         show={toDelete !== -1}
-        title="Excluir marca"
+        title={t('map.deleteTitle')}
         options={[
-          { label: 'Não', value: false },
-          { label: 'Sim, excluir', value: true, variant: 'danger' }
+          { label: t('common.no'), value: false },
+          { label: t('common.yesDelete'), value: true, variant: 'danger' }
         ]}
         onClose={confirmDelete}
       >
-        Excluir a marca {toDelete + 1} junto com a cena e o desafio dela? As marcas seguintes serão renumeradas.
+        {t('map.deleteText', { n: toDelete + 1 })}
       </ConfirmDialog>
     </div>
   )

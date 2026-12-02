@@ -1082,3 +1082,54 @@ code {
     margin: 0.5rem auto !important;
   }
 }
+
+/* Seletor de idioma (bandeira no canto superior direito) */
+.lang-flag {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.1rem;
+  border-radius: 3px;
+  overflow: hidden;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  line-height: 0;
+}
+
+.lang-flag svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 0.5rem;
+  color: var(--tl-texto);
+  text-decoration: none;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  background: var(--tl-roxo-claro);
+}
+
+.app-navbar .lang-toggle {
+  color: #fff;
+}
+
+.app-navbar .lang-toggle:hover,
+.app-navbar .lang-toggle:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lang-switcher .dropdown-menu {
+  min-width: 10rem;
+}
+
+.lang-switcher .dropdown-item.active,
+.lang-switcher .dropdown-item:active {
+  background: var(--tl-roxo);
+}

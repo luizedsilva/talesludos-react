@@ -23,6 +23,332 @@
   ];
 
   // ---------------------------------------------------------------------------------------
+  // Idiomas
+  // ---------------------------------------------------------------------------------------
+  // O idioma vem de window.game.idioma (jogo exportado); senão, da escolha gravada pelo app
+  // em localStorage ('talesludos-idioma'); senão, português.
+  // Chaves terminadas em _1 / _n são formas de singular / plural (ver tn()).
+  // {nome} é substituído pelo parâmetro de mesmo nome. No francês, o espaço antes de ! ? : ; %
+  // vira espaço inseparável automaticamente (ver t()).
+  var IDIOMAS = ['pt', 'en', 'es', 'fr'];
+  var LANG_HTML = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr' };
+
+  var TEXTOS = {
+    pt: {
+      jogo: 'Jogo',
+      progressoAria: 'Progresso na trilha',
+      progresso: '{feitos} de {total}',
+      vidas_1: '{n} vida',
+      vidas_n: '{n} vidas',
+      local: 'Local {n}',
+      localConcluidoAria: 'Local {n}, concluído. Rever a cena',
+      localComecarAria: 'Local {n}: começar',
+      localBloqueadoAria: 'Local {n}, bloqueado',
+      comecar: 'Começar',
+      dicaContinuar: 'Toque no local destacado para continuar a trilha.',
+      dicaConcluida: 'Trilha concluída! Toque em um local para rever a cena.',
+      voltarTrilha: 'Voltar à trilha',
+      rotuloCena: 'Local {n} · Cena',
+      rotuloDesafio: 'Local {n} · Desafio',
+      rotuloFeedback: 'Local {n} · Feedback',
+      semCena: 'Este local não tem cena.',
+      continuar: 'Continuar',
+      verificar: 'Verificar',
+      verdadeiro: 'Verdadeiro',
+      falso: 'Falso',
+      lacuna: 'Lacuna {n}',
+      associacaoAria: 'Associação de {texto}',
+      selecione: 'Selecione…',
+      digiteResposta: 'Digite a sua resposta',
+      resposta: 'Resposta',
+      frasesAcerto: ['Muito bem!', 'Mandou bem!', 'Isso aí!', 'Excelente!'],
+      respostaCorreta: 'Resposta correta.',
+      anuncioErro: 'Resposta incorreta. Você perdeu uma vida.',
+      naoFoiDessaVez: 'Não foi dessa vez…',
+      respostaIncorreta: 'Resposta incorreta',
+      perdeuVida: 'Você perdeu uma vida.',
+      resta_1: 'Resta 1.',
+      resta_n: 'Restam {n}.',
+      vidasAcabaramAnuncio: 'Suas vidas acabaram.',
+      vidasAcabaram: 'Suas vidas acabaram',
+      reverCena: 'Rever a cena',
+      tentarNovo: 'Tentar de novo',
+      ganhouVidas: 'Leia a cena com atenção e tente outra vez. Você ganhou {n} vidas novas.',
+      localConcluido: 'Local {n} concluído.',
+      regrasLocais_1: '{n} local na trilha',
+      regrasLocais_n: '{n} locais na trilha',
+      regrasVidas: '{n} vidas: cada erro custa uma',
+      regrasAcerte: 'Acerte o desafio para liberar o próximo local',
+      continuarParei: 'Continuar de onde parei',
+      comecarTrilha: 'Começar a trilha',
+      escolhaTitulo: 'Escolha o seu personagem',
+      escolhaAviso: 'Escolha um personagem para começar.',
+      escolhaVai: '{nome} vai percorrer a trilha com você.',
+      fimParabens: 'Parabéns! Você concluiu a trilha.',
+      fimConcluiu: 'Você concluiu a trilha!',
+      fimAcertou: 'Você acertou {n}% das questões.',
+      fimErros: 'Erros acontecem, é importante aprender com eles. Que tal jogar de novo?',
+      porcentagem: '{n}%',
+      locais_1: 'local',
+      locais_n: 'locais',
+      erros_1: 'erro',
+      erros_n: 'erros',
+      trilhaConcluida: 'Trilha concluída',
+      verTrilha: 'Ver a trilha',
+      jogarNovo: 'Jogar de novo',
+      anuncioFim: 'Trilha concluída. Nota: {n}%.',
+      naoCarregou: 'Não foi possível carregar o jogo.',
+      semLocais: 'Este jogo ainda não tem locais marcados no mapa.'
+    },
+    en: {
+      jogo: 'Game',
+      progressoAria: 'Trail progress',
+      progresso: '{feitos} of {total}',
+      vidas_1: '{n} life',
+      vidas_n: '{n} lives',
+      local: 'Stop {n}',
+      localConcluidoAria: 'Stop {n}, completed. Review the scene',
+      localComecarAria: 'Stop {n}: start',
+      localBloqueadoAria: 'Stop {n}, locked',
+      comecar: 'Start',
+      dicaContinuar: 'Tap the highlighted stop to continue along the trail.',
+      dicaConcluida: 'Trail complete! Tap a stop to review its scene.',
+      voltarTrilha: 'Back to the trail',
+      rotuloCena: 'Stop {n} · Scene',
+      rotuloDesafio: 'Stop {n} · Challenge',
+      rotuloFeedback: 'Stop {n} · Feedback',
+      semCena: 'This stop has no scene.',
+      continuar: 'Continue',
+      verificar: 'Check',
+      verdadeiro: 'True',
+      falso: 'False',
+      lacuna: 'Blank {n}',
+      associacaoAria: 'Match for {texto}',
+      selecione: 'Select…',
+      digiteResposta: 'Type your answer',
+      resposta: 'Answer',
+      frasesAcerto: ['Well done!', 'Great job!', 'That\'s it!', 'Excellent!'],
+      respostaCorreta: 'Correct answer.',
+      anuncioErro: 'Wrong answer. You lost a life.',
+      naoFoiDessaVez: 'Not this time…',
+      respostaIncorreta: 'Wrong answer',
+      perdeuVida: 'You lost a life.',
+      resta_1: '1 left.',
+      resta_n: '{n} left.',
+      vidasAcabaramAnuncio: 'You are out of lives.',
+      vidasAcabaram: 'You are out of lives',
+      reverCena: 'Review the scene',
+      tentarNovo: 'Try again',
+      ganhouVidas: 'Read the scene carefully and try again. You got {n} new lives.',
+      localConcluido: 'Stop {n} complete.',
+      regrasLocais_1: '{n} stop on the trail',
+      regrasLocais_n: '{n} stops on the trail',
+      regrasVidas: '{n} lives: each mistake costs one',
+      regrasAcerte: 'Get the challenge right to unlock the next stop',
+      continuarParei: 'Continue where I left off',
+      comecarTrilha: 'Start the trail',
+      escolhaTitulo: 'Choose your character',
+      escolhaAviso: 'Choose a character to start.',
+      escolhaVai: '{nome} will walk the trail with you.',
+      fimParabens: 'Congratulations! You finished the trail.',
+      fimConcluiu: 'You finished the trail!',
+      fimAcertou: 'You got {n}% of the questions right.',
+      fimErros: 'Mistakes happen, and it\'s important to learn from them. How about playing again?',
+      porcentagem: '{n}%',
+      locais_1: 'stop',
+      locais_n: 'stops',
+      erros_1: 'mistake',
+      erros_n: 'mistakes',
+      trilhaConcluida: 'Trail complete',
+      verTrilha: 'See the trail',
+      jogarNovo: 'Play again',
+      anuncioFim: 'Trail complete. Score: {n}%.',
+      naoCarregou: 'The game could not be loaded.',
+      semLocais: 'This game has no stops marked on the map yet.'
+    },
+    es: {
+      jogo: 'Juego',
+      progressoAria: 'Progreso en el sendero',
+      progresso: '{feitos} de {total}',
+      vidas_1: '{n} vida',
+      vidas_n: '{n} vidas',
+      local: 'Parada {n}',
+      localConcluidoAria: 'Parada {n}, completada. Volver a ver la escena',
+      localComecarAria: 'Parada {n}: empezar',
+      localBloqueadoAria: 'Parada {n}, bloqueada',
+      comecar: 'Empezar',
+      dicaContinuar: 'Toca la parada destacada para seguir por el sendero.',
+      dicaConcluida: '¡Sendero completado! Toca una parada para volver a ver la escena.',
+      voltarTrilha: 'Volver al sendero',
+      rotuloCena: 'Parada {n} · Escena',
+      rotuloDesafio: 'Parada {n} · Desafío',
+      rotuloFeedback: 'Parada {n} · Comentario',
+      semCena: 'Esta parada no tiene escena.',
+      continuar: 'Continuar',
+      verificar: 'Comprobar',
+      verdadeiro: 'Verdadero',
+      falso: 'Falso',
+      lacuna: 'Hueco {n}',
+      associacaoAria: 'Relación para {texto}',
+      selecione: 'Selecciona…',
+      digiteResposta: 'Escribe tu respuesta',
+      resposta: 'Respuesta',
+      frasesAcerto: ['¡Muy bien!', '¡Genial!', '¡Eso es!', '¡Excelente!'],
+      respostaCorreta: 'Respuesta correcta.',
+      anuncioErro: 'Respuesta incorrecta. Perdiste una vida.',
+      naoFoiDessaVez: 'Esta vez no…',
+      respostaIncorreta: 'Respuesta incorrecta',
+      perdeuVida: 'Perdiste una vida.',
+      resta_1: 'Te queda 1.',
+      resta_n: 'Te quedan {n}.',
+      vidasAcabaramAnuncio: 'Te quedaste sin vidas.',
+      vidasAcabaram: 'Te quedaste sin vidas',
+      reverCena: 'Volver a ver la escena',
+      tentarNovo: 'Intentar de nuevo',
+      ganhouVidas: 'Lee la escena con atención e inténtalo otra vez. Ganaste {n} vidas nuevas.',
+      localConcluido: 'Parada {n} completada.',
+      regrasLocais_1: '{n} parada en el sendero',
+      regrasLocais_n: '{n} paradas en el sendero',
+      regrasVidas: '{n} vidas: cada error cuesta una',
+      regrasAcerte: 'Acierta el desafío para desbloquear la siguiente parada',
+      continuarParei: 'Seguir donde lo dejé',
+      comecarTrilha: 'Empezar el sendero',
+      escolhaTitulo: 'Elige tu personaje',
+      escolhaAviso: 'Elige un personaje para empezar.',
+      escolhaVai: '{nome} recorrerá el sendero contigo.',
+      fimParabens: '¡Felicidades! Completaste el sendero.',
+      fimConcluiu: '¡Completaste el sendero!',
+      fimAcertou: 'Acertaste el {n}% de las preguntas.',
+      fimErros: 'Los errores pasan; lo importante es aprender de ellos. ¿Qué tal jugar otra vez?',
+      porcentagem: '{n}%',
+      locais_1: 'parada',
+      locais_n: 'paradas',
+      erros_1: 'error',
+      erros_n: 'errores',
+      trilhaConcluida: 'Sendero completado',
+      verTrilha: 'Ver el sendero',
+      jogarNovo: 'Jugar otra vez',
+      anuncioFim: 'Sendero completado. Nota: {n}%.',
+      naoCarregou: 'No se pudo cargar el juego.',
+      semLocais: 'Este juego aún no tiene paradas marcadas en el mapa.'
+    },
+    fr: {
+      jogo: 'Jeu',
+      progressoAria: 'Progression sur le parcours',
+      progresso: '{feitos} sur {total}',
+      vidas_1: '{n} vie',
+      vidas_n: '{n} vies',
+      local: 'Étape {n}',
+      localConcluidoAria: 'Étape {n}, terminée. Revoir la scène',
+      localComecarAria: 'Étape {n} : commencer',
+      localBloqueadoAria: 'Étape {n}, verrouillée',
+      comecar: 'Commencer',
+      dicaContinuar: 'Touche l\'étape en surbrillance pour continuer le parcours.',
+      dicaConcluida: 'Parcours terminé ! Touche une étape pour revoir sa scène.',
+      voltarTrilha: 'Retour au parcours',
+      rotuloCena: 'Étape {n} · Scène',
+      rotuloDesafio: 'Étape {n} · Défi',
+      rotuloFeedback: 'Étape {n} · Commentaire',
+      semCena: 'Cette étape n\'a pas de scène.',
+      continuar: 'Continuer',
+      verificar: 'Vérifier',
+      verdadeiro: 'Vrai',
+      falso: 'Faux',
+      lacuna: 'Trou {n}',
+      associacaoAria: 'Association pour {texto}',
+      selecione: 'Choisis…',
+      digiteResposta: 'Écris ta réponse',
+      resposta: 'Réponse',
+      frasesAcerto: ['Très bien !', 'Bravo !', 'C\'est ça !', 'Excellent !'],
+      respostaCorreta: 'Bonne réponse.',
+      anuncioErro: 'Mauvaise réponse. Tu as perdu une vie.',
+      naoFoiDessaVez: 'Pas cette fois…',
+      respostaIncorreta: 'Mauvaise réponse',
+      perdeuVida: 'Tu as perdu une vie.',
+      resta_1: 'Il t\'en reste 1.',
+      resta_n: 'Il t\'en reste {n}.',
+      vidasAcabaramAnuncio: 'Tu n\'as plus de vies.',
+      vidasAcabaram: 'Tu n\'as plus de vies',
+      reverCena: 'Revoir la scène',
+      tentarNovo: 'Réessayer',
+      ganhouVidas: 'Lis bien la scène et réessaie. Tu gagnes {n} nouvelles vies.',
+      localConcluido: 'Étape {n} terminée.',
+      regrasLocais_1: '{n} étape sur le parcours',
+      regrasLocais_n: '{n} étapes sur le parcours',
+      regrasVidas: '{n} vies : chaque erreur en coûte une',
+      regrasAcerte: 'Réussis le défi pour débloquer l\'étape suivante',
+      continuarParei: 'Reprendre où j\'en étais',
+      comecarTrilha: 'Commencer le parcours',
+      escolhaTitulo: 'Choisis ton personnage',
+      escolhaAviso: 'Choisis un personnage pour commencer.',
+      escolhaVai: '{nome} va faire le parcours avec toi.',
+      fimParabens: 'Félicitations ! Tu as terminé le parcours.',
+      fimConcluiu: 'Tu as terminé le parcours !',
+      fimAcertou: 'Tu as réussi {n} % des questions.',
+      fimErros: 'Les erreurs arrivent, l\'important est d\'en tirer des leçons. Et si tu rejouais ?',
+      porcentagem: '{n} %',
+      locais_1: 'étape',
+      locais_n: 'étapes',
+      erros_1: 'erreur',
+      erros_n: 'erreurs',
+      trilhaConcluida: 'Parcours terminé',
+      verTrilha: 'Voir le parcours',
+      jogarNovo: 'Rejouer',
+      anuncioFim: 'Parcours terminé. Note : {n} %.',
+      naoCarregou: 'Impossible de charger le jeu.',
+      semLocais: 'Ce jeu n\'a encore aucune étape marquée sur la carte.'
+    }
+  };
+
+  var idioma = 'pt';
+
+  function idiomaValido(v) {
+    return IDIOMAS.indexOf(v) >= 0;
+  }
+
+  // Decide o idioma do jogo e ajusta o atributo lang da página.
+  function definirIdioma() {
+    var escolhido = window.game && window.game.idioma;
+    if (!idiomaValido(escolhido)) {
+      escolhido = null;
+      try { escolhido = window.localStorage.getItem('talesludos-idioma'); } catch (e) { /* sem acesso */ }
+    }
+    idioma = idiomaValido(escolhido) ? escolhido : 'pt';
+    document.documentElement.lang = LANG_HTML[idioma];
+  }
+
+  function textoBruto(chave) {
+    var s = TEXTOS[idioma][chave];
+    return s == null ? TEXTOS.pt[chave] : s;
+  }
+
+  // Texto traduzido, com {parametros} substituídos.
+  function t(chave, params) {
+    var s = textoBruto(chave);
+    if (s == null) return chave;
+    s = String(s);
+    // francês: espaço inseparável antes de ! ? : ; % (só no texto do dicionário, não nos parâmetros)
+    if (idioma === 'fr') s = s.replace(/ ([!?:;%])/g, ' $1');
+    return s.replace(/\{(\w+)\}/g, function (m, k) {
+      return params && params[k] != null ? String(params[k]) : m;
+    });
+  }
+
+  // Singular ou plural conforme n (o francês usa o singular também para 0). {n} recebe n.
+  function tn(chave, n, params) {
+    var p = { n: n };
+    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k];
+    var um = n === 1 || (idioma === 'fr' && n === 0);
+    return t(chave + (um ? '_1' : '_n'), p);
+  }
+
+  // Lista traduzida (ex.: frases de acerto).
+  function tLista(chave) {
+    var l = textoBruto(chave) || [];
+    return idioma === 'fr' ? l.map(function (s) { return s.replace(/ ([!?:;%])/g, ' $1'); }) : l;
+  }
+
+  // ---------------------------------------------------------------------------------------
   // Ícones (SVG em linha)
   // ---------------------------------------------------------------------------------------
   var ICONE = {
@@ -136,12 +462,12 @@
     logo.src = 'media/tales-ludos.svg';
     logo.alt = 'Tales Ludos';
     topo.appendChild(logo);
-    topo.appendChild(texto('h1', '', jogo.title || 'Jogo'));
+    topo.appendChild(texto('h1', '', jogo.title || t('jogo')));
     var prog = el('div', 'tl-progresso');
     ui.barra = el('span');
     var barra = el('div', 'tl-barra');
     barra.setAttribute('role', 'progressbar');
-    barra.setAttribute('aria-label', 'Progresso na trilha');
+    barra.setAttribute('aria-label', t('progressoAria'));
     barra.setAttribute('aria-valuemin', '0');
     barra.setAttribute('aria-valuemax', String(locais.length));
     barra.appendChild(ui.barra);
@@ -191,7 +517,7 @@
 
   function desenharVidas(alvo, perdeu) {
     alvo.innerHTML = '';
-    alvo.setAttribute('aria-label', estado.vidas + (estado.vidas === 1 ? ' vida' : ' vidas'));
+    alvo.setAttribute('aria-label', tn('vidas', estado.vidas));
     alvo.setAttribute('role', 'img');
     for (var k = 0; k < VIDAS; k++) {
       var c = el('span', '', ICONE.coracao).firstChild;
@@ -205,7 +531,7 @@
     var n = locais.length;
     ui.barra.style.width = (n ? (estado.feitos / n) * 100 : 0) + '%';
     ui.barraEl.setAttribute('aria-valuenow', String(estado.feitos));
-    ui.progressoTexto.textContent = estado.feitos + ' de ' + n;
+    ui.progressoTexto.textContent = t('progresso', { feitos: estado.feitos, total: n });
     desenharVidas(ui.vidas, perdeu);
   }
 
@@ -244,14 +570,14 @@
       no.style.top = p.y + '%';
       if (i < estado.feitos) {
         no.innerHTML = ICONE.certo;
-        no.setAttribute('aria-label', 'Local ' + (i + 1) + ', concluído. Rever a cena');
+        no.setAttribute('aria-label', t('localConcluidoAria', { n: i + 1 }));
         no.addEventListener('click', function () { abrirLicao(i, true); });
       } else if (i === estado.feitos) {
         no.classList.add('tl-atual');
         no.textContent = String(i + 1);
-        no.setAttribute('aria-label', 'Local ' + (i + 1) + ': começar');
+        no.setAttribute('aria-label', t('localComecarAria', { n: i + 1 }));
         no.addEventListener('click', function () { abrirLicao(i, false); });
-        var balao = texto('button', 'tl-balao', estado.feitos === 0 ? 'Começar' : 'Local ' + (i + 1));
+        var balao = texto('button', 'tl-balao', estado.feitos === 0 ? t('comecar') : t('local', { n: i + 1 }));
         balao.type = 'button';
         balao.tabIndex = -1;
         balao.style.left = p.x + '%';
@@ -263,15 +589,15 @@
       } else {
         no.classList.add('tl-bloqueado');
         no.innerHTML = ICONE.cadeado;
-        no.setAttribute('aria-label', 'Local ' + (i + 1) + ', bloqueado');
+        no.setAttribute('aria-label', t('localBloqueadoAria', { n: i + 1 }));
         no.setAttribute('aria-disabled', 'true');
       }
       ui.mapa.appendChild(no);
     });
 
     ui.dica.textContent = estado.feitos < locais.length
-      ? 'Toque no local destacado para continuar a trilha.'
-      : 'Trilha concluída! Toque em um local para rever a cena.';
+      ? t('dicaContinuar')
+      : t('dicaConcluida');
     atualizarTopo(false);
   }
 
@@ -374,12 +700,12 @@
     var tela = el('section', 'tl-licao');
     tela.setAttribute('role', 'dialog');
     tela.setAttribute('aria-modal', 'true');
-    tela.setAttribute('aria-label', 'Local ' + (i + 1));
+    tela.setAttribute('aria-label', t('local', { n: i + 1 }));
 
     var topo = el('div', 'tl-licao-topo');
     var fechar = el('button', 'tl-fechar', ICONE.fechar);
     fechar.type = 'button';
-    fechar.setAttribute('aria-label', 'Voltar à trilha');
+    fechar.setAttribute('aria-label', t('voltarTrilha'));
     fechar.addEventListener('click', fecharLicao);
     topo.appendChild(fechar);
     var barra = el('div', 'tl-barra');
@@ -450,16 +776,16 @@
     var c = licao.corpo;
     c.innerHTML = '';
     c.scrollTop = 0;
-    c.appendChild(texto('span', 'tl-rotulo', 'Local ' + (licao.i + 1) + ' · Cena'));
-    var conteudo = el('div', 'tl-conteudo', licao.cena ? licao.cena.content : '<p>Este local não tem cena.</p>');
+    c.appendChild(texto('span', 'tl-rotulo', t('rotuloCena', { n: licao.i + 1 })));
+    var conteudo = el('div', 'tl-conteudo', licao.cena ? licao.cena.content : '<p>' + t('semCena') + '</p>');
     c.appendChild(conteudo);
 
     if (licao.revisao) {
-      rodape('', null, [botao('Voltar à trilha', '', fecharLicao)]);
+      rodape('', null, [botao(t('voltarTrilha'), '', fecharLicao)]);
     } else if (licao.desafio) {
-      rodape('', null, [botao('Continuar', '', mostrarDesafio)]);
+      rodape('', null, [botao(t('continuar'), '', mostrarDesafio)]);
     } else {
-      rodape('', null, [botao('Continuar', '', concluirLocal)]);
+      rodape('', null, [botao(t('continuar'), '', concluirLocal)]);
     }
     licao.principal.focus();
   }
@@ -472,12 +798,12 @@
     var c = licao.corpo;
     c.innerHTML = '';
     c.scrollTop = 0;
-    c.appendChild(texto('span', 'tl-rotulo tl-rotulo-desafio', 'Local ' + (licao.i + 1) + ' · Desafio'));
+    c.appendChild(texto('span', 'tl-rotulo tl-rotulo-desafio', t('rotuloDesafio', { n: licao.i + 1 })));
 
     var tipo = Number(d.type);
     var area = el('div');
     c.appendChild(area);
-    var verificar = botao('Verificar', 'tl-botao-laranja', verificarResposta);
+    var verificar = botao(t('verificar'), 'tl-botao-laranja', verificarResposta);
     var mudou = function () { verificar.disabled = licao.ctrl.resposta() == null; };
 
     if (tipo === 2) licao.ctrl = desafioEscolha(area, d, mudou);
@@ -525,7 +851,7 @@
 
   function desafioVerdadeiroFalso(area, d, mudou) {
     area.appendChild(el('div', 'tl-conteudo tl-pergunta', d.content || ''));
-    var g = grupoOpcoes(area, [{ rotulo: 'Verdadeiro', valor: true }, { rotulo: 'Falso', valor: false }], true, mudou);
+    var g = grupoOpcoes(area, [{ rotulo: t('verdadeiro'), valor: true }, { rotulo: t('falso'), valor: false }], true, mudou);
     return {
       resposta: g.valor,
       corrigir: function () {
@@ -557,7 +883,7 @@
     var respostas = [];
     var html = String(d.content || '').replace(/\$(.*?)\$/g, function (_, palavra) {
       respostas.push(semHtml(palavra));
-      return '<input type="text" class="tl-lacuna" autocomplete="off" aria-label="Lacuna ' + respostas.length + '">';
+      return '<input type="text" class="tl-lacuna" autocomplete="off" aria-label="' + t('lacuna', { n: respostas.length }) + '">';
     });
     area.appendChild(el('div', 'tl-conteudo tl-pergunta', html));
     var campos = Array.prototype.slice.call(area.querySelectorAll('.tl-lacuna'));
@@ -592,8 +918,8 @@
       linha.appendChild(texto('div', 'tl-item', p.text));
       linha.appendChild(texto('span', 'tl-seta', '→'));
       var s = el('select');
-      s.setAttribute('aria-label', 'Associação de ' + p.text);
-      s.appendChild(texto('option', '', 'Selecione…')).value = '';
+      s.setAttribute('aria-label', t('associacaoAria', { texto: p.text }));
+      s.appendChild(texto('option', '', t('selecione'))).value = '';
       alvos.forEach(function (a) { s.appendChild(texto('option', '', a)).value = a; });
       s.addEventListener('change', mudou);
       linha.appendChild(s);
@@ -624,8 +950,8 @@
     var campo = el('input', 'tl-campo');
     campo.type = 'text';
     campo.autocomplete = 'off';
-    campo.placeholder = 'Digite a sua resposta';
-    campo.setAttribute('aria-label', 'Resposta');
+    campo.placeholder = t('digiteResposta');
+    campo.setAttribute('aria-label', t('resposta'));
     campo.addEventListener('input', mudou);
     area.appendChild(campo);
     return {
@@ -643,17 +969,16 @@
   function resultado(icone, titulo, detalhe) {
     var r = el('div', 'tl-resultado');
     r.appendChild(el('div', 'tl-resultado-icone', icone));
-    var t = el('div');
-    t.appendChild(texto('strong', '', titulo));
-    if (detalhe) t.appendChild(texto('span', '', detalhe));
-    r.appendChild(t);
+    var caixa = el('div');
+    caixa.appendChild(texto('strong', '', titulo));
+    if (detalhe) caixa.appendChild(texto('span', '', detalhe));
+    r.appendChild(caixa);
     return r;
   }
 
   // ---------------------------------------------------------------------------------------
   // Reação do personagem ao resultado (festa ou tristeza)
   // ---------------------------------------------------------------------------------------
-  var FRASES_ACERTO = ['Muito bem!', 'Mandou bem!', 'Isso aí!', 'Excelente!'];
   var CORES_ESTRELA = ['#e57145', '#5a3aba', '#f5b83d', '#f39a75', '#8c6be0'];
 
   // Mostra o personagem reagindo no lugar do corpo da lição. Devolve a função que encerra a
@@ -719,12 +1044,13 @@
     var ok = licao.ctrl.corrigir();
     if (ok) {
       progressoLicao((licao.cena ? 1 : 0) + 1);
-      anunciar('Resposta correta.');
-      var frase = FRASES_ACERTO[Math.floor(Math.random() * FRASES_ACERTO.length)];
+      anunciar(t('respostaCorreta'));
+      var frases = tLista('frasesAcerto');
+      var frase = frases[Math.floor(Math.random() * frases.length)];
       var esperaOk = 2400;
       var seguir = reagir(true, frase, esperaOk, concluirLocal, true);
-      rodape('tl-ok', resultado(ICONE.certo, frase, 'Resposta correta.'),
-        [botaoAuto('Continuar', '', esperaOk, seguir)]);
+      rodape('tl-ok', resultado(ICONE.certo, frase, t('respostaCorreta')),
+        [botaoAuto(t('continuar'), '', esperaOk, seguir)]);
       licao.principal.focus();
       return;
     }
@@ -738,20 +1064,20 @@
     var feedback = String(licao.desafio.feedback || '').trim();
 
     if (estado.vidas > 0) {
-      anunciar('Resposta incorreta. Você perdeu uma vida.');
+      anunciar(t('anuncioErro'));
       // Depois da tristeza, vem o feedback do autor (se houver) e depois a cena de novo
       // (ou o desafio, se o local não tem cena).
       var esperaErro = 2800;
-      var repetir = reagir(false, 'Não foi dessa vez…', esperaErro,
+      var repetir = reagir(false, t('naoFoiDessaVez'), esperaErro,
         feedback ? function () { mostrarFeedback(feedback, botoesRepetir(false)); }
           : licao.cena ? mostrarCena : mostrarDesafio);
-      var botoes = feedback ? [botaoAuto('Continuar', 'tl-botao-laranja', esperaErro, repetir)]
+      var botoes = feedback ? [botaoAuto(t('continuar'), 'tl-botao-laranja', esperaErro, repetir)]
         : botoesRepetir(esperaErro, repetir);
-      rodape('tl-erro', resultado(ICONE.errado, 'Resposta incorreta',
-        'Você perdeu uma vida. ' + (estado.vidas === 1 ? 'Resta 1.' : 'Restam ' + estado.vidas + '.')), botoes);
+      rodape('tl-erro', resultado(ICONE.errado, t('respostaIncorreta'),
+        t('perdeuVida') + ' ' + tn('resta', estado.vidas)), botoes);
     } else {
-      anunciar('Suas vidas acabaram.');
-      reagir(false, 'Suas vidas acabaram', 0, function () {});
+      anunciar(t('vidasAcabaramAnuncio'));
+      reagir(false, t('vidasAcabaram'), 0, function () {});
       var recomecar = function () {
         fimReacao();
         estado.vidas = VIDAS;
@@ -759,11 +1085,11 @@
         guardarProgresso();
         if (licao.cena) mostrarCena(); else mostrarDesafio();
       };
-      var rotulo = licao.cena ? 'Rever a cena' : 'Tentar de novo';
-      rodape('tl-erro', resultado(ICONE.coracao.replace('tl-coracao', 'tl-coracao tl-vazio'), 'Suas vidas acabaram',
-        'Leia a cena com atenção e tente outra vez. Você ganhou ' + VIDAS + ' vidas novas.'),
+      var rotulo = licao.cena ? t('reverCena') : t('tentarNovo');
+      rodape('tl-erro', resultado(ICONE.coracao.replace('tl-coracao', 'tl-coracao tl-vazio'), t('vidasAcabaram'),
+        t('ganhouVidas', { n: VIDAS })),
         [feedback
-          ? botao('Continuar', 'tl-botao-laranja', depoisDaReacao(function () {
+          ? botao(t('continuar'), 'tl-botao-laranja', depoisDaReacao(function () {
             mostrarFeedback(feedback, [botao(rotulo, 'tl-botao-laranja', recomecar)]);
           }))
           : botao(rotulo, 'tl-botao-laranja', recomecar)]);
@@ -777,8 +1103,8 @@
     var principal = function (rotulo, acao) {
       return espera ? botaoAuto(rotulo, 'tl-botao-laranja', espera, repetir) : botao(rotulo, 'tl-botao-laranja', acao);
     };
-    if (!licao.cena) return [principal('Tentar de novo', mostrarDesafio)];
-    return [botao('Tentar de novo', 'tl-botao-claro', depoisDaReacao(mostrarDesafio)), principal('Rever a cena', mostrarCena)];
+    if (!licao.cena) return [principal(t('tentarNovo'), mostrarDesafio)];
+    return [botao(t('tentarNovo'), 'tl-botao-claro', depoisDaReacao(mostrarDesafio)), principal(t('reverCena'), mostrarCena)];
   }
 
   // Feedback do autor para a resposta errada, antes de repetir a lição.
@@ -787,7 +1113,7 @@
     var c = licao.corpo;
     c.innerHTML = '';
     c.scrollTop = 0;
-    c.appendChild(texto('span', 'tl-rotulo tl-rotulo-desafio', 'Local ' + (licao.i + 1) + ' · Feedback'));
+    c.appendChild(texto('span', 'tl-rotulo tl-rotulo-desafio', t('rotuloFeedback', { n: licao.i + 1 })));
     c.appendChild(texto('div', 'tl-conteudo tl-feedback', feedback));
     rodape('', null, botoes);
     anunciar(feedback);
@@ -801,7 +1127,7 @@
     estado.feitos++;
     guardarProgresso();
     desenharTrilha();
-    anunciar('Local ' + (i + 1) + ' concluído.');
+    anunciar(t('localConcluido', { n: i + 1 }));
     caminhar(i, function () {
       if (estado.feitos >= locais.length) { fimDeJogo(); return; }
       // Ao chegar, a cena do próximo local abre sozinha (a menos que o jogador já a tenha aberto).
@@ -844,12 +1170,12 @@
     var corpo = el('div');
     corpo.appendChild(el('div', 'tl-conteudo', jogo.introduce || ''));
     var regras = el('div', 'tl-regras');
-    regras.appendChild(texto('span', '', '📍 ' + locais.length + (locais.length === 1 ? ' local na trilha' : ' locais na trilha')));
-    regras.appendChild(texto('span', '', '❤ ' + VIDAS + ' vidas: cada erro custa uma'));
-    regras.appendChild(texto('span', '', '✓ Acerte o desafio para liberar o próximo local'));
+    regras.appendChild(texto('span', '', '📍 ' + tn('regrasLocais', locais.length)));
+    regras.appendChild(texto('span', '', '❤ ' + t('regrasVidas', { n: VIDAS })));
+    regras.appendChild(texto('span', '', '✓ ' + t('regrasAcerte')));
     corpo.appendChild(regras);
     var tela;
-    var comecar = botao(retomando ? 'Continuar de onde parei' : 'Começar a trilha', 'tl-botao-laranja', function () {
+    var comecar = botao(retomando ? t('continuarParei') : t('comecarTrilha'), 'tl-botao-laranja', function () {
       if (!estado.personagem) return;
       tela.parentNode.removeChild(tela);
       guardarProgresso();
@@ -865,7 +1191,7 @@
   // escolha. Setas do teclado mudam a escolha (como num grupo de rádio).
   function escolhaPersonagem(comecar) {
     var caixa = el('div', 'tl-escolha');
-    var titulo = texto('h3', '', 'Escolha o seu personagem');
+    var titulo = texto('h3', '', t('escolhaTitulo'));
     titulo.id = 'tl-escolha-titulo';
     caixa.appendChild(titulo);
     var lista = el('div', 'tl-escolha-lista');
@@ -903,8 +1229,8 @@
       opcoes.forEach(function (b, k) { b.tabIndex = k === (atual < 0 ? 0 : atual) ? 0 : -1; });
       comecar.disabled = atual < 0;
       aviso.textContent = atual < 0
-        ? 'Escolha um personagem para começar.'
-        : PERSONAGENS[atual].nome + ' vai percorrer a trilha com você.';
+        ? t('escolhaAviso')
+        : t('escolhaVai', { nome: PERSONAGENS[atual].nome });
     }
 
     function escolher(k) {
@@ -923,20 +1249,20 @@
     if (window.TLScorm) window.TLScorm.concluir(n);
     var corpo = el('div', 'tl-fim');
     corpo.appendChild(el('div', '', ICONE.trofeu));
-    corpo.appendChild(texto('div', 'tl-fim-numero', n + '%'));
-    corpo.appendChild(texto('h3', '', n > 50 ? 'Parabéns! Você concluiu a trilha.' : 'Você concluiu a trilha!'));
+    corpo.appendChild(texto('div', 'tl-fim-numero', t('porcentagem', { n: n })));
+    corpo.appendChild(texto('h3', '', n > 50 ? t('fimParabens') : t('fimConcluiu')));
     corpo.appendChild(texto('p', '', n > 50
-      ? 'Você acertou ' + n + '% das questões.'
-      : 'Erros acontecem, é importante aprender com eles. Que tal jogar de novo?'));
+      ? t('fimAcertou', { n: n })
+      : t('fimErros')));
     var det = el('div', 'tl-fim-detalhes');
-    var a = el('div'); a.appendChild(texto('strong', '', String(locais.length))); a.appendChild(texto('span', '', 'locais'));
-    var b = el('div'); b.appendChild(texto('strong', '', String(estado.erros))); b.appendChild(texto('span', '', estado.erros === 1 ? 'erro' : 'erros'));
+    var a = el('div'); a.appendChild(texto('strong', '', String(locais.length))); a.appendChild(texto('span', '', tn('locais', locais.length)));
+    var b = el('div'); b.appendChild(texto('strong', '', String(estado.erros))); b.appendChild(texto('span', '', tn('erros', estado.erros)));
     det.appendChild(a); det.appendChild(b);
     corpo.appendChild(det);
     var tela;
-    tela = telaCartao('Trilha concluída', corpo, [
-      botao('Ver a trilha', 'tl-botao-claro', function () { tela.parentNode.removeChild(tela); }),
-      botao('Jogar de novo', 'tl-botao-laranja', function () {
+    tela = telaCartao(t('trilhaConcluida'), corpo, [
+      botao(t('verTrilha'), 'tl-botao-claro', function () { tela.parentNode.removeChild(tela); }),
+      botao(t('jogarNovo'), 'tl-botao-laranja', function () {
         tela.parentNode.removeChild(tela);
         estado = { feitos: 0, erros: 0, vidas: VIDAS, personagem: estado.personagem };
         if (window.TLScorm) window.TLScorm.recomecar();
@@ -945,7 +1271,7 @@
         apresentacao(false);
       })
     ]);
-    anunciar('Trilha concluída. Nota: ' + n + '%.');
+    anunciar(t('anuncioFim', { n: n }));
     if (n > 50) confete();
   }
 
@@ -1004,9 +1330,10 @@
   // ---------------------------------------------------------------------------------------
   function iniciar() {
     jogo = window.game;
+    definirIdioma();
     var mapa = document.getElementById('mapa');
     if (!jogo || !mapa) {
-      document.body.appendChild(texto('p', 'tl-mensagem', 'Não foi possível carregar o jogo.'));
+      document.body.appendChild(texto('p', 'tl-mensagem', t('naoCarregou')));
       return;
     }
     imagemMapa = mapa.src;
@@ -1017,7 +1344,7 @@
 
     montar();
     if (!locais.length) {
-      ui.dica.textContent = 'Este jogo ainda não tem locais marcados no mapa.';
+      ui.dica.textContent = t('semLocais');
       atualizarTopo(false);
       return;
     }

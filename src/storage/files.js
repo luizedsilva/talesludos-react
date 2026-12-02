@@ -5,6 +5,7 @@
 
 import JSZip from 'jszip'
 import { normalizeProject, slugify } from './project'
+import { translate, getLanguage, languageInfo } from '../i18n'
 
 export const PROJECT_EXT = '.tlud'
 const PROJECT_FORMAT = 'talesludos-project'
@@ -79,14 +80,14 @@ export async function readProjectFile(file) {
   try {
     zip = await JSZip.loadAsync(file)
   } catch (e) {
-    throw new Error('O arquivo não é um projeto TalesLudos válido.')
+    throw new Error(translate('files.invalidProject'))
   }
   const entry = zip.file('project.json')
-  if (!entry) throw new Error('O arquivo não contém project.json.')
+  if (!entry) throw new Error(translate('files.noProjectJson'))
   const meta = JSON.parse(await entry.async('string'))
-  if (meta.format !== PROJECT_FORMAT) throw new Error('O arquivo não é um projeto TalesLudos.')
+  if (meta.format !== PROJECT_FORMAT) throw new Error(translate('files.notProject'))
   if (meta.version > PROJECT_FORMAT_VERSION) {
-    throw new Error('Este projeto foi criado por uma versão mais nova do TalesLudos.')
+    throw new Error(translate('files.newerVersion'))
   }
 
   let image = null
@@ -106,6 +107,8 @@ export function gameScript(project) {
   const introduce = (project.description || '').replace(/\r|\n/g, '')
   const g = project.game
   const data = {
+    // língua dos textos do motor (botões, avisos); a mesma da ferramenta no momento da exportação
+    idioma: getLanguage(),
     title: project.title || '',
     introduce,
     marks: g.marks,
@@ -118,7 +121,7 @@ export function gameScript(project) {
 
 function gameIndexHtml(project, imageFile) {
   return `<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="${languageInfo().htmlLang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,12 +172,12 @@ ${fileList}
 }
 
 export async function buildGameZip(project) {
-  if (!project.image) throw new Error('O projeto não tem imagem de fundo.')
+  if (!project.image) throw new Error(translate('files.noImage'))
 
   const zip = new JSZip()
   await Promise.all(RUNTIME_FILES.map(async path => {
     const res = await fetch(runtimeUrl(path))
-    if (!res.ok) throw new Error(`Não foi possível ler o arquivo do motor do jogo: ${path}`)
+    if (!res.ok) throw new Error(translate('files.runtimeFile', { path }))
     zip.file(path, await res.blob())
   }))
 

@@ -23,6 +23,53 @@
       var STORE = 'projects';
       var msg = document.getElementById('preview-msg');
 
+      // Textos da visualização nos idiomas da ferramenta (mesmo critério do motor do jogo:
+      // escolha gravada pelo app em localStorage, senão português).
+      var TEXTOS = {
+        pt: {
+          lang: 'pt-BR', visualizacao: 'Visualização', jogo: 'Jogo',
+          carregando: 'Carregando o jogo...',
+          falhaScript: 'Falha ao carregar {x}',
+          semProjeto: 'Nenhum projeto indicado.',
+          naoEncontrado: 'Projeto não encontrado neste navegador.',
+          semImagem: 'O projeto não tem imagem de fundo.',
+          erroImagem: 'Não foi possível ler a imagem de fundo.'
+        },
+        en: {
+          lang: 'en', visualizacao: 'Preview', jogo: 'Game',
+          carregando: 'Loading the game...',
+          falhaScript: 'Failed to load {x}',
+          semProjeto: 'No project specified.',
+          naoEncontrado: 'Project not found in this browser.',
+          semImagem: 'The project has no background image.',
+          erroImagem: 'Could not read the background image.'
+        },
+        es: {
+          lang: 'es', visualizacao: 'Vista previa', jogo: 'Juego',
+          carregando: 'Cargando el juego...',
+          falhaScript: 'Error al cargar {x}',
+          semProjeto: 'No se indicó ningún proyecto.',
+          naoEncontrado: 'Proyecto no encontrado en este navegador.',
+          semImagem: 'El proyecto no tiene imagen de fondo.',
+          erroImagem: 'No se pudo leer la imagen de fondo.'
+        },
+        fr: {
+          lang: 'fr', visualizacao: 'Aperçu', jogo: 'Jeu',
+          carregando: 'Chargement du jeu...',
+          falhaScript: 'Échec du chargement de {x}',
+          semProjeto: 'Aucun projet indiqué.',
+          naoEncontrado: 'Projet introuvable dans ce navigateur.',
+          semImagem: 'Le projet n\u2019a pas d\u2019image de fond.',
+          erroImagem: 'Impossible de lire l\u2019image de fond.'
+        }
+      };
+      var idioma = null;
+      try { idioma = localStorage.getItem('talesludos-idioma'); } catch (e) { /* sem acesso */ }
+      var T = TEXTOS[idioma] || TEXTOS.pt;
+      document.documentElement.lang = T.lang;
+      document.title = T.visualizacao + ' - Tales Ludos';
+      msg.textContent = T.carregando;
+
       function fail(text) {
         msg.textContent = text;
       }
@@ -32,7 +79,7 @@
           var s = document.createElement('script');
           s.src = src;
           s.onload = resolve;
-          s.onerror = function () { reject(new Error('Falha ao carregar ' + src)); };
+          s.onerror = function () { reject(new Error(T.falhaScript.replace('{x}', src))); };
           document.body.appendChild(s);
         });
       }
@@ -55,11 +102,11 @@
       }
 
       var id = new URLSearchParams(location.search).get('id');
-      if (!id) return fail('Nenhum projeto indicado.');
+      if (!id) return fail(T.semProjeto);
 
       readProject(id).then(function (project) {
-        if (!project) throw new Error('Projeto não encontrado neste navegador.');
-        if (!project.image) throw new Error('O projeto não tem imagem de fundo.');
+        if (!project) throw new Error(T.naoEncontrado);
+        if (!project.image) throw new Error(T.semImagem);
 
         var g = project.game || {};
         window.game = {
@@ -70,12 +117,12 @@
           scenes: g.scenes || [],
           challenges: g.challenges || []
         };
-        document.title = (project.title || 'Jogo') + ' - Visualização';
+        document.title = (project.title || T.jogo) + ' - ' + T.visualizacao;
 
         return new Promise(function (resolve, reject) {
           var img = document.getElementById('mapa');
           img.onload = resolve;
-          img.onerror = function () { reject(new Error('Não foi possível ler a imagem de fundo.')); };
+          img.onerror = function () { reject(new Error(T.erroImagem)); };
           img.src = URL.createObjectURL(project.image);
         });
       }).then(function () {

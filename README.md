@@ -182,9 +182,23 @@ src/storage/          dados, sem dependência de React:
   actions.js          salvar arquivo, exportar, visualizar
 src/components/       cabeçalho do editor, canvas do mapa (p5), editor de texto (Quill), editor de cena e desafio
   quillMediaResize.js módulo do Quill que redimensiona e alinha imagens e vídeos (Pointer Events: mouse e toque)
+src/i18n/             idiomas: index.jsx (useI18n, translate) e um dicionário por língua (pt, en, es, fr)
 src/pages/            telas: página inicial (Home.jsx), lista, dados do jogo, detalhes, editor do mapa
 src/styles.css        tema da marca (variáveis --tl-*), estilos do editor e da página inicial (classes .landing-*)
 ```
+
+### Idiomas
+
+A ferramenta está em português, inglês, espanhol e francês. A bandeira no canto superior direito (página inicial e
+editor) troca a língua; a escolha fica no `localStorage` (`talesludos-idioma`) e, na primeira visita, vem da língua
+do navegador.
+
+- Os textos ficam em [src/i18n/](src/i18n/), um arquivo por língua com as mesmas chaves (`pt.jsx` é a referência).
+  Nos componentes use `const { t } = useI18n()`; fora deles, `translate()`.
+- O motor do jogo tem o próprio dicionário (`TEXTOS` em `public/game/js/jogo.js`). O jogo exportado usa a língua
+  da ferramenta no momento da exportação (`idioma` em `config/game.js`); a visualização e o jogo de exemplo usam a
+  língua escolhida na ferramenta.
+- O conteúdo escrito pelo autor (título, cenas, desafios) não é traduzido.
 
 ### Motor do jogo (trilha)
 
