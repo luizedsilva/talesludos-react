@@ -26,6 +26,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms))
 // ---- conteúdo do jogo (do pacote exportado original) --------------------------------
 const GAME_PT = {
   title: 'Noite estrelada de Van Gogh',
+  author: 'Prof. Luiz Eduardo da Silva',
   intro1: 'Considerado um dos artistas mais influentes da história da arte, Vincent Willem van Gogh foi um pintor ' +
     'pós-impressionista holandês nascido em 30 de março de 1853. Talentoso e genial, Vincent enfrentou diversos ' +
     'problemas de saúde e solidão e, apesar de não ter tido reconhecimento em vida, foi na arte que encontrou o amor ' +
@@ -81,6 +82,7 @@ const GAME_PT = {
 // Mesmo jogo em inglês (VIDEO_LANG=en).
 const GAME_EN = {
   title: 'Van Gogh’s Starry Night',
+  author: 'Prof. Luiz Eduardo da Silva',
   intro1: 'Considered one of the most influential artists in the history of art, Vincent Willem van Gogh was a Dutch ' +
     'Post-Impressionist painter born on 30 March 1853. Talented and brilliant, Vincent struggled with several health ' +
     'problems and loneliness and, although he was not recognised in his lifetime, it was in art that he found the love ' +
@@ -135,6 +137,7 @@ const GAME_EN = {
 // Mesmo jogo em espanhol (VIDEO_LANG=es).
 const GAME_ES = {
   title: 'La noche estrellada de Van Gogh',
+  author: 'Prof. Luiz Eduardo da Silva',
   intro1: 'Considerado uno de los artistas más influyentes de la historia del arte, Vincent Willem van Gogh fue un pintor ' +
     'postimpresionista neerlandés nacido el 30 de marzo de 1853. Talentoso y genial, Vincent sufrió diversos problemas ' +
     'de salud y soledad y, aunque no tuvo reconocimiento en vida, fue en el arte donde encontró el amor que tanto ' +
@@ -185,6 +188,7 @@ const GAME_ES = {
 // Mesmo jogo em francês (VIDEO_LANG=fr). Espace insécable (\u00a0) avant « ; : ! ? ».
 const GAME_FR = {
   title: 'La Nuit étoilée de Van Gogh',
+  author: 'Prof. Luiz Eduardo da Silva',
   intro1: 'Considéré comme l’un des artistes les plus influents de l’histoire de l’art, Vincent Willem van Gogh est un ' +
     'peintre postimpressionniste néerlandais né le 30 mars 1853. Talentueux et génial, Vincent a connu de nombreux ' +
     'problèmes de santé et la solitude et, bien qu’il n’ait pas été reconnu de son vivant, c’est dans l’art qu’il a ' +
@@ -277,6 +281,7 @@ const TEXTS = {
       start: 'Para começar, clique em <b>TalesLudos online</b>.',
       myGames: 'Em <b>Meus jogos</b> ficam os jogos guardados neste navegador. Clique em <b>Novo jogo</b>.',
       title: 'Dê um <b>título</b> ao jogo…',
+      author: '…o(s) <b>autor(es)</b>, que aparecem no aviso de <b>licença</b> CC BY-NC-SA do jogo…',
       intro: '…escreva a <b>apresentação</b>, que o jogador lê ao começar…',
       images: '…e, se quiser, insira <b>imagens</b> no texto.',
       format: 'Clique na imagem para <b>formatá-la</b>.',
@@ -291,7 +296,7 @@ const TEXTS = {
       repeat: 'Faça o mesmo em cada local do percurso… <b>(acelerado)</b>',
       ready: 'Pronto: quatro locais, cada um com cena e desafio. Há também verdadeiro ou falso, lacuna, associação e resposta curta.',
       preview: 'Clique em <b>Visualizar</b> para jogar e testar o jogo.',
-      gameIntro: 'O jogo começa pela <b>apresentação</b>, com as regras.',
+      gameIntro: 'O jogo começa pela <b>apresentação</b>, com as regras e o aviso de <b>licença</b>.',
       character: 'Antes de começar, o jogador <b>escolhe o personagem</b>: Cacá, Bibi, João ou Léo.',
       trail: 'Os locais viram uma <b>trilha</b> sobre a imagem. O jogador toca no local destacado.',
       readScene: 'Primeiro, ele lê a <b>cena</b>…',
@@ -346,6 +351,7 @@ const TEXTS = {
       start: 'To begin, click <b>TalesLudos online</b>.',
       myGames: '<b>My games</b> lists the games stored in this browser. Click <b>New game</b>.',
       title: 'Give the game a <b>title</b>…',
+      author: '…the <b>author(s)</b>, shown in the game’s CC BY-NC-SA <b>licence</b> notice…',
       intro: '…write the <b>introduction</b> the player reads at the start…',
       images: '…and, if you like, add <b>images</b> to the text.',
       format: 'Click the image to <b>format it</b>.',
@@ -360,7 +366,7 @@ const TEXTS = {
       repeat: 'Do the same for each place along the route… <b>(sped up)</b>',
       ready: 'Done: four places, each with a scene and a challenge. There are also true or false, fill in the blank, matching and short answer.',
       preview: 'Click <b>Preview</b> to play and test the game.',
-      gameIntro: 'The game starts with the <b>introduction</b> and the rules.',
+      gameIntro: 'The game starts with the <b>introduction</b>, the rules and the <b>licence</b> notice.',
       character: 'Before starting, the player <b>chooses a character</b>: Cacá, Bibi, João or Léo.',
       trail: 'The places become a <b>trail</b> over the image. The player taps the highlighted stop.',
       readScene: 'First, the player reads the <b>scene</b>…',
@@ -415,6 +421,7 @@ const TEXTS = {
       start: 'Para empezar, haz clic en <b>TalesLudos online</b>.',
       myGames: 'En <b>Mis juegos</b> están los juegos guardados en este navegador. Haz clic en <b>Nuevo juego</b>.',
       title: 'Dale un <b>título</b> al juego…',
+      author: '…el <b>autor</b> o los autores, que aparecen en el aviso de <b>licencia</b> CC BY-NC-SA del juego…',
       intro: '…escribe la <b>presentación</b>, que el jugador lee al empezar…',
       images: '…y, si quieres, inserta <b>imágenes</b> en el texto.',
       format: 'Haz clic en la imagen para <b>darle formato</b>.',
@@ -429,7 +436,7 @@ const TEXTS = {
       repeat: 'Haz lo mismo en cada lugar del recorrido… <b>(acelerado)</b>',
       ready: 'Listo: cuatro lugares, cada uno con escena y desafío. También hay verdadero o falso, rellenar huecos, asociación y respuesta corta.',
       preview: 'Haz clic en <b>Ver</b> para jugar y probar el juego.',
-      gameIntro: 'El juego empieza con la <b>presentación</b> y las reglas.',
+      gameIntro: 'El juego empieza con la <b>presentación</b>, las reglas y el aviso de <b>licencia</b>.',
       character: 'Antes de empezar, el jugador <b>elige el personaje</b>: Cacá, Bibi, João o Léo.',
       trail: 'Los lugares forman un <b>sendero</b> sobre la imagen. El jugador toca la parada destacada.',
       readScene: 'Primero, lee la <b>escena</b>…',
@@ -485,6 +492,7 @@ const TEXTS = {
       start: 'Pour commencer, cliquez sur <b>TalesLudos en ligne</b>.',
       myGames: '<b>Mes jeux</b> réunit les jeux stockés dans ce navigateur. Cliquez sur <b>Nouveau jeu</b>.',
       title: 'Donnez un <b>titre</b> au jeu…',
+      author: '…l’<b>auteur</b> ou les auteurs, affichés dans la mention de <b>licence</b> CC BY-NC-SA du jeu…',
       intro: '…rédigez la <b>présentation</b>, que le joueur lit au départ…',
       images: '…et, si vous le souhaitez, insérez des <b>images</b> dans le texte.',
       format: 'Cliquez sur l’image pour la <b>mettre en forme</b>.',
@@ -499,7 +507,7 @@ const TEXTS = {
       repeat: 'Faites de même pour chaque lieu du parcours… <b>(accéléré)</b>',
       ready: 'Terminé\u00a0: quatre lieux, chacun avec sa scène et son défi. Il existe aussi vrai ou faux, texte à trous, association et réponse courte.',
       preview: 'Cliquez sur <b>Aperçu</b> pour jouer et tester le jeu.',
-      gameIntro: 'Le jeu commence par la <b>présentation</b> et les règles.',
+      gameIntro: 'Le jeu commence par la <b>présentation</b>, les règles et la mention de <b>licence</b>.',
       character: 'Avant de commencer, le joueur <b>choisit son personnage</b>\u00a0: Cacá, Bibi, João ou Léo.',
       trail: 'Les lieux forment un <b>parcours</b> sur l’image. Le joueur touche l’étape mise en avant.',
       readScene: 'D’abord, il lit la <b>scène</b>…',
@@ -848,6 +856,10 @@ try {
   await click('#titulo')
   await type(GAME.title, 45)
   await sleep(400)
+  await caption(CAP.author)
+  await click('#autor')
+  await type(GAME.author, 45)
+  await sleep(1200)
   await caption(CAP.intro)
   await quill(0)
   await typeLong(GAME.intro1, 70)
@@ -925,7 +937,10 @@ try {
   await page.waitForFunction(() => location.pathname.endsWith('preview.html') && document.body)
   await page.evaluate(() => { window.__tl.init(); window.__tl.gameMode() })
   await gameButton(UI.startTrail)
-  await caption(CAP.gameIntro, 3600)
+  await caption(CAP.gameIntro)
+  await sleep(1600)
+  await centerOf('.tl-licenca') // o aviso de licença fica no fim da apresentação
+  await sleep(2600)
   await caption(CAP.character)
   await centerOf('.tl-escolha')
   await sleep(1800)

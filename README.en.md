@@ -47,10 +47,10 @@ Meanings that strengthen the name:
 
 [![Video: how to create a game in Tales Ludos](public/video/como-criar-um-jogo-en.jpg)](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4)
 
-*Click the image to watch (4min08s).* The video shows, from start to finish, how the game "Van Gogh's Starry Night"
+*Click the image to watch (4min17s).* The video shows, from start to finish, how the game "Van Gogh's Starry Night"
 is built:
 
-1. **Game details**: title, an introduction with an image inserted into the text and formatted (resized with the
+1. **Game details**: title, author (shown in the licence notice), an introduction with an image inserted into the text and formatted (resized with the
    handle and centred), the painting as the background image and the field of knowledge;
 2. **Map**: the four places marked on the painting;
 3. **Scenes and challenges**, multiple choice at each place (places 2 to 4 sped up), with **feedback for a wrong
@@ -65,10 +65,10 @@ the version in the selected language. Each version shows the tool and the game i
 
 | Language   | Video                                                                                                | Length  |
 | ---------- | ---------------------------------------------------------------------------------------------------- | ------- |
-| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)       | 4min09s |
-| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min08s |
-| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min11s |
-| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min10s |
+| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)       | 4min14s |
+| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min17s |
+| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min17s |
+| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min18s |
 
 ### Re-recording the video
 

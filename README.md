@@ -34,10 +34,10 @@ Tutorial videos (no audio, with on-screen captions), each showing the tool and t
 
 | Language   | Video                                                                                            | Length  |
 | ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)    | 4min09s |
-| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min08s |
-| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min11s |
-| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min10s |
+| Portuguese | [como-criar-um-jogo.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)    | 4min14s |
+| English    | [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) | 4min17s |
+| Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min17s |
+| French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min18s |
 
 The rest of this README is in Portuguese. **A full English version is in [README.en.md](README.en.md)** (también en [español](README.es.md), aussi en [français](README.fr.md)).
 
@@ -60,10 +60,10 @@ Significados que reforçam o nome:
 
 [![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)
 
-*Clique na imagem para assistir (4min09s).* O vídeo mostra, do início ao fim, a construção do jogo
+*Clique na imagem para assistir (4min14s).* O vídeo mostra, do início ao fim, a construção do jogo
 "Noite estrelada de Van Gogh":
 
-1. **Dados do jogo**: título, apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
+1. **Dados do jogo**: título, autor (que aparece no aviso de licença), apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
    alinhamento ao centro), a pintura como imagem de fundo e a área de conhecimento;
 2. **Mapa**: os quatro locais marcados sobre a pintura;
 3. **Cenas e desafios** de múltipla escolha em cada local (do 2º ao 4º local, em velocidade acelerada), com o
@@ -78,9 +78,9 @@ O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele tam
 Há também versões em outras línguas, com a ferramenta, o jogo e as legendas traduzidos. A página inicial mostra a
 versão da língua escolhida:
 
-- inglês: [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) (4min08s);
-- espanhol: [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) (4min11s);
-- francês: [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) (4min10s).
+- inglês: [como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4) (4min17s);
+- espanhol: [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) (4min17s);
+- francês: [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) (4min18s).
 
 ### Regravar o vídeo
 
