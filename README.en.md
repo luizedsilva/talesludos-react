@@ -2,7 +2,7 @@
   <img src="public/images/marca/logo.svg" alt="Tales Ludos" width="220">
 </p>
 
-<p align="center"><a href="README.md">Português</a> · <b>English</b></p>
+<p align="center"><a href="README.md">Português</a> · <b>English</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a></p>
 
 # Tales Ludos (React)
 

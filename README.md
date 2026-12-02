@@ -2,7 +2,7 @@
   <img src="public/images/marca/logo.svg" alt="Tales Ludos" width="220">
 </p>
 
-<p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>Português</b> · <a href="README.en.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a></p>
 
 # Tales Ludos (React)
 
@@ -39,7 +39,7 @@ Tutorial videos (no audio, with on-screen captions), each showing the tool and t
 | Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min11s |
 | French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min10s |
 
-The rest of this README is in Portuguese. **A full English version is in [README.en.md](README.en.md).**
+The rest of this README is in Portuguese. **A full English version is in [README.en.md](README.en.md)** (también en [español](README.es.md), aussi en [français](README.fr.md)).
 
 ## O nome
 
