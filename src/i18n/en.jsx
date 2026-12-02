@@ -90,7 +90,8 @@ export default {
       lead:
         'Building the game “Van Gogh’s Starry Night”: marking the places on the painting, creating scenes and ' +
         'challenges, playing the trail and exporting it.',
-      languageNote: 'The video is in Portuguese.',
+      file: 'como-criar-um-jogo-en',
+      languageNote: '',
       aria: 'Tutorial: how to create a game in Tales Ludos',
       fallback: 'Your browser cannot play videos.',
       download: 'Download the video'

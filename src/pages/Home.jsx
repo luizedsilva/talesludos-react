@@ -249,14 +249,15 @@ export default function Home() {
           </p>
           <Ratio aspectRatio="16x9" className="landing-video">
             <video
+              key={t('home.video.file')} // recria o player ao trocar de língua (o <source> sozinho não recarrega)
               controls
               preload="none"
-              poster={`${BASE}video/como-criar-um-jogo.jpg`}
+              poster={`${BASE}video/${t('home.video.file')}.jpg`}
               aria-label={t('home.video.aria')}
             >
-              <source src={`${BASE}video/como-criar-um-jogo.mp4`} type="video/mp4" />
+              <source src={`${BASE}video/${t('home.video.file')}.mp4`} type="video/mp4" />
               {t('home.video.fallback')}{' '}
-              <a href={`${BASE}video/como-criar-um-jogo.mp4`}>{t('home.video.download')}</a>.
+              <a href={`${BASE}video/${t('home.video.file')}.mp4`}>{t('home.video.download')}</a>.
             </video>
           </Ratio>
 

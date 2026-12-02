@@ -91,6 +91,7 @@ export default {
       lead:
         'La construcción del juego “La noche estrellada de Van Gogh”: marcar los lugares en la pintura, crear ' +
         'escenas y desafíos, jugar el sendero y exportar.',
+      file: 'como-criar-um-jogo',
       languageNote: 'El vídeo está en portugués.',
       aria: 'Tutorial: cómo crear un juego en Tales Ludos',
       fallback: 'Tu navegador no puede reproducir vídeos.',

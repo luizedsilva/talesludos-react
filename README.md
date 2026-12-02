@@ -47,6 +47,11 @@ Significados que reforçam o nome:
 
 O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele também está na página inicial do site.
 
+Há também uma versão em inglês, com a ferramenta, o jogo e as legendas em inglês:
+[como-criar-um-jogo-en.mp4](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo-en.mp4)
+(4min09s). A página inicial mostra essa versão quando o idioma escolhido é o inglês; em espanhol e em francês, mostra
+a versão em português.
+
 ### Regravar o vídeo
 
 O vídeo é gerado automaticamente por [scripts/video-tutorial/](scripts/video-tutorial/), que reproduz a construção do
@@ -61,6 +66,11 @@ Requer **ffmpeg** e **Google Chrome** (em outro caminho, use `CHROME=/caminho/do
 o site com `vite preview`, grava a construção do jogo (cerca de 5 minutos) e sobrescreve
 `public/video/como-criar-um-jogo.mp4` e a capa `.jpg`; com `OUT_DIR=/outra/pasta`, grava em outro lugar. No fim, ele
 mostra a duração do vídeo: atualize-a acima.
+
+Para a versão em inglês, use `VIDEO_LANG=en scripts/video-tutorial/gravar.sh`: grava `como-criar-um-jogo-en.mp4` e a
+capa `-en.jpg`, com a ferramenta e o jogo em inglês. O conteúdo do jogo, as legendas e os textos da interface usados
+para achar botões e campos de cada língua ficam em `TEXTS`, no `gravar.mjs`; ao mudar um texto da interface em
+`src/i18n` ou no motor do jogo, atualize-o também ali.
 
 - [gravar.mjs](scripts/video-tutorial/gravar.mjs): o roteiro (textos do jogo, legendas, cliques e esperas), com
   `puppeteer-core`. Grava em três partes; a do meio (cenas e desafios dos locais 2 a 4) é acelerada em 3x. Usa um

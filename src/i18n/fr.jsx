@@ -92,6 +92,7 @@ export default {
       lead:
         'La construction du jeu « La Nuit étoilée de Van Gogh » : marquer les lieux sur le tableau, ' +
         'créer les scènes et les défis, jouer le parcours et l’exporter.',
+      file: 'como-criar-um-jogo',
       languageNote: 'La vidéo est en portugais.',
       aria: 'Tutoriel : comment créer un jeu dans Tales Ludos',
       fallback: 'Votre navigateur ne peut pas lire les vidéos.',
