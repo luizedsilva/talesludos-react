@@ -751,7 +751,7 @@ try {
   await click(exportBtn)
   await sleep(4800)
   await caption('')
-  await card(`<img src="${LOGO}" alt=""><h1>${CARD.end}</h1><p>${CARD.endText}</p><div class="url">luizedsilva.github.io/talesludos-react</div>`, 5500)
+  await card(`<img src="${LOGO}" alt=""><h1>${CARD.end}</h1><p>${CARD.endText}</p><div class="url">talesludos.bcc.unifal-mg.edu.br</div>`, 5500)
 } finally {
   await recorder.stop()
   await browser.close()

@@ -11,7 +11,7 @@ sobre a imagem: o jogador conclui um local por vez, com vidas, e a nota final po
 Esta versão roda **inteiramente no navegador**, sem backend, banco de dados ou cadastro, no mesmo modelo do
 eXeLearning online.
 
-**Acesse:** https://luizedsilva.github.io/talesludos-react/
+**Acesse:** https://talesludos.bcc.unifal-mg.edu.br/
 
 ## O nome
 
@@ -30,9 +30,9 @@ Significados que reforçam o nome:
 
 ## Vídeo tutorial
 
-[![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo.mp4)
+[![Vídeo: como criar um jogo no Tales Ludos](public/video/como-criar-um-jogo.jpg)](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo.mp4)
 
-*Clique na imagem para assistir (4min20s).* O vídeo mostra, do início ao fim, a construção do jogo
+*Clique na imagem para assistir (4min09s).* O vídeo mostra, do início ao fim, a construção do jogo
 "Noite estrelada de Van Gogh":
 
 1. **Dados do jogo**: título, apresentação com imagem inserida no texto e formatada (tamanho ajustado pela alça e
@@ -48,8 +48,8 @@ Significados que reforçam o nome:
 O vídeo não tem áudio: as explicações aparecem em legendas na tela. Ele também está na página inicial do site.
 
 Há também uma versão em inglês, com a ferramenta, o jogo e as legendas em inglês:
-[como-criar-um-jogo-en.mp4](https://luizedsilva.github.io/talesludos-react/video/como-criar-um-jogo-en.mp4)
-(4min09s). A página inicial mostra essa versão quando o idioma escolhido é o inglês; em espanhol e em francês, mostra
+[como-criar-um-jogo-en.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-en.mp4)
+(4min08s). A página inicial mostra essa versão quando o idioma escolhido é o inglês; em espanhol e em francês, mostra
 a versão em português.
 
 ### Regravar o vídeo
