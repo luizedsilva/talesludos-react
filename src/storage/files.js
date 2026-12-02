@@ -6,6 +6,8 @@
 import JSZip from 'jszip'
 import { normalizeProject, slugify } from './project'
 import { translate, getLanguage, languageInfo } from '../i18n'
+// Texto legal oficial da CC BY-NC-SA 4.0 (creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt).
+import LEGALCODE from './licenca/cc-by-nc-sa-4.0.txt?raw'
 
 export const PROJECT_EXT = '.tlud'
 const PROJECT_FORMAT = 'talesludos-project'
@@ -20,6 +22,7 @@ const RUNTIME_FILES = [
   'font/OFL.txt',
   'media/tales-ludos.svg',
   'media/favicon.svg',
+  'media/cc-by-nc-sa.svg',
   // sprites dos personagens que o jogador pode escolher (ver PERSONAGENS em js/jogo.js)
   ...['caca', 'bibi', 'joao', 'leo'].flatMap(p =>
     ['idle', 'walk', 'alegre', 'triste'].map(a => `media/personagens/${p}/${a}.png`))
@@ -28,6 +31,34 @@ const RUNTIME_FILES = [
 // ?v= (versão do build, ver vite.config.js) evita copiar para o pacote um arquivo antigo do cache.
 function runtimeUrl(path) {
   return `${import.meta.env.BASE_URL}game/${path}?v=${__VERSAO_MOTOR__}`
+}
+
+// Licença dos jogos gerados (e do próprio Tales Ludos).
+export const LICENSE_NAME = 'CC BY-NC-SA 4.0'
+export const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+
+// Frase de licença do jogo, na língua da ferramenta.
+function licenseSentence(project) {
+  const title = project.title || 'Tales Ludos'
+  const author = (project.author || '').trim()
+  return author
+    ? translate('license.withAuthor', { title, author, license: LICENSE_NAME })
+    : translate('license.withoutAuthor', { title, license: LICENSE_NAME })
+}
+
+// LICENSE.txt do pacote: o aviso do jogo, as exceções e o texto legal completo da licença.
+function licenseFile(project) {
+  return [
+    licenseSentence(project),
+    LICENSE_URL,
+    '',
+    translate('license.engineNotice'),
+    translate('license.fontNotice'),
+    '',
+    '='.repeat(71),
+    '',
+    LEGALCODE
+  ].join('\n')
 }
 
 function imageExt(project) {
@@ -58,6 +89,7 @@ export async function buildProjectFile(project) {
     version: PROJECT_FORMAT_VERSION,
     id: project.id,
     title: project.title,
+    author: project.author,
     description: project.description,
     areaId: project.areaId,
     imageName: project.imageName,
@@ -110,6 +142,7 @@ export function gameScript(project) {
     // língua dos textos do motor (botões, avisos); a mesma da ferramenta no momento da exportação
     idioma: getLanguage(),
     title: project.title || '',
+    author: project.author || '',
     introduce,
     marks: g.marks,
     links: (g.links || []).filter(l => !l.removed),
@@ -126,6 +159,7 @@ function gameIndexHtml(project, imageFile) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(project.title || 'Tales Ludos')}</title>
+${project.author ? `  <meta name="author" content="${escapeHtml(project.author)}">\n` : ''}  <link rel="license" href="${LICENSE_URL}">
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/jogo.css">
 </head>
@@ -146,6 +180,7 @@ function imsManifest(project, files) {
 <manifest identifier="TalesLudos-${escapeXml(project.id)}" version="1.2"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
                       http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
@@ -153,6 +188,22 @@ function imsManifest(project, files) {
   <metadata>
     <schema>ADL SCORM</schema>
     <schemaversion>1.2</schemaversion>
+    <imsmd:lom>
+      <imsmd:general>
+        <imsmd:title><imsmd:langstring xml:lang="x-none">${title}</imsmd:langstring></imsmd:title>
+      </imsmd:general>
+      <imsmd:rights>
+        <imsmd:cost>
+          <imsmd:source><imsmd:langstring xml:lang="x-none">LOMv1.0</imsmd:langstring></imsmd:source>
+          <imsmd:value><imsmd:langstring xml:lang="x-none">no</imsmd:langstring></imsmd:value>
+        </imsmd:cost>
+        <imsmd:copyrightandotherrestrictions>
+          <imsmd:source><imsmd:langstring xml:lang="x-none">LOMv1.0</imsmd:langstring></imsmd:source>
+          <imsmd:value><imsmd:langstring xml:lang="x-none">yes</imsmd:langstring></imsmd:value>
+        </imsmd:copyrightandotherrestrictions>
+        <imsmd:description><imsmd:langstring xml:lang="x-none">${escapeXml(licenseSentence(project))} ${LICENSE_URL}</imsmd:langstring></imsmd:description>
+      </imsmd:rights>
+    </imsmd:lom>
   </metadata>
   <organizations default="ORG-1">
     <organization identifier="ORG-1">
@@ -185,8 +236,9 @@ export async function buildGameZip(project) {
   zip.file(`media/${imageFile}`, project.image)
   zip.file('config/game.js', gameScript(project))
   zip.file('index.html', gameIndexHtml(project, imageFile))
+  zip.file('LICENSE.txt', licenseFile(project))
 
-  const files = ['index.html', 'config/game.js', `media/${imageFile}`, ...RUNTIME_FILES]
+  const files = ['index.html', 'config/game.js', 'LICENSE.txt', `media/${imageFile}`, ...RUNTIME_FILES]
   zip.file('imsmanifest.xml', imsManifest(project, files))
 
   return zip.generateAsync({ type: 'blob', mimeType: 'application/zip', compression: 'DEFLATE' })

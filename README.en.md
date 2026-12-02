@@ -289,10 +289,30 @@ of the map area, which has a 700×500 aspect ratio), sequential `links` (mark k 
 linked to the mark by `id`. Challenge types: 1 true or false, 2 multiple choice, 3 fill in the blank (words between
 `$`), 4 matching, 5 short answer. The optional `feedback` field (text) is shown to the player after a wrong answer.
 The optional `idioma` field (`pt`, `en`, `es` or `fr`) sets the language of the engine's texts.
+The optional `author` field holds the game's author(s), shown in the licence notice.
 
 `.tlud` files are compatible with those of the Vue version with local storage, and the `config/game.js` format is the
 same as in previous versions: old games run on the new engine (challenges without a `type` are treated as true or
 false).
+
+## Licence
+
+[![CC BY-NC-SA 4.0](public/images/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Tales Ludos is distributed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**
+licence ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)): you may copy, adapt and redistribute it, giving credit, for non-commercial
+purposes and keeping the same licence for adaptations. The full text is in [LICENSE](LICENSE).
+
+**Games created with Tales Ludos** are also released under CC BY-NC-SA 4.0:
+
+- in the game details, the optional **Author(s)** field credits the person who created the game;
+- the game's introduction and final screens show the licence notice, with the CC badge, the title, the author and a
+  link to the licence in the game's language;
+- the exported package includes a `LICENSE.txt` (the notice and the full legal text), `<link rel="license">` and
+  `<meta name="author">` in `index.html`, and the licence in the `imsmanifest.xml` metadata (SCORM).
+
+Exceptions: the Inter font (`public/game/font/`) is distributed under the SIL Open Font License 1.1, and npm
+dependencies keep their own licences.
 
 ## How to cite
 

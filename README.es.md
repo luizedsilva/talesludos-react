@@ -300,10 +300,30 @@ El motor espera, en `config/game.js`, un objeto `game` con `title`, `introduce`,
 marca por `id`. Tipos de desafío: 1 verdadero o falso, 2 opción múltiple, 3 rellenar huecos (palabras entre `$`),
 4 asociación, 5 respuesta corta. El campo opcional `feedback` (texto) se muestra al jugador después de un error.
 El campo opcional `idioma` (`pt`, `en`, `es` o `fr`) define el idioma de los textos del motor.
+El campo opcional `author` contiene el autor o los autores del juego, que aparecen en el aviso de licencia.
 
 Los archivos `.tlud` son compatibles con los de la versión Vue con almacenamiento local, y el formato de
 `config/game.js` es el mismo que en las versiones anteriores: los juegos antiguos funcionan en el nuevo motor (los
 desafíos sin `type` se tratan como verdadero o falso).
+
+## Licencia
+
+[![CC BY-NC-SA 4.0](public/images/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Tales Ludos se distribuye bajo la licencia **Creative Commons Atribución-NoComercial-CompartirIgual 4.0
+Internacional** ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)): se permite copiar, adaptar y redistribuir, reconociendo la autoría, sin
+fines comerciales y manteniendo la misma licencia en las adaptaciones. El texto completo está en [LICENSE](LICENSE).
+
+Los **juegos creados con Tales Ludos** también se publican bajo la CC BY-NC-SA 4.0:
+
+- en los datos del juego, el campo opcional **Autor(es)** reconoce a quien creó el juego;
+- las pantallas de presentación y final del juego muestran el aviso de licencia, con el sello CC, el título, el autor
+  y el enlace a la licencia en el idioma del juego;
+- el paquete exportado incluye un `LICENSE.txt` (el aviso y el texto legal completo), `<link rel="license">` y
+  `<meta name="author">` en `index.html` y la licencia en los metadatos de `imsmanifest.xml` (SCORM).
+
+Excepciones: la fuente Inter (`public/game/font/`) se distribuye bajo la SIL Open Font License 1.1, y las
+dependencias de npm mantienen sus propias licencias.
 
 ## Cómo citar
 

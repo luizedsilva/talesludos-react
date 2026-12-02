@@ -53,6 +53,7 @@ export default function GameDetails() {
         <div className="game-details-body mb-3">
           {imageUrl && <img src={imageUrl} className="game-details-image" alt={t('details.imageAlt')} />}
           <div className="game-details-text">
+            {project.author && <p className="text-muted mb-1">{t('details.author', { author: project.author })}</p>}
             {area && <p className="text-muted mb-2">{t('details.area', { area: t(`areas.${area.id}`) })}</p>}
             <div className="game-description" dangerouslySetInnerHTML={{ __html: project.description }} />
           </div>

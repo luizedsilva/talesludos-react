@@ -100,6 +100,8 @@ function NameMeaning() {
 
 const MANUAL_URL = 'https://www.pimentacultural.com/livro/manual-tales-ludos/'
 const CONTACT_EMAIL = 'talesludos@gmail.com'
+// Licença do Tales Ludos e dos jogos criados com ele.
+const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 const CITATION_DOI = 'https://doi.org/10.31560/pimentacultural/978-85-7221-391-2'
 const CITATION_AUTHORS = 'SILVA, Luiz Eduardo da; LIMA, Daniel da Costa; LAGE, Renan Magalhães.'
 const CITATION_TITLE = 'Manual do Tales Ludos'
@@ -388,7 +390,15 @@ export default function Home() {
       <footer className="landing-footer">
         <Container className="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <img src={marca('logo-negativo.svg')} alt="Tales Ludos" />
-          <span>{t('home.footer.text')}</span>
+          <span>
+            {t('home.footer.text')}
+            <span className="landing-license">
+              <a href={LICENSE_URL} rel="license" target="_blank">
+                <img src={img('cc-by-nc-sa.svg')} alt="CC BY-NC-SA 4.0" width="88" height="31" />
+              </a>
+              <span>{t('home.footer.license', { url: LICENSE_URL })}</span>
+            </span>
+          </span>
           <div className="d-flex flex-wrap gap-3">
             <a href={`mailto:${CONTACT_EMAIL}`}>
               <i className="bi bi-envelope me-1" />{t('home.footer.contact')}

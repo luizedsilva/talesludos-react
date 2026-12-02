@@ -1252,3 +1252,36 @@ button {
 ul[data-checked] > li::before { pointer-events: none; }
 ul[data-checked=true] > li::before { content: '\2611'; }
 ul[data-checked=false] > li::before { content: '\2610'; }
+
+/* Aviso de licença (CC BY-NC-SA 4.0) nas telas de apresentação e final */
+.tl-licenca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cinza);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+  text-align: left;
+}
+
+.tl-licenca img {
+  flex: none;
+  display: block;
+  width: 88px;
+  height: 31px;
+}
+
+.tl-licenca a {
+  color: var(--roxo);
+}
+
+@media (max-width: 480px) {
+  .tl-licenca {
+    flex-direction: column;
+    text-align: center;
+  }
+}

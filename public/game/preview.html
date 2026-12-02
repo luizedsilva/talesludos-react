@@ -111,6 +111,7 @@
         var g = project.game || {};
         window.game = {
           title: project.title || '',
+          author: project.author || '',
           introduce: (project.description || '').replace(/\r|\n/g, ''),
           marks: g.marks || { coords: [], nextMark: 1 },
           links: (g.links || []).filter(function (l) { return !l.removed; }),

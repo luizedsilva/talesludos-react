@@ -306,10 +306,31 @@ de la zone de la carte, aux proportions 700×500), des `links` séquentiels (mar
 `scenes`/`challenges` liés à la marque par `id`. Types de défi : 1 vrai ou faux, 2 choix multiple, 3 texte à trous
 (mots entre `$`), 4 association, 5 réponse courte. Le champ facultatif `feedback` (texte) est montré au joueur après
 une mauvaise réponse. Le champ facultatif `idioma` (`pt`, `en`, `es` ou `fr`) définit la langue des textes du moteur.
+Le champ facultatif `author` contient l’auteur ou les auteurs du jeu, affichés dans la mention de licence.
 
 Les fichiers `.tlud` sont compatibles avec ceux de la version Vue à stockage local, et le format de `config/game.js`
 est le même que dans les versions précédentes : les anciens jeux fonctionnent avec le nouveau moteur (les défis sans
 `type` sont traités comme vrai ou faux).
+
+## Licence
+
+[![CC BY-NC-SA 4.0](public/images/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Tales Ludos est distribué selon les termes de la licence **Creative Commons Attribution - Pas d’Utilisation
+Commerciale - Partage dans les Mêmes Conditions 4.0 International** ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) : vous pouvez le
+copier, l’adapter et le redistribuer, en citant l’auteur, à des fins non commerciales et en gardant la même licence
+pour les adaptations. Le texte complet se trouve dans [LICENSE](LICENSE).
+
+Les **jeux créés avec Tales Ludos** sont eux aussi publiés sous CC BY-NC-SA 4.0 :
+
+- dans les informations du jeu, le champ facultatif **Auteur(s)** crédite la personne qui a créé le jeu ;
+- les écrans de présentation et de fin du jeu affichent la mention de licence, avec le badge CC, le titre, l’auteur et
+  le lien vers la licence dans la langue du jeu ;
+- le paquet exporté contient un `LICENSE.txt` (la mention et le texte juridique complet), `<link rel="license">` et
+  `<meta name="author">` dans `index.html`, et la licence dans les métadonnées de `imsmanifest.xml` (SCORM).
+
+Exceptions : la police Inter (`public/game/font/`) est distribuée sous la SIL Open Font License 1.1, et les
+dépendances npm gardent leurs propres licences.
 
 ## Comment citer
 

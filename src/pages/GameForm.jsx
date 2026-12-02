@@ -90,6 +90,17 @@ export default function GameForm() {
           <Form.Text>{t('form.titleHelp')}</Form.Text>
         </Form.Group>
 
+        <Form.Group className="mb-3" controlId="autor">
+          <Form.Label>{t('form.authorLabel')}</Form.Label>
+          <Form.Control
+            type="text"
+            placeholder={t('form.authorPlaceholder')}
+            value={project.author}
+            onChange={e => update({ author: e.target.value })}
+          />
+          <Form.Text>{t('form.authorHelp')}</Form.Text>
+        </Form.Group>
+
         <Form.Group className="mb-3">
           <Form.Label>{t('form.descriptionLabel')}</Form.Label>
           <RichTextEditor value={project.description} onChange={html => update({ description: html })} />

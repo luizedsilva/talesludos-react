@@ -236,7 +236,8 @@ export default {
       contact: 'Contact',
       manual: 'Manuel (livre)',
       cite: 'Comment citer',
-      source: 'Code source'
+      source: 'Code source',
+      license: ({ url }) => <>Tales Ludos et les jeux créés avec lui sont mis à disposition selon les termes de la licence <a href={url} rel="license">CC BY-NC-SA 4.0</a>.</>
     }
   },
 
@@ -302,6 +303,7 @@ export default {
   details: {
     imageAlt: 'Image du jeu',
     area: 'Domaine : {area}',
+    author: 'Auteur(s) : {author}',
     deleteError: 'Erreur lors de la suppression du jeu',
     deleteTitle: 'Supprimer le jeu',
     deleteText: ({ title }) => (
@@ -320,6 +322,9 @@ export default {
     titleLabel: 'Titre :',
     titlePlaceholder: 'Saisissez le titre',
     titleHelp: 'Saisissez un titre pour le jeu',
+    authorLabel: 'Auteur(s) :',
+    authorPlaceholder: 'Nom de la personne qui a créé le jeu',
+    authorHelp: 'Facultatif. Apparaît dans la mention de licence du jeu (CC BY-NC-SA 4.0), qui crédite la personne qui l’a créé.',
     descriptionLabel: 'Description :',
     descriptionHelp: 'Rédigez une présentation du jeu',
     imageLabel: 'Image',
@@ -441,6 +446,14 @@ export default {
     oneAssociation: 'il faut au moins une association',
     associationsFilled: 'toutes les associations doivent être remplies',
     answerEmpty: 'la réponse ne peut pas être vide'
+  },
+
+  // licença dos jogos exportados (LICENSE.txt, imsmanifest.xml)
+  license: {
+    withAuthor: '« {title} », de {author}, est mis à disposition selon les termes de la licence {license}.',
+    withoutAuthor: '« {title} » est mis à disposition selon les termes de la licence {license}.',
+    engineNotice: 'Moteur du jeu : Tales Ludos (https://talesludos.bcc.unifal-mg.edu.br/), également sous licence CC BY-NC-SA 4.0.',
+    fontNotice: 'La police Inter (dossier font/) est distribuée sous la SIL Open Font License 1.1 (font/OFL.txt).'
   },
 
   files: {

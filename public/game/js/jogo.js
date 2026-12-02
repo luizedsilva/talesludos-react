@@ -98,7 +98,11 @@
       jogarNovo: 'Jogar de novo',
       anuncioFim: 'Trilha concluída. Nota: {n}%.',
       naoCarregou: 'Não foi possível carregar o jogo.',
-      semLocais: 'Este jogo ainda não tem locais marcados no mapa.'
+      semLocais: 'Este jogo ainda não tem locais marcados no mapa.',
+      // aviso de licença (telas de apresentação e final); {licenca} vira o link para a licença
+      licencaComAutor: '“{titulo}”, de {autor}, está licenciado sob a {licenca}.',
+      licencaSemAutor: '“{titulo}” está licenciado sob a {licenca}.',
+      licencaSelo: 'Licença CC BY-NC-SA 4.0'
     },
     en: {
       jogo: 'Game',
@@ -164,7 +168,11 @@
       jogarNovo: 'Play again',
       anuncioFim: 'Trail complete. Score: {n}%.',
       naoCarregou: 'The game could not be loaded.',
-      semLocais: 'This game has no stops marked on the map yet.'
+      semLocais: 'This game has no stops marked on the map yet.',
+      // aviso de licença (telas de apresentação e final); {licenca} vira o link para a licença
+      licencaComAutor: '“{titulo}” by {autor} is licensed under {licenca}.',
+      licencaSemAutor: '“{titulo}” is licensed under {licenca}.',
+      licencaSelo: 'CC BY-NC-SA 4.0 licence'
     },
     es: {
       jogo: 'Juego',
@@ -230,7 +238,11 @@
       jogarNovo: 'Jugar otra vez',
       anuncioFim: 'Sendero completado. Nota: {n}%.',
       naoCarregou: 'No se pudo cargar el juego.',
-      semLocais: 'Este juego aún no tiene paradas marcadas en el mapa.'
+      semLocais: 'Este juego aún no tiene paradas marcadas en el mapa.',
+      // aviso de licença (telas de apresentação e final); {licenca} vira o link para a licença
+      licencaComAutor: '“{titulo}”, de {autor}, está bajo la licencia {licenca}.',
+      licencaSemAutor: '“{titulo}” está bajo la licencia {licenca}.',
+      licencaSelo: 'Licencia CC BY-NC-SA 4.0'
     },
     fr: {
       jogo: 'Jeu',
@@ -296,7 +308,11 @@
       jogarNovo: 'Rejouer',
       anuncioFim: 'Parcours terminé. Note : {n} %.',
       naoCarregou: 'Impossible de charger le jeu.',
-      semLocais: 'Ce jeu n\'a encore aucune étape marquée sur la carte.'
+      semLocais: 'Ce jeu n\'a encore aucune étape marquée sur la carte.',
+      // aviso de licença (telas de apresentação e final); {licenca} vira o link para a licença
+      licencaComAutor: '«\u00a0{titulo}\u00a0», de {autor}, est mis à disposition selon les termes de la licence {licenca}.',
+      licencaSemAutor: '«\u00a0{titulo}\u00a0» est mis à disposition selon les termes de la licence {licenca}.',
+      licencaSelo: 'Licence CC BY-NC-SA 4.0'
     }
   };
 
@@ -1166,6 +1182,32 @@
     return tela;
   }
 
+  // Aviso de licença CC BY-NC-SA 4.0 com o selo e o link para a licença na língua do jogo.
+  // Título e autor entram como texto (não como HTML).
+  var LICENCA_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.';
+  var LICENCA_DEED = { pt: 'pt-br', en: 'en', es: 'es', fr: 'fr' };
+  function avisoLicenca() {
+    var url = LICENCA_URL + LICENCA_DEED[idioma];
+    var p = el('p', 'tl-licenca');
+    var selo = el('a');
+    selo.href = url; selo.rel = 'license'; selo.target = '_blank';
+    var img = el('img');
+    img.src = 'media/cc-by-nc-sa.svg'; img.alt = t('licencaSelo'); img.width = 88; img.height = 31;
+    selo.appendChild(img);
+    p.appendChild(selo);
+    var autor = String(jogo.author || '').trim();
+    var frase = t(autor ? 'licencaComAutor' : 'licencaSemAutor', { titulo: jogo.title || t('jogo'), autor: autor });
+    var partes = frase.split('{licenca}');
+    var txt = el('span');
+    txt.appendChild(document.createTextNode(partes[0]));
+    var link = texto('a', '', 'CC BY-NC-SA 4.0');
+    link.href = url; link.rel = 'license'; link.target = '_blank';
+    txt.appendChild(link);
+    txt.appendChild(document.createTextNode(partes[1] || ''));
+    p.appendChild(txt);
+    return p;
+  }
+
   function apresentacao(retomando) {
     var corpo = el('div');
     corpo.appendChild(el('div', 'tl-conteudo', jogo.introduce || ''));
@@ -1182,6 +1224,7 @@
       if (ui.noAtual) ui.noAtual.focus();
     });
     corpo.appendChild(escolhaPersonagem(comecar));
+    corpo.appendChild(avisoLicenca());
     tela = telaCartao(jogo.title || 'Tales Ludos', corpo, [comecar]);
     // Sem personagem escolhido, o foco vai para a escolha (o botão ainda está desativado).
     if (!estado.personagem) tela.querySelector('.tl-escolha-opcao').focus();
@@ -1259,6 +1302,7 @@
     var b = el('div'); b.appendChild(texto('strong', '', String(estado.erros))); b.appendChild(texto('span', '', tn('erros', estado.erros)));
     det.appendChild(a); det.appendChild(b);
     corpo.appendChild(det);
+    corpo.appendChild(avisoLicenca());
     var tela;
     tela = telaCartao(t('trilhaConcluida'), corpo, [
       botao(t('verTrilha'), 'tl-botao-claro', function () { tela.parentNode.removeChild(tela); }),

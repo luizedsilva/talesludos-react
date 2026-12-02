@@ -27,11 +27,12 @@ function newId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2)
 }
 
-export function newProject({ title = '', description = '', areaId = null, image = null, imageName = '' } = {}) {
+export function newProject({ title = '', author = '', description = '', areaId = null, image = null, imageName = '' } = {}) {
   const now = Date.now()
   return {
     id: newId(),
     title,
+    author,
     description,
     areaId,
     image,
@@ -49,6 +50,8 @@ export function normalizeProject(p) {
   return {
     id: p.id || newId(),
     title: p.title || '',
+    // autor(es) do jogo: aparece no aviso de licença CC BY-NC-SA do jogo exportado
+    author: p.author || '',
     description: p.description || '',
     areaId: p.areaId ?? null,
     image: p.image || null,

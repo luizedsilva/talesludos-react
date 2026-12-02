@@ -296,11 +296,30 @@ O motor espera, em `config/game.js`, um objeto `game` com `title`, `introduce`,
 `scenes`/`challenges` ligados à marca pelo `id`. Tipos de desafio: 1 verdadeiro ou falso, 2 múltipla escolha,
 3 preenchimento de lacuna (palavras entre `$`), 4 associação, 5 resposta curta. O campo `feedback` (texto, opcional)
 é mostrado ao jogador quando ele erra o desafio. O campo `idioma` (opcional: `pt`, `en`, `es` ou `fr`) define a
-língua dos textos do motor.
+língua dos textos do motor. O campo `author` (opcional) traz o(s) autor(es), mostrado(s) no aviso de licença.
 
 Os arquivos `.tlud` são compatíveis com os da versão Vue com armazenamento local, e o formato de `config/game.js` é o
 mesmo das versões anteriores: jogos antigos rodam no motor novo (desafios sem `type` são tratados como verdadeiro ou
 falso).
+
+## Licença
+
+[![CC BY-NC-SA 4.0](public/images/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+O Tales Ludos é distribuído sob a licença **Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0
+Internacional** ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)): é permitido copiar, adaptar e redistribuir, dando o crédito, sem fins
+comerciais e mantendo a mesma licença nas adaptações. O texto completo está em [LICENSE](LICENSE).
+
+Os **jogos criados com o Tales Ludos** também saem sob a CC BY-NC-SA 4.0:
+
+- nos dados do jogo, o campo opcional **Autor(es)** dá o crédito a quem criou o jogo;
+- as telas de apresentação e final do jogo mostram o aviso de licença, com o selo CC, o título, o autor e o link para
+  a licença na língua do jogo;
+- o pacote exportado traz um `LICENSE.txt` (o aviso e o texto legal completo), `<link rel="license">` e
+  `<meta name="author">` no `index.html` e a licença nos metadados do `imsmanifest.xml` (SCORM).
+
+Exceções: a fonte Inter (`public/game/font/`) é distribuída sob a SIL Open Font License 1.1, e as dependências do npm
+seguem as próprias licenças.
 
 ## Como citar
 
