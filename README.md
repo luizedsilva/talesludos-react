@@ -2,6 +2,8 @@
   <img src="public/images/marca/logo.svg" alt="Tales Ludos" width="220">
 </p>
 
+<p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
+
 # Tales Ludos (React)
 
 Ferramenta de autoria de jogos educacionais baseados em um mapa: o autor escolhe uma imagem de fundo, marca locais
@@ -37,8 +39,7 @@ Tutorial videos (no audio, with on-screen captions), each showing the tool and t
 | Spanish    | [como-criar-um-jogo-es.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-es.mp4) | 4min11s |
 | French     | [como-criar-um-jogo-fr.mp4](https://talesludos.bcc.unifal-mg.edu.br/video/como-criar-um-jogo-fr.mp4) | 4min10s |
 
-The rest of this README, including developer notes (see *Idiomas* under *Estrutura* for how translations are
-organised), is in Portuguese.
+The rest of this README is in Portuguese. **A full English version is in [README.en.md](README.en.md).**
 
 ## O nome
 
@@ -123,7 +124,7 @@ A página traz:
   pose de todos (espera, caminhada, comemoração e tristeza);
 - o [vídeo tutorial](#vídeo-tutorial) com a construção do jogo "Noite estrelada de Van Gogh";
 - **Por que usar**, **Sobre** (o projeto e seus valores: colaboração, acolhimento, disseminação e acessibilidade),
-  **Como citar** (a referência do manual, com botão para copiar) e o **Histórico** das versões;
+  **O nome** (o significado de *tales ludos*), **Como citar** (a referência do manual, com botão para copiar) e o **Histórico** das versões;
 - **Apoio** (CAPES, UNIFAL-MG) e **Desenvolvido com** (React, p5.js).
 
 ## Identidade visual
@@ -294,7 +295,8 @@ O motor espera, em `config/game.js`, um objeto `game` com `title`, `introduce`,
 `marks.coords` (frações 0..1 da área do mapa, que tem proporção 700×500), `links` sequenciais (marca k → k+1) e
 `scenes`/`challenges` ligados à marca pelo `id`. Tipos de desafio: 1 verdadeiro ou falso, 2 múltipla escolha,
 3 preenchimento de lacuna (palavras entre `$`), 4 associação, 5 resposta curta. O campo `feedback` (texto, opcional)
-é mostrado ao jogador quando ele erra o desafio.
+é mostrado ao jogador quando ele erra o desafio. O campo `idioma` (opcional: `pt`, `en`, `es` ou `fr`) define a
+língua dos textos do motor.
 
 Os arquivos `.tlud` são compatíveis com os da versão Vue com armazenamento local, e o formato de `config/game.js` é o
 mesmo das versões anteriores: jogos antigos rodam no motor novo (desafios sem `type` são tratados como verdadeiro ou
