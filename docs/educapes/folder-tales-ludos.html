@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folder Tales Ludos</title>
+<style>
+  @font-face { font-family: Inter; src: url(img/inter.woff2) format('woff2'); font-weight: 100 900; }
+  @page { size: 297mm 210mm; margin: 0; }
+  :root { --roxo: #5A3ABA; --roxo-esc: #2C1D63; --laranja: #E57145; --cinza: #E3E3E3; --lilas: #EEEAFB; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Inter, sans-serif; color: #1d1d1d; font-size: 8.9pt; line-height: 1.38; }
+  .folha { width: 297mm; height: 210mm; display: grid; grid-template-columns: repeat(3, 99mm); break-after: page; overflow: hidden; }
+  .folha:last-child { break-after: auto; }
+  .painel { position: relative; padding: 11mm 9mm 9mm; overflow: hidden; display: flex; flex-direction: column; }
+  .painel + .painel { border-left: 0.3mm dashed rgba(0,0,0,.12); }
+  .roxo { background: var(--roxo); color: #fff; }
+  .laranja { background: var(--laranja); color: var(--roxo-esc); }
+  .cinza { background: #f3f2f7; }
+  h2 { font-size: 13.5pt; line-height: 1.15; margin: 0 0 3mm; color: var(--roxo); font-weight: 800; }
+  .roxo h2 { color: #fff; }
+  h3 { font-size: 9.5pt; margin: 0 0 1mm; color: var(--roxo-esc); }
+  p { margin: 0 0 2mm; }
+  b { font-weight: 700; }
+  .eyebrow { font-size: 7pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja); margin-bottom: 1mm; }
+  .roxo .eyebrow { color: #FFB899; }
+
+  /* passos */
+  .passo { display: grid; grid-template-columns: 9mm 1fr; gap: 2.5mm; margin-bottom: 3mm; position: relative; }
+  .passo::before { content: ""; position: absolute; left: 4.3mm; top: 10mm; bottom: -3mm; border-left: .7mm dotted var(--laranja); opacity: .8; }
+  .passo.fim::before { display: none; }
+  .num { width: 9mm; height: 9mm; border-radius: 50%; background: var(--roxo); color: #fff; font-weight: 800; font-size: 13pt; display: flex; align-items: center; justify-content: center; }
+  .passo.l .num { background: var(--laranja); color: var(--roxo-esc); }
+  .passo h3 { font-size: 10pt; margin-top: .6mm; }
+  .passo p { margin: 0; }
+  .shot { display: block; width: 100%; border-radius: 2mm; border: .3mm solid #d8d4e8; margin: 1.6mm 0 0; box-shadow: 0 .6mm 1.6mm rgba(44,29,99,.15); }
+  .btn { display: inline-block; font-size: 7pt; font-weight: 700; padding: .3mm 1.8mm; border-radius: 1mm; background: var(--roxo); color: #fff; white-space: nowrap; }
+  .btn.l { background: var(--laranja); color: var(--roxo-esc); }
+  .btn.c { background: var(--cinza); color: var(--roxo-esc); }
+  .seta { text-align: center; color: var(--laranja); font-size: 11pt; line-height: 1; margin: -1.5mm 0 1mm; }
+  .faixa { margin-top: auto; background: var(--lilas); border-radius: 2mm; padding: 2.2mm 3mm; font-size: 7.8pt; }
+  .faixa.l { background: #FDE7DD; }
+  .etapa { position: absolute; top: 0; left: 0; right: 0; height: 6.5mm; background: var(--roxo-esc); color: #fff; font-size: 7pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; padding-left: 9mm; }
+  .etapa span { color: #FFB899; margin-right: 2mm; }
+
+  /* capa */
+  .capa { justify-content: space-between; }
+  .capa .logo { width: 62mm; margin: 2mm auto 0; display: block; }
+  .capa .titulo { font-size: 22pt; line-height: 1.05; font-weight: 800; margin: 4mm 0 2mm; }
+  .capa .titulo em { font-style: normal; color: #FFB899; }
+  .capa .sub { font-size: 10pt; opacity: .95; }
+  .capa .comp { position: absolute; right: -14mm; bottom: 26mm; width: 80mm; opacity: .9; }
+  .capa .pilula { display: inline-block; background: var(--laranja); color: var(--roxo-esc); font-weight: 800; font-size: 8pt; border-radius: 99px; padding: 1mm 3mm; }
+  .capa .rodape { display: flex; gap: 3mm; align-items: center; font-size: 8pt; position: relative; }
+  .capa .rodape img { width: 19mm; height: 19mm; background: #fff; padding: 1mm; border-radius: 1.5mm; }
+  .capa .personagens { width: 100%; border-radius: 2mm; margin-top: 3mm; }
+
+  /* listas */
+  ul.check { list-style: none; padding: 0; margin: 0 0 2.5mm; }
+  ul.check li { padding-left: 5mm; position: relative; margin-bottom: 1.3mm; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 1.2mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--laranja); }
+  .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; margin: 1mm 0 3mm; }
+  .tipos div { background: #fff; border: .3mm solid #ddd8ef; border-radius: 1.6mm; padding: 1.4mm 2mm; font-size: 7.6pt; }
+  .tipos b { color: var(--roxo); display: block; font-size: 8pt; }
+  .icone { width: 13mm; float: right; margin: -2mm -1mm 0 2mm; }
+  .qrs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5mm; text-align: center; font-size: 7pt; margin: 2mm 0 4mm; }
+  .qrs img { width: 100%; background: #fff; padding: 1mm; border-radius: 1.5mm; }
+  .logos { display: flex; align-items: center; justify-content: center; gap: 7mm; margin: 1.5mm 0 3.5mm; }
+  .logos img { height: 12mm; }
+  .mini { font-size: 7pt; line-height: 1.35; }
+  .cita { background: #fff; color: #333; border-radius: 1.5mm; padding: 2mm 2.5mm; font-size: 6.8pt; line-height: 1.35; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ LADO EXTERNO ============ -->
+<section class="folha">
+
+  <!-- Aba interna (dobra para dentro) -->
+  <div class="painel cinza">
+    <div class="eyebrow">Antes de começar</div>
+    <h2>Planeje o roteiro do seu jogo</h2>
+    <img class="icone" src="img/icone-mapa-roxo.webp" alt="">
+    <p>Um jogo do Tales Ludos é uma <b>trilha</b> sobre uma imagem. Em cada parada, o aluno lê um conteúdo
+      (<b>cena</b>) e resolve um <b>desafio</b> para seguir adiante. Tenha em mãos:</p>
+    <ul class="check">
+      <li><b>Tema e objetivo</b> de aprendizagem do jogo.</li>
+      <li>Uma <b>imagem de fundo</b>: mapa, planta, paisagem, célula, pintura… De preferência na horizontal.</li>
+      <li>A <b>sequência dos locais</b>: a ordem da trilha é a sequência didática.</li>
+      <li>Para cada local, o <b>texto da cena</b> (pode ter imagens, links e vídeos) e o <b>desafio</b>.</li>
+      <li>Se quiser, um <b>feedback</b> para quem errar cada desafio.</li>
+    </ul>
+    <h3>Cinco tipos de desafio</h3>
+    <div class="tipos">
+      <div><b>Verdadeiro ou falso</b>uma afirmação para julgar</div>
+      <div><b>Múltipla escolha</b>pergunta e opções</div>
+      <div><b>Lacuna</b>palavras entre $ viram lacunas</div>
+      <div><b>Associação</b>pares de itens para ligar</div>
+      <div style="grid-column: span 2"><b>Resposta curta</b>o aluno digita a resposta esperada</div>
+    </div>
+    <div class="faixa">
+      <b>Como o aluno joga:</b> escolhe um personagem (Cacá, Bibi, João ou Léo), tem <b>3 vidas</b> e, a cada acerto,
+      o personagem caminha até o próximo local. No fim, recebe a <b>nota de 0 a 100</b>.
+    </div>
+  </div>
+
+  <!-- Contracapa -->
+  <div class="painel roxo">
+    <div class="eyebrow">Saiba mais</div>
+    <h2>Vídeo, manual e site</h2>
+    <div class="qrs">
+      <div><img src="img/qr-site.svg" alt=""><br>Ferramenta</div>
+      <div><img src="img/qr-video.svg" alt=""><br>Vídeo tutorial (4 min)</div>
+      <div><img src="img/qr-manual.svg" alt=""><br>Manual (livro)</div>
+    </div>
+    <p style="font-size:10.5pt;font-weight:800;text-align:center;margin-bottom:4mm">talesludos.bcc.unifal-mg.edu.br</p>
+    <p class="mini">Ferramenta e jogo em <b>português, inglês, espanhol e francês</b>: troque o idioma pela bandeira no canto
+      superior direito.</p>
+    <p class="mini"><img src="img/cc-by-nc-sa.svg" alt="CC BY-NC-SA" style="height:4.6mm;vertical-align:middle;background:#fff;border-radius:.8mm;padding:.3mm;margin-right:1.5mm">
+      A ferramenta e os jogos criados com ela são distribuídos sob a licença <b>CC BY-NC-SA 4.0</b>.</p>
+    <div class="eyebrow" style="margin-top:2mm">Como citar</div>
+    <div class="cita">SILVA, L. E. da; LIMA, D. da C.; LAGE, R. M. <b>Manual do Tales Ludos</b>: uma ferramenta online para
+      criação de jogos educacionais. São Paulo: Pimenta Cultural, 2025. DOI: 10.31560/pimentacultural/978-85-7221-391-2</div>
+    <div style="margin-top:auto">
+      <div class="eyebrow" style="text-align:center">Apoio</div>
+      <div class="logos" style="background:#fff;border-radius:2mm;padding:2mm">
+        <img src="img/capes.jpg" alt="CAPES"><img src="img/unifal.png" alt="UNIFAL-MG" style="height:10mm">
+      </div>
+      <p class="mini" style="text-align:center;margin:0">Projeto da UNIFAL-MG idealizado pelo Prof. Luiz Eduardo da Silva<br>talesludos@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Capa -->
+  <div class="painel roxo capa">
+    <img class="comp" src="img/composicao-roxo.webp" alt="">
+    <div style="position:relative">
+      <img class="logo" src="img/logo-fundo-colorido.svg" alt="Tales Ludos">
+      <div class="titulo">Crie seu jogo educacional em <em style="white-space:nowrap">8 passos</em></div>
+      <div class="sub">Escolha uma imagem, marque os locais do percurso e, em cada um, apresente um conteúdo e um
+        desafio.</div>
+      <p style="margin-top:4mm"><span class="pilula">Nova versão · 100% no navegador</span></p>
+      <p class="sub" style="font-size:8.5pt">Sem instalar nada e sem criar conta. O jogo pronto roda em computadores,
+        tablets e celulares e envia a nota ao Moodle.</p>
+    </div>
+    <div class="rodape">
+      <img src="img/qr-site.svg" alt="">
+      <div><b>Acesse:</b><br>talesludos.bcc.unifal-mg.edu.br</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LADO INTERNO ============ -->
+<section class="folha">
+
+  <!-- Painel 1: cenário -->
+  <div class="painel">
+    <div class="etapa"><span>Etapa 1</span> Escolha o cenário</div>
+    <div class="passo"><div class="num">1</div><div>
+      <h3>Acesse a ferramenta</h3>
+      <p>No site, clique em <span class="btn l">TalesLudos online</span>. Não há cadastro: os jogos ficam salvos no
+        navegador do seu computador.</p>
+    </div></div>
+    <div class="passo l"><div class="num">2</div><div>
+      <h3>Crie um novo jogo</h3>
+      <p>Em <b>Meus jogos</b>, clique em <span class="btn">Novo jogo</span>. Para continuar um jogo salvo em arquivo,
+        use <span class="btn c">Abrir projeto</span>.</p>
+      <img class="shot" src="img/f-meus-jogos.jpg" alt="">
+    </div></div>
+    <div class="passo fim"><div class="num">3</div><div>
+      <h3>Preencha os dados do jogo</h3>
+      <p><b>Título</b>, <b>autor(es)</b>, a <b>apresentação</b> que o aluno lê no início, a <b>imagem de fundo</b> e a
+        <b>área de conhecimento</b>. Depois, clique em <span class="btn">Gravar e editar o mapa</span>.</p>
+      <div class="duas" style="grid-template-columns: 1.25fr 1fr; align-items:start">
+        <img class="shot" src="img/f-dados-jogo.jpg" alt="">
+        <img class="shot" src="img/f-imagem-area.jpg" alt="">
+      </div>
+    </div></div>
+    <div class="faixa">Na apresentação e nas cenas dá para inserir <b>imagens</b> e <b>vídeos</b> e ajustar o tamanho
+      e o alinhamento, até com o dedo no celular.</div>
+  </div>
+
+  <!-- Painel 2: locais, cenas e desafios -->
+  <div class="painel">
+    <div class="etapa"><span>Etapas 2 e 3</span> Locais, cenas e desafios</div>
+    <div class="passo l"><div class="num">4</div><div>
+      <h3>Marque os locais na imagem</h3>
+      <p>Clique na imagem para criar cada parada, <b>na ordem da trilha</b>, do <b>Início</b> ao <b>Fim</b>. Arraste
+        uma marca para mudá-la de lugar. Borda vermelha = local ainda sem desafio.</p>
+      <img class="shot" src="img/marcas.jpg" alt="">
+    </div></div>
+    <div class="passo fim"><div class="num">5</div><div>
+      <h3>Escreva a cena e o desafio de cada local</h3>
+      <p>No modo de edição, clique numa marca. Escreva a <b>cena</b>, escolha o <b>tipo de desafio</b>, marque a
+        resposta certa e, se quiser, o <b>feedback para resposta errada</b>. Clique em
+        <span class="btn">Finalizar edição</span> e repita para todos os locais.</p>
+      <img class="shot" src="img/f-cena-desafio.jpg" alt="" style="height:60mm;object-fit:cover;object-position:top">
+    </div></div>
+    <div class="faixa l">O editor <b>grava automaticamente</b>. A marca fica <b>roxa</b> quando o local está pronto.</div>
+  </div>
+
+  <!-- Painel 3: jogar, salvar e exportar -->
+  <div class="painel">
+    <div class="etapa"><span>Etapa 4</span> Teste, salve e compartilhe</div>
+    <div class="passo l"><div class="num">6</div><div>
+      <h3>Visualize e jogue</h3>
+      <p><span class="btn l">Visualizar</span> abre o jogo como o aluno o verá: escolha do personagem, trilha, vidas e
+        nota.</p>
+      <img class="shot" src="img/trilha.jpg" alt="">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm">
+        <img class="shot" src="img/personagens.jpg" alt="" style="height:24mm;object-fit:cover;object-position:center 62%">
+        <img class="shot" src="img/acerto.jpg" alt="" style="height:24mm;object-fit:cover">
+        <img class="shot" src="img/nota.jpg" alt="" style="height:24mm;object-fit:cover;object-position:center 30%">
+      </div>
+    </div></div>
+    <div class="passo"><div class="num">7</div><div>
+      <h3>Salve o projeto em arquivo</h3>
+      <p><span class="btn c">Salvar projeto em arquivo</span> baixa um <b>.tlud</b>: sua cópia de segurança para
+        continuar em outro computador. Faça isso sempre: limpar os dados do navegador apaga os jogos guardados nele.</p>
+    </div></div>
+    <div class="passo l fim"><div class="num">8</div><div>
+      <h3>Exporte e compartilhe</h3>
+      <p><span class="btn">Exportar jogo (.zip)</span> baixa o jogo pronto:</p>
+      <ul class="check" style="margin-top:1mm">
+        <li>descompacte e abra o <b>index.html</b>, sem instalar nada;</li>
+        <li>publique a pasta em qualquer site;</li>
+        <li>ou envie o .zip ao <b>Moodle</b> como pacote <b>SCORM</b>: a nota do aluno vai para o livro de notas.</li>
+      </ul>
+    </div></div>
+    <div class="faixa l"><b>No Moodle</b>, deixe a <b>Nota máxima</b> da atividade SCORM em <b>100</b>. Para notas de 0 a
+      10, faça a conversão no livro de notas.</div>
+  </div>
+</section>
+
+</body>
+</html>

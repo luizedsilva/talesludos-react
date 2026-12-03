@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tales Ludos – nova versão</title>
+<style>
+  @font-face { font-family: Inter; src: url(img/inter.woff2) format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 18mm 18mm 16mm; }
+  :root { --roxo: #5A3ABA; --roxo-esc: #2C1D63; --laranja: #E57145; --cinza: #E3E3E3; --texto: #222; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Inter, sans-serif; color: var(--texto); font-size: 10.3pt; line-height: 1.5; margin: 0; }
+  h1 { margin: 0; }
+  h2 { color: var(--roxo); font-size: 15pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid var(--laranja); break-after: avoid; }
+  h3 { color: var(--roxo-esc); font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  a { color: var(--roxo); }
+  figure { margin: 8pt 0 10pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+  figcaption { font-size: 8.5pt; color: #555; margin-top: 3pt; }
+  .capa { display: flex; align-items: center; gap: 16pt; padding: 14pt 18pt; background: var(--roxo); color: #fff; border-radius: 8px; margin-bottom: 10pt; }
+  .capa img { width: 150px; }
+  .capa .t { font-size: 20pt; font-weight: 800; line-height: 1.15; }
+  .capa .s { font-size: 10pt; opacity: .9; margin-top: 4pt; }
+  .selo { display: inline-block; background: var(--laranja); color: var(--roxo-esc); font-weight: 700; font-size: 8.5pt; border-radius: 99px; padding: 2pt 9pt; margin-top: 6pt; }
+  .link { background: var(--cinza); border-radius: 6px; padding: 8pt 12pt; display: flex; align-items: center; gap: 12pt; }
+  .link img { width: 62px; height: 62px; }
+  .link b { font-size: 13pt; color: var(--roxo); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; align-items: start; }
+  .duas figure { margin: 4pt 0; }
+  ol.passos { counter-reset: p; list-style: none; padding: 0; margin: 4pt 0 8pt; }
+  ol.passos > li { counter-increment: p; position: relative; padding-left: 26pt; margin-bottom: 6pt; break-inside: avoid; }
+  ol.passos > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 18pt; height: 18pt; border-radius: 50%; background: var(--roxo); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  ol.passos > li:nth-child(even)::before { background: var(--laranja); color: var(--roxo-esc); }
+  ul { margin: 2pt 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 4pt 0 10pt; }
+  th, td { border: 1px solid #ccc; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--roxo); color: #fff; }
+  tr:nth-child(even) td { background: #f4f2fb; }
+  .aviso { border-left: 4px solid var(--laranja); background: #fdf0ea; padding: 6pt 10pt; margin: 6pt 0 10pt; font-size: 9.5pt; border-radius: 0 4px 4px 0; break-inside: avoid; }
+  .cita { background: var(--cinza); padding: 8pt 12pt; border-radius: 6px; font-size: 9.5pt; }
+  .logos { display: flex; align-items: center; gap: 40pt; margin: 6pt 0 4pt; }
+  .logos img { height: 64px; }
+  .quebra { break-before: page; }
+  .mini { font-size: 8.5pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <img src="img/logo-fundo-colorido.svg" alt="Tales Ludos">
+  <div>
+    <div class="t">Ferramenta online para criação de jogos educacionais</div>
+    <div class="s">Documento de apresentação atualizado para a nova versão (dezembro de 2026)</div>
+    <span class="selo">Nova versão: 100% no navegador, sem cadastro</span>
+  </div>
+</div>
+
+<h2>Apresentação</h2>
+<p>O <b>Tales Ludos</b> é uma ferramenta online de autoria que possibilita a construção de jogos baseados em cenários,
+locais do cenário, personagens e interações, e que exige pouco conhecimento técnico do autor. O roteiro do jogo é
+criado com o preenchimento de alguns formulários: o autor define o título, a apresentação e uma imagem de fundo para
+o jogo. Nessa imagem, marca os locais onde ocorrerão as interações. Em cada local é apresentado o conteúdo de uma
+<b>cena</b> e, para cada cena, um <b>desafio</b>. No jogo gerado, os locais viram uma <b>trilha</b> sobre a imagem:
+ao vencer o desafio, o personagem escolhido pelo jogador caminha até o próximo local.</p>
+<p>As escolhas do autor permitem construir jogos em áreas como história, geografia, matemática, química, biologia e
+artes. Na área de história, por exemplo, o cenário pode ser o mapa na época do descobrimento, e as interações levam o
+jogador por diversos momentos, locais e personagens desse período. Na bioquímica, o cenário pode ser um mapa
+metabólico, e as interações conduzem pelos locais da célula, compostos e processos envolvidos na respiração celular.
+O objetivo é que professores e estudantes com pouca fluência tecnológica consigam construir e usar os jogos.</p>
+<p>O jogo pronto (HTML5 e JavaScript, com pacote SCORM 1.2) roda em qualquer sistema operacional (Linux, Windows,
+macOS, Android, iOS) e em computadores, tablets e smartphones, e pode ser publicado em qualquer site ou enviado ao
+Moodle, que recebe a nota do aluno.</p>
+
+<h2>Link de acesso</h2>
+<div class="link">
+  <img src="img/qr-site.svg" alt="QR code do site">
+  <div>A ferramenta Tales Ludos pode ser acessada pelo endereço:<br>
+    <b>https://talesludos.bcc.unifal-mg.edu.br/</b><br>
+    <span class="mini">Na página inicial há um vídeo tutorial (cerca de 4 minutos) que mostra a construção completa de um jogo.</span></div>
+</div>
+
+<h2>O que mudou na nova versão</h2>
+<ul>
+  <li><b>Sem cadastro:</b> a ferramenta funciona inteiramente no navegador, como o eXeLearning online. Não há login,
+    senha ou servidor: os jogos ficam guardados no próprio navegador do computador do autor.</li>
+  <li><b>Projeto em arquivo:</b> o botão <i>Salvar projeto em arquivo</i> baixa um arquivo <code>.tlud</code>, que
+    serve de cópia de segurança e permite continuar a edição em outro computador (<i>Abrir projeto</i>).</li>
+  <li><b>Cenas e desafios concluídos:</b> o cadastro dos conteúdos e das atividades de cada local, que estava em
+    desenvolvimento na versão anterior, está completo, com cinco tipos de desafio e feedback para resposta errada.</li>
+  <li><b>Novo motor de jogo:</b> trilha sobre o mapa, quatro personagens animados (Cacá, Bibi, João e Léo), vidas,
+    reações de acerto e erro e nota final enviada ao Moodle.</li>
+  <li><b>Editor de texto com mídia:</b> imagens e vídeos (YouTube, por exemplo) podem ser inseridos, redimensionados e
+    alinhados, com mouse ou com o dedo no celular.</li>
+  <li><b>Quatro idiomas:</b> português, inglês, espanhol e francês, na ferramenta e no jogo gerado.</li>
+  <li><b>Nova identidade visual</b> e licença aberta <b>CC BY-NC-SA 4.0</b> para a ferramenta e para os jogos criados.</li>
+</ul>
+
+<h2>Histórico das versões</h2>
+<h3>Primeira versão</h3>
+<p>Na versão inicial, pensamos na definição do jogo numa única tela. À esquerda estavam as opções de inclusão de cenas
+e desafios e à direita a ferramenta de desenho do roteiro do jogo. A cada cena criada, uma marca correspondente era
+incluída na tela de desenho, e para cada cena o autor ainda podia definir os desafios. Esta versão foi desenvolvida
+pelos estudantes bolsistas do curso de Ciência da Computação Henrique dos Santos Wisniewski, Filipe Parisoto Ribeiro,
+Denner Azevedo Rocha e Henrique Alves de Oliveira, com a supervisão do analista Luis Philipe Garroni Andrade e a
+coordenação do servidor Marcos de Abreu Nery e dos professores Luiz Eduardo da Silva e Gabriel Gerber Hornink.</p>
+<figure><img src="img/versao1.jpg" style="width:60%"><figcaption>Figura 1 – Primeira versão: definição do jogo numa única tela.</figcaption></figure>
+
+<h3>Segunda versão</h3>
+<p>Nesta versão, o autor registrava-se no ambiente para construir os seus jogos, que ficavam guardados em um servidor.
+Após o login, era apresentado o repositório de jogos do autor. Na tela de criação ou edição, o autor informava o
+título, uma descrição e a imagem de fundo do jogo; na etapa seguinte, marcava locais na imagem e definia a sequência
+didática de conteúdos e atividades desse percurso.</p>
+<figure><img src="img/versao2.jpg" style="width:46%"><figcaption>Figura 2 – Segunda versão: login, repositório de jogos e edição.</figcaption></figure>
+
+<h3>Versão atual</h3>
+<p>Agora a ferramenta funciona inteiramente no navegador, sem cadastro, e foi reescrita em React. Os jogos ficam
+guardados no próprio navegador e podem ser salvos em arquivo para continuar a edição depois. O resultado final é um
+arquivo <code>.zip</code> com a imagem e a dinâmica do jogo: basta descompactá-lo e abrir o <code>index.html</code>.
+O jogo ainda pode ser embutido no Moodle e em outros ambientes que aceitam objetos de aprendizagem no formato SCORM.</p>
+<figure><img src="img/home.jpg" style="width:66%"><figcaption>Figura 3 – Página inicial da nova versão.</figcaption></figure>
+
+<h2>Como criar um jogo: sequência de criação</h2>
+<p>A construção de um jogo segue quatro etapas: <b>escolher o cenário</b>, <b>marcar os locais</b>, <b>criar cenas e
+desafios</b> e <b>exportar e compartilhar</b>. O exemplo das figuras é o jogo “Noite estrelada de Van Gogh”, o mesmo
+do vídeo tutorial. O infográfico que acompanha este documento resume a mesma sequência em formato de folder.</p>
+
+<ol class="passos">
+  <li><b>Acesse a ferramenta.</b> Na página inicial, clique em <b>TalesLudos online</b>. A tela <b>Meus jogos</b>
+    lista os jogos guardados neste navegador e traz os botões <b>Novo jogo</b> e <b>Abrir projeto</b> (para um
+    arquivo <code>.tlud</code> salvo antes).</li>
+  <li><b>Preencha os dados do jogo.</b> Informe o <b>título</b>, o(s) <b>autor(es)</b> (que aparecem no aviso de
+    licença do jogo), a <b>apresentação</b> que o jogador lê no início (com imagens e vídeos, se quiser), a
+    <b>imagem de fundo</b> (um mapa, uma planta, uma paisagem, uma pintura) e a <b>área de conhecimento</b>. Clique em
+    <b>Gravar e editar o mapa</b>.</li>
+</ol>
+<div class="duas">
+  <figure><img src="img/dados-jogo.jpg"><figcaption>Figura 4 – Título, autor e apresentação com imagem.</figcaption></figure>
+  <figure><img src="img/imagem-area.jpg"><figcaption>Figura 5 – Imagem de fundo e área de conhecimento.</figcaption></figure>
+</div>
+<ol class="passos" start="3" style="counter-reset: p 2">
+  <li><b>Marque os locais.</b> Clique na imagem para criar cada local do percurso, na ordem em que o jogador deve
+    percorrê-lo. O editor desenha a trilha com os rótulos “Início” e “Fim”. As marcas podem ser arrastadas. Locais com
+    borda vermelha ainda não têm desafio.</li>
+  <li><b>Crie a cena e o desafio de cada local.</b> No modo de edição, clique numa marca. Escreva a <b>cena</b>
+    (conteúdo com textos, imagens, links e vídeos) e escolha o <b>tipo de desafio</b>: verdadeiro ou falso, múltipla
+    escolha, preenchimento de lacuna, associação ou resposta curta. Se quiser, escreva um <b>feedback para resposta
+    errada</b>, que aparece antes de o jogador rever a cena. Clique em <b>Finalizar edição</b>: o editor grava tudo
+    automaticamente. Repita para todos os locais; a marca fica roxa quando o local está pronto.</li>
+</ol>
+<div class="duas">
+  <figure><img src="img/marcas.jpg"><figcaption>Figura 6 – Locais marcados: a trilha vai do Início ao Fim.</figcaption></figure>
+  <figure><img src="img/cena-desafio.jpg"><figcaption>Figura 7 – Cena e desafio de múltipla escolha do 1º local.</figcaption></figure>
+</div>
+<ol class="passos" start="5" style="counter-reset: p 4">
+  <li><b>Visualize e teste.</b> O botão <b>Visualizar</b> abre o jogo em nova aba, exatamente como o aluno o verá.</li>
+  <li><b>Salve o projeto em arquivo.</b> <b>Salvar projeto em arquivo</b> baixa o <code>.tlud</code>. Como os jogos
+    ficam no navegador, faça isso regularmente: se os dados do navegador forem limpos, os jogos guardados nele são
+    apagados.</li>
+  <li><b>Exporte o jogo.</b> <b>Exportar jogo (.zip)</b> baixa o jogo pronto. Descompacte e abra o
+    <code>index.html</code>, publique a pasta em qualquer site ou envie o <code>.zip</code> ao Moodle como pacote
+    SCORM.</li>
+</ol>
+<figure><img src="img/editor-pronto.jpg" style="width:62%"><figcaption>Figura 8 – Editor com todos os locais prontos e os botões Gravar, Visualizar, Salvar projeto em arquivo e Exportar jogo (.zip).</figcaption></figure>
+
+<h3>Tipos de desafio</h3>
+<table>
+  <tr><th>Tipo</th><th>Como o autor cria</th></tr>
+  <tr><td>Verdadeiro ou falso</td><td>Escreve a afirmação e indica se ela é verdadeira ou falsa.</td></tr>
+  <tr><td>Múltipla escolha</td><td>Escreve a pergunta, as opções e marca a opção correta.</td></tr>
+  <tr><td>Preenchimento de lacuna</td><td>Escreve o texto com as palavras da lacuna entre <code>$</code>, por exemplo: <code>A capital do Brasil é $Brasília$.</code></td></tr>
+  <tr><td>Associação</td><td>Escreve os pares de itens que o jogador deve relacionar.</td></tr>
+  <tr><td>Resposta curta</td><td>Escreve a pergunta e a resposta esperada.</td></tr>
+</table>
+
+<h2>O jogo gerado</h2>
+<p>O jogo exportado (e a visualização do editor) apresenta os locais como uma trilha sobre a imagem de fundo. Na
+apresentação, o jogador lê o texto do autor e <b>escolhe o personagem</b> que vai percorrer a trilha: Cacá, Bibi,
+João ou Léo. Em cada local, lê a cena, responde ao desafio e clica em <b>Verificar</b>:</p>
+<ul>
+  <li><b>acerto:</b> o personagem comemora e caminha até o próximo local, cuja cena abre sozinha;</li>
+  <li><b>erro:</b> o personagem fica triste e o jogador perde uma das <b>3 vidas</b>; se o autor escreveu um feedback, ele
+    aparece antes de o jogador rever a cena. Sem vidas, o jogador relê a cena e recebe vidas novas;</li>
+  <li><b>nota final:</b> 100 × (1 − erros / locais), no mínimo 0.</li>
+</ul>
+<div class="duas" style="grid-template-columns: 1fr 1.35fr">
+  <figure><img src="img/personagens.jpg"><figcaption>Figura 9 – Apresentação e escolha do personagem.</figcaption></figure>
+  <div>
+    <figure><img src="img/trilha.jpg"><figcaption>Figura 10 – A trilha sobre a imagem: local atual em laranja, os demais bloqueados.</figcaption></figure>
+    <div class="duas" style="gap:6pt">
+      <figure><img src="img/acerto.jpg"><figcaption>Figura 11 – Reação ao acerto.</figcaption></figure>
+      <figure><img src="img/erro.jpg"><figcaption>Figura 12 – Reação ao erro.</figcaption></figure>
+    </div>
+  </div>
+</div>
+<div class="duas" style="grid-template-columns: 1.35fr 1fr">
+  <figure><img src="img/feedback-jogo.jpg"><figcaption>Figura 13 – Feedback do autor após uma resposta errada.</figcaption></figure>
+  <figure><img src="img/nota.jpg" style="width:72%"><figcaption>Figura 14 – Trilha concluída, com a nota.</figcaption></figure>
+</div>
+
+<h3>Uso no Moodle (SCORM 1.2)</h3>
+<p>Dentro do Moodle, o jogo envia a nota (0 a 100) e o estado “concluído” ao terminar, e guarda o progresso para que
+o aluno continue de onde parou. Fora de um ambiente virtual de aprendizagem, nada é enviado.</p>
+<div class="aviso"><b>Importante:</b> no Moodle, deixe a <b>Nota máxima</b> da atividade SCORM em <b>100</b>. Com
+Nota máxima 10, um acerto de 75% apareceria como 750%. Para notas de 0 a 10, mantenha a atividade em 100 e faça a
+conversão no livro de notas.</div>
+
+<h3>Idiomas e acessibilidade</h3>
+<p>A ferramenta e o motor do jogo estão em português, inglês, espanhol e francês (bandeira no canto superior direito).
+O jogo exportado usa a língua da ferramenta no momento da exportação; o conteúdo escrito pelo autor não é traduzido.
+O jogo funciona no celular, com teclado e com leitores de tela, e respeita a preferência “reduzir movimento” do
+sistema.</p>
+
+<h2>Licença</h2>
+<p><img src="img/cc-by-nc-sa.svg" style="height:22px;vertical-align:middle;margin-right:6px">O Tales Ludos é distribuído
+sob a licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0). Os jogos
+criados com a ferramenta também saem sob essa licença, com o crédito ao(s) autor(es) informado(s) nos dados do jogo.</p>
+
+<h2>Como citar</h2>
+<div class="cita">SILVA, Luiz Eduardo da; LIMA, Daniel da Costa; LAGE, Renan Magalhães. <b>Manual do Tales Ludos</b>: uma
+ferramenta online para criação de jogos educacionais. São Paulo: Pimenta Cultural, 2025. DOI:
+https://doi.org/10.31560/pimentacultural/978-85-7221-391-2</div>
+<p class="mini" style="margin-top:6pt">Projeto idealizado pelo Prof. Luiz Eduardo da Silva (UNIFAL-MG). Contato:
+talesludos@gmail.com · Código-fonte: https://github.com/luizedsilva/talesludos-react</p>
+
+<h2>Apoio</h2>
+<div class="logos"><img src="img/capes.jpg" alt="CAPES"><img src="img/unifal.png" alt="UNIFAL-MG" style="height:56px"></div>
+
+<h2>Desenvolvido com</h2>
+<div class="logos">
+  <span style="display:flex;align-items:center;gap:8px;font-size:20pt;font-weight:700;color:#087ea4"><img src="img/react.svg" style="height:40px">React</span>
+  <img src="img/p5js.png" alt="p5.js" style="height:56px">
+</div>
+
+</body>
+</html>
