@@ -19,7 +19,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main className="app-main container-fluid px-3">
+      <main className="app-main container">
         <Routes>
           <Route path="/jogos" element={<GameList />} />
           {/* id = "novo" para criar um jogo */}

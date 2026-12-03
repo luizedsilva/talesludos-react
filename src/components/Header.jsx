@@ -9,7 +9,7 @@ export default function Header() {
   const { t } = useI18n()
   return (
     <Navbar expand="lg" variant="dark" className="app-navbar">
-      <Container fluid className="px-3">
+      <Container>
         <Navbar.Brand as={Link} to="/" title={t('header.home')}>
           <img src={`${import.meta.env.BASE_URL}images/marca/logo-fundo-colorido.svg`} alt="Tales Ludos" />
         </Navbar.Brand>
