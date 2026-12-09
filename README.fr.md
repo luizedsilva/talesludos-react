@@ -344,6 +344,17 @@ https://doi.org/10.31560/pimentacultural/978-85-7221-391-2
 
 (Le manuel est un livre en portugais.)
 
+## Étudiants contributeurs
+
+Étudiants de l'UNIFAL-MG qui ont participé au développement de Tales Ludos :
+
+- **Daniel da Costa Lima** et **Renan Magalhães Lage** : coauteurs du [manuel de Tales Ludos](https://doi.org/10.31560/pimentacultural/978-85-7221-391-2) et
+  responsables du cours sur l'outil dans Moodle.
+- **Eduardo Guerreiro Rocha** : mémoire de fin d'études (TCC) en informatique, *Reengenharia de um sistema web educacional: migração para arquitetura REST com padrão repository e node.js*
+  ([dépôt institutionnel de l'UNIFAL-MG](https://repositorio.unifal-mg.edu.br/items/8a401bc1-626f-4746-b139-66a285c7c99e)).
+- **Isabelle Sgrignero** et **Jasmine G. França** : mémoire de fin d'études (TCC, 2024) en informatique, *Aprimorando a experiência de aplicação de um sistema de elaboração de jogos educacionais online: inovação em ferramentas e recursos interativos*
+  ([PDF](https://www.unifal-mg.edu.br/dcc/wp-content/uploads/sites/221/2024/10/TCC_IsabelleJasmine.pdf)).
+
 ## Conception et contact
 
 Projet conçu par le **Prof. Luiz Eduardo da Silva** (UNIFAL-MG).

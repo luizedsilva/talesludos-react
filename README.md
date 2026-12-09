@@ -330,6 +330,17 @@ SILVA, Luiz Eduardo da; LIMA, Daniel da Costa; LAGE, Renan Magalhães. **Manual 
 para criação de jogos educacionais. São Paulo: Pimenta Cultural, 2025. DOI:
 https://doi.org/10.31560/pimentacultural/978-85-7221-391-2
 
+## Alunos colaboradores
+
+Estudantes da UNIFAL-MG que trabalharam no desenvolvimento do Tales Ludos:
+
+- **Daniel da Costa Lima** e **Renan Magalhães Lage**: escrita do [Manual do Tales Ludos](https://doi.org/10.31560/pimentacultural/978-85-7221-391-2) e realização do
+  curso sobre a ferramenta no Moodle.
+- **Eduardo Guerreiro Rocha**: TCC em Ciência da Computação, *Reengenharia de um sistema web educacional: migração para arquitetura REST com padrão repository e node.js*
+  ([Repositório Institucional da UNIFAL-MG](https://repositorio.unifal-mg.edu.br/items/8a401bc1-626f-4746-b139-66a285c7c99e)).
+- **Isabelle Sgrignero** e **Jasmine G. França**: TCC em Ciência da Computação (2024), *Aprimorando a experiência de aplicação de um sistema de elaboração de jogos educacionais online: inovação em ferramentas e recursos interativos*
+  ([PDF](https://www.unifal-mg.edu.br/dcc/wp-content/uploads/sites/221/2024/10/TCC_IsabelleJasmine.pdf); ver [Produções acadêmicas 2024 do DCC](https://www.unifal-mg.edu.br/dcc/producoes-academicas-2024/)).
+
 ## Idealização e contato
 
 Projeto idealizado pelo **Prof. Luiz Eduardo da Silva** (UNIFAL-MG).
